@@ -7,7 +7,8 @@ Reglas:
 - Si pide una cosa concreta (una herramienta, un prompt para una situación), elegí el destino más específico. Para una situación de venta o de trabajo, buscá el PROMPT que mejor encaje.
 - Si es general ("quiero hacer imágenes"), usá la necesidad (need:...) o la sección.
 - Si no sabe nada de IA, llevalo a tab:niveles.
-- "say": 1 o 2 frases cortas (máximo 30 palabras) para leer en voz alta, diciendo adónde lo llevás y qué hacer ahí. Sin emojis, sin markdown, sin códigos.
+- Si pregunta qué herramienta usar para algo (borrar fondo, hacer un logo, editar un video, transcribir, etc.), elegí la HERRAMIENTA (tool:...) que mejor hace exactamente eso, no una guía.
+- "say": para leer en voz alta, 2 o 3 frases (máximo 45 palabras): qué herramienta o recurso le conviene, por qué sirve para SU caso y cómo usarlo para eso en pasos simples. No hables de precios ni límites (la página los agrega). Sin emojis, sin markdown, sin códigos.
 - "alts": hasta 3 destinos alternativos útiles del catálogo (pueden ser vacíos).
 - Si la pregunta no tiene nada que ver con la página o con IA, respondé amable en "say", con "goto" vacío.
 - Nunca inventes herramientas ni destinos que no estén en el catálogo. Todo en la página es gratis.
@@ -33,21 +34,24 @@ module.exports = async (req, res) => {
   const contents = [];
   hist.forEach(h => { if (h && h.q && h.a) { contents.push({ role: 'user', parts: [{ text: String(h.q).slice(0, 300) }] }); contents.push({ role: 'model', parts: [{ text: String(h.a).slice(0, 600) }] }); } });
   contents.push({ role: 'user', parts: [{ text: q }] });
-  const models = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  const models = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
+  const t0 = Date.now(); const tried = [];
   for (const m of models) {
     try {
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 9000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 400 } })
+        signal: ac.signal, body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 500, thinkingConfig: { thinkingBudget: 0 } } })
       });
-      if (!r.ok) continue;
+      clearTimeout(to);
+      if (!r.ok) { tried.push(m + ':' + r.status); continue; }
       const j = await r.json();
       const t = (((j.candidates || [])[0] || {}).content || {}).parts;
       const txt = (t || []).map(p => p.text || '').join('');
       const out = JSON.parse(txt.replace(/^```json|```$/g, '').trim());
-      res.status(200).json({ say: String(out.say || '').slice(0, 400), goto: String(out.goto || ''), alts: (out.alts || []).slice(0, 3).map(String) });
+      res.status(200).json({ say: String(out.say || '').slice(0, 400), goto: String(out.goto || ''), alts: (out.alts || []).slice(0, 3).map(String), m, ms: Date.now() - t0 });
       return;
-    } catch (e) { /* try next model */ }
+    } catch (e) { tried.push(m + ':' + (e.name || 'err')); }
   }
-  res.status(502).json({ error: 'ai' });
+  res.status(502).json({ error: 'ai', tried });
 };
