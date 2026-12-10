@@ -19,7 +19,6 @@ ${catalog}`;
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET' && req.query && req.query.models === '1' && process.env.GEMINI_API_KEY) { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY } }); const j = await r.json(); res.status(200).json((j.models || []).filter(x => /generateContent/.test((x.supportedGenerationMethods || []).join())).map(x => x.name)); return; }
   if (req.method !== 'POST') { res.status(405).json({ error: 'method' }); return; }
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0] || 'x';
   const now = Date.now(), list = (hits.get(ip) || []).filter(t => now - t < 60000);
@@ -35,11 +34,11 @@ module.exports = async (req, res) => {
   const contents = [];
   hist.forEach(h => { if (h && h.q && h.a) { contents.push({ role: 'user', parts: [{ text: String(h.q).slice(0, 300) }] }); contents.push({ role: 'model', parts: [{ text: String(h.a).slice(0, 600) }] }); } });
   contents.push({ role: 'user', parts: [{ text: q }] });
-  const models = body.bench ? [body.bench] : ['gemini-flash-lite-latest', 'gemini-flash-latest'];
+  const models = ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
   const t0 = Date.now(); const tried = [];
   for (const m of models) {
     try {
-      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 9000);
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 7000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         signal: ac.signal, body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 500 } })

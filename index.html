@@ -3686,14 +3686,25 @@ window.HUB={"verificado":"2026-12-08","herramientas":[{"id":"chatgpt","nombre":"
     function stop() { if (rec) { try { rec.stop(); } catch (e) {} } listening = false; mark(); }
     function mark() { if (!panel) return; var m = $(".vg__mic", panel); if (m) { m.classList.toggle("is-on", listening); $(".vg__lbl", m).textContent = listening ? "Escuchando… tocá para cortar" : "Tocá y hablá"; } }
     function localAnswer(q) {
-      var r = search(q).slice(0, 4);
+      var r = search(q);
+      if (/herramient|\bapp\b|aplicaci|program|qu[eé] (uso|usar|me recomend)|recomend|sirve para/i.test(q)) { var tl = r.filter(function (o) { return o.type === "herramienta"; }); if (tl.length) r = tl.concat(r.filter(function (o) { return o.type !== "herramienta"; })); }
+      r = r.slice(0, 4);
       if (!r.length) return { say: "No lo encontré. Probá con otras palabras, por ejemplo «video», «vender» o «resumir».", goto: "", alts: ["tab:niveles", "sec:herramientas", "sec:prompts"] };
       var code = function (o) { return ({ herramienta: "tool:", extension: "ext:", prompt: "prompt:", lab: "lab:", guia: "guia:", profesion: "prof:" }[o.type] || "") + o.id; };
       var codes = r.filter(function (o) { return o.type !== "glosario"; }).map(code);
-      return { say: "Esto es lo que más se parece: " + r[0].title + ". Te lo abro.", goto: codes[0] || "", alts: codes.slice(1) };
+      var first = r[0].type === "herramienta" && TOOL[r[0].id] ? "Te recomiendo " + r[0].title + ": " + (TOOL[r[0].id].que_hace || r[0].sub) : "Te llevo a " + r[0].title + ".";
+      return { say: first, goto: codes[0] || "", alts: codes.slice(1) };
+    }
+    function toolInfo(code) {
+      var m = /^tool:(.+)$/.exec(code || ""), t = m && TOOL[m[1]];
+      if (!t) return "";
+      var acc = t.acceso === "Gratis" ? "Es gratis." : "Es gratis con límites" + (t.limites_gratis ? ": " + t.limites_gratis.replace(/\.$/, "") + "." : ".");
+      return acc + (t.espanol === "Sí" ? " Está en español." : "");
     }
     function act(out, q) {
-      setSay(out.say || "Listo."); speak(out.say);
+      var say = (out.say || "Listo.") + (toolInfo(out.goto) ? " " + toolInfo(out.goto) : "") + (out.goto && /^tool:/.test(out.goto) ? " Te abro la ficha con los pasos para empezar." : "");
+      out = { say: say, goto: out.goto, alts: out.alts };
+      setSay(say); speak(say);
       setAlts(out.alts || []);
       hist.push({ q: q, a: JSON.stringify(out) }); hist = hist.slice(-4);
       var h = toHash(out.goto);
@@ -3704,7 +3715,7 @@ window.HUB={"verificado":"2026-12-08","herramientas":[{"id":"chatgpt","nombre":"
       if (panel) panel.classList.remove("is-min");
       var done = false;
       var fallback = function () { if (done) return; done = true; act(localAnswer(q), q); };
-      var timer = setTimeout(fallback, 9000);
+      var timer = setTimeout(fallback, 15000);
       try {
         fetch("/api/guia", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q, hist: hist }) })
           .then(function (r) { if (!r.ok) throw 0; return r.json(); })
