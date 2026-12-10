@@ -35,14 +35,14 @@ module.exports = async (req, res) => {
   const contents = [];
   hist.forEach(h => { if (h && h.q && h.a) { contents.push({ role: 'user', parts: [{ text: String(h.q).slice(0, 300) }] }); contents.push({ role: 'model', parts: [{ text: String(h.a).slice(0, 600) }] }); } });
   contents.push({ role: 'user', parts: [{ text: q }] });
-  const models = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
+  const models = body.bench ? [body.bench] : ['gemini-flash-lite-latest', 'gemini-flash-latest'];
   const t0 = Date.now(); const tried = [];
   for (const m of models) {
     try {
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 9000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        signal: ac.signal, body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 500, thinkingConfig: { thinkingBudget: 0 } } })
+        signal: ac.signal, body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 500 } })
       });
       clearTimeout(to);
       if (!r.ok) { let et = ''; try { et = (await r.text()).slice(0, 200); } catch (e) {} tried.push(m + ':' + r.status + ':' + et); continue; }
