@@ -1585,6 +1585,7 @@ body:has(.modal) .vg-fab{display:none}
 .vg__mic.is-on .vg__dot{animation:vgPulse 1s ease-in-out infinite}
 @keyframes vgPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.vg__box,.vg__mic.is-on .vg__dot{animation:none}}
+.vg__alt--go{display:inline-flex;align-items:center;text-decoration:none;background:var(--tq);color:#fff;border-color:transparent;font-weight:600}
 
     </style>
   </head>
@@ -3657,13 +3658,28 @@ window.HUB={"verificado":"2026-12-08","herramientas":[{"id":"chatgpt","nombre":"
       if (!panel) return;
       $(".vg__alts", panel).innerHTML = codes.filter(function (c) { return toHash(c); }).map(function (c) { return '<button type="button" class="vg__alt" data-vg="' + esc(c) + '">' + esc(nameOf(c)) + "</button>"; }).join("");
     }
+    var inApp = /; wv\)|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent || "");
+    function micHelp() {
+      if (!panel) return;
+      if (inApp && /android/i.test(navigator.userAgent || "")) {
+        setSay("Esta ventana no deja usar el micrófono. Abrí la página en Chrome y ahí te va a pedir permiso.");
+        $(".vg__alts", panel).innerHTML = '<a class="vg__alt vg__alt--go" href="intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end">Abrir en Chrome</a>';
+      } else {
+        setSay("El micrófono está bloqueado para esta página. Tocá el candado o los ajustes al lado de la dirección, entrá a Permisos, poné Micrófono en Permitir y recargá.");
+      }
+    }
     function listen() {
       if (!SR) return;
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && !listen.ok) {
+        setSay("Pidiendo permiso para el micrófono…", true);
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) { st.getTracks().forEach(function (t) { t.stop(); }); listen.ok = true; listen(); }).catch(function () { micHelp(); });
+        return;
+      }
       try { speechSynthesis.cancel(); } catch (e) {}
       rec = new SR(); rec.lang = "es-AR"; rec.interimResults = true; rec.maxAlternatives = 1;
       var finalT = "";
       rec.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) { t += e.results[i][0].transcript; if (e.results[i].isFinal) finalT = t; } setSay("«" + t + "»", true); };
-      rec.onerror = function (e) { listening = false; mark(); if (e.error === "not-allowed" || e.error === "service-not-allowed") setSay("Necesito permiso para el micrófono. Si no, escribilo abajo."); };
+      rec.onerror = function (e) { listening = false; mark(); if (e.error === "not-allowed" || e.error === "service-not-allowed") micHelp(); else if (e.error === "no-speech") setSay("No te escuché. Tocá el botón y hablá de nuevo."); };
       rec.onend = function () { listening = false; mark(); if (finalT.trim()) ask(finalT.trim()); };
       try { rec.start(); listening = true; mark(); setSay("Te escucho…", true); } catch (e) { listening = false; mark(); }
     }
