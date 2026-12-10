@@ -19,6 +19,7 @@ ${catalog}`;
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET' && req.query && req.query.models === '1' && process.env.GEMINI_API_KEY) { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY } }); const j = await r.json(); res.status(200).json((j.models || []).filter(x => /generateContent/.test((x.supportedGenerationMethods || []).join())).map(x => x.name)); return; }
   if (req.method !== 'POST') { res.status(405).json({ error: 'method' }); return; }
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0] || 'x';
   const now = Date.now(), list = (hits.get(ip) || []).filter(t => now - t < 60000);
@@ -44,7 +45,7 @@ module.exports = async (req, res) => {
         signal: ac.signal, body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 500, thinkingConfig: { thinkingBudget: 0 } } })
       });
       clearTimeout(to);
-      if (!r.ok) { tried.push(m + ':' + r.status); continue; }
+      if (!r.ok) { let et = ''; try { et = (await r.text()).slice(0, 200); } catch (e) {} tried.push(m + ':' + r.status + ':' + et); continue; }
       const j = await r.json();
       const t = (((j.candidates || [])[0] || {}).content || {}).parts;
       const txt = (t || []).map(p => p.text || '').join('');
