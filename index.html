@@ -1643,6 +1643,13 @@ body:has(.modal) .vg-fab{display:none}
 @media (min-width:900px){.si{margin:-32px -32px -24vh}.si__hint{bottom:8vh}}
 @media (prefers-reduced-motion:reduce){.si{display:none}.home.has-si .home__hero .hero__logo{display:block}}
 
+/* video scroll intro */
+.si--v{height:220vh;height:220svh;margin-bottom:-6svh;background:#04050b}
+.si--v .si__stick{background:#04050b}
+.si__cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.si--v .si__hint{color:#C7D2FE;z-index:1}
+@media (min-width:900px){.si--v{margin-bottom:-6vh}}
+
     </style>
   </head>
   <body>
@@ -2237,8 +2244,8 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
       ["#aprende/tab-niveles", "school", "Aprender desde cero", " h-or"]
     ];
     var top = TOP5.filter(function (id) { return TOOL[id]; });
-    var si = !reduced && window.MATIAS_BRAIN;
-    main.innerHTML = '<div class="home' + (si ? " has-si" : "") + '">' + (si ? scrollIntroHTML() : "") +
+    var si = !reduced;
+    main.innerHTML = '<div class="home' + (si ? " has-si" : "") + '">' + (si ? siVideoHTML() : "") +
       '<section class="home__hero"><canvas id="neural" aria-hidden="true"></canvas><div class="home__in">' +
       '<img class="hero__logo" src="' + LOGO + '" alt="MatIAs" width="600" height="400"><h1>¿Qué querés hacer con IA?</h1>' +
       '<p class="hero__sub">Herramientas gratis, prompts listos y guías, sin vueltas.</p>' +
@@ -2262,14 +2269,14 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
     });
     main.addEventListener("click", function (e) { if (out.innerHTML && !e.target.closest(".home__hero")) out.innerHTML = ""; });
     stopNeural = startNeural($("#neural", main));
-    if (si) stopSI = startScrollIntro(main);
+    if (si) stopSI = startVideoIntro(main);
   }
 
   /* scroll intro: MatIAs letters gather, brain lights up, IA ignites; driven by scroll, reversible */
   var stopSI = null;
   var SI_L = [["M", "#0EA5E9"], ["a", "#2F6BFF"], ["t", "#7B2FFF"], ["I", ""], ["A", ""], ["s", "#C026D3"]];
   var SI_OFF = [[-0.55, 0.35, -38], [0.7, -0.15, 26], [-0.45, 0.85, 52], [0.15, 1, -70], [0.75, 0.6, 34], [-0.1, 0.55, -28]];
-  function scrollIntroHTML() {
+  function siLettersHTML() {
     return '<section class="si" aria-label="MatIAs Tools"><div class="si__stick">' +
       '<div class="si__brain" aria-hidden="true"><span class="si__glow"></span><img class="si__dim" src="' + window.MATIAS_BRAIN_DIM + '" alt="" width="440" height="196"><img class="si__on" src="' + window.MATIAS_BRAIN + '" alt="" width="440" height="196"></div>' +
       '<p class="si__word" role="img" aria-label="MatIAs"><span class="si__iaglow" aria-hidden="true"></span>' + SI_L.map(function (l, i) {
@@ -2279,7 +2286,76 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
       '<p class="si__tag">Herramientas de IA gratis, sin vueltas</p>' +
       '<p class="si__hint" aria-hidden="true">Deslizá ' + ic("chevd", "ic--s") + "</p></div></section>";
   }
-  function startScrollIntro(root) {
+  /* scroll intro (video): 72 frames of Matías' logo reveal on a canvas, scrubbed by scroll */
+  var SI_N = 72;
+  function siFrame(i) { return "intro/f" + ("00" + (i + 1)).slice(-3) + ".webp"; }
+  function siVideoHTML() {
+    return '<section class="si si--v" aria-label="MatIAs Tools, Soluciones Inteligentes"><div class="si__stick">' +
+      '<canvas class="si__cv" aria-hidden="true"></canvas>' +
+      '<p class="si__hint" aria-hidden="true">Deslizá ' + ic("chevd", "ic--s") + "</p></div></section>";
+  }
+  function startVideoIntro(root) {
+    var st = $(".si", root);
+    if (!st) return null;
+    var stick = $(".si__stick", st), cv = $(".si__cv", st), hint = $(".si__hint", st), ctx = cv.getContext && cv.getContext("2d");
+    var imgs = [], ok = [], cur = -1, raf = 0, dead = false, stopL = null, w = 0, h = 0;
+    function fallback() {
+      if (dead) return; dead = true; unbind();
+      var tmp = document.createElement("div"); tmp.innerHTML = siLettersHTML();
+      st.parentNode.replaceChild(tmp.firstChild, st);
+      if (window.MATIAS_BRAIN) stopL = startLettersIntro(root); else { var n = $(".si", root); if (n) n.remove(); root.querySelector(".home").classList.remove("has-si"); }
+    }
+    if (!ctx) { fallback(); return function () { if (stopL) stopL(); }; }
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = stick.clientWidth; h = stick.clientHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var c = cur; cur = -1; draw(c < 0 ? 0 : c);
+    }
+    function draw(i) {
+      var j = i;
+      while (j > 0 && !ok[j]) j--;
+      if (!ok[j]) { j = i; while (j < SI_N - 1 && !ok[j]) j++; }
+      if (!ok[j] || j === cur) return;
+      cur = j;
+      var im = imgs[j], s = Math.min(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+      ctx.fillStyle = "#04050b"; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+    function prog() {
+      var total = st.offsetHeight - window.innerHeight;
+      return total > 0 ? Math.min(1, Math.max(0, -st.getBoundingClientRect().top / total)) : 1;
+    }
+    function frame() {
+      raf = 0;
+      var p = prog(), i = Math.round(Math.min(1, p / 0.85) * (SI_N - 1));
+      if (i !== cur) { var c0 = cur; draw(i); if (cur === c0 && ok[i]) cur = i; }
+      hint.style.opacity = (1 - Math.min(1, p / 0.1)).toFixed(3);
+    }
+    var req = function () { if (!raf) raf = requestAnimationFrame(frame); };
+    function load(i, cb) {
+      var im = new Image();
+      im.decoding = "async";
+      im.onload = function () { ok[i] = true; if (!dead) { var want = Math.round(Math.min(1, prog() / 0.85) * (SI_N - 1)); if (Math.abs(want - i) <= Math.abs(want - cur) || cur < 0) { cur = -1; draw(want); } } cb && cb(true); };
+      im.onerror = function () { cb && cb(false); };
+      im.src = siFrame(i);
+      imgs[i] = im;
+    }
+    function unbind() { window.removeEventListener("scroll", req); window.removeEventListener("resize", size); if (raf) cancelAnimationFrame(raf); }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", size);
+    size();
+    load(0, function (good) {
+      if (!good) { fallback(); return; }
+      var next = 1, active = 0;
+      (function pump() {
+        while (!dead && active < 4 && next < SI_N) { active++; load(next++, function () { active--; pump(); }); }
+      })();
+    });
+    return function () { dead = true; unbind(); if (stopL) stopL(); };
+  }
+  function startLettersIntro(root) {
     var st = $(".si", root);
     if (!st) return null;
     var lts = $$(".si__l", st), on = $(".si__on", st), glow = $(".si__glow", st), iag = $(".si__iaglow", st), tag = $(".si__tag", st), hint = $(".si__hint", st), ia = $$(".si__l--ia", st);
