@@ -1624,7 +1624,8 @@ body:has(.modal) .vg-fab{display:none}
 @media (prefers-reduced-motion:reduce){.pg-demo--parallax i{animation:none}}
 
 /* scroll intro (home): letters gather, brain lights, IA ignites */
-.si{position:relative;height:250vh;height:250svh;margin:-24px -16px 0}
+.si{position:relative;height:230vh;height:230svh;margin:-24px -16px -24svh}
+.home.has-si>.home__hero{z-index:2}
 .si__stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;contain:paint}
 .si__brain{position:relative;width:min(72vw,330px);aspect-ratio:440/196}
 .si__brain img{position:absolute;inset:0;width:100%;height:100%}
@@ -1639,7 +1640,7 @@ body:has(.modal) .vg-fab{display:none}
 .si__tag{margin:10px 0 0;font-weight:600;font-size:clamp(15px,4.2vw,19px);color:var(--tx2);opacity:0;text-align:center;padding:0 20px}
 .si__hint{position:absolute;bottom:max(76px,10svh);left:0;right:0;margin:0;display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;color:var(--tx2)}
 .home.has-si .home__hero .hero__logo{display:none}
-@media (min-width:900px){.si{margin:-32px -32px 0}.si__hint{bottom:8vh}}
+@media (min-width:900px){.si{margin:-32px -32px -24vh}.si__hint{bottom:8vh}}
 @media (prefers-reduced-motion:reduce){.si{display:none}.home.has-si .home__hero .hero__logo{display:block}}
 
     </style>
@@ -2267,7 +2268,7 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
   /* scroll intro: MatIAs letters gather, brain lights up, IA ignites; driven by scroll, reversible */
   var stopSI = null;
   var SI_L = [["M", "#0EA5E9"], ["a", "#2F6BFF"], ["t", "#7B2FFF"], ["I", ""], ["A", ""], ["s", "#C026D3"]];
-  var SI_OFF = [[-0.95, -0.6, -38], [0.75, -0.8, 26], [-0.55, 0.7, 52], [0.2, -1, -70], [0.9, 0.55, 34], [-0.25, 0.9, -28]];
+  var SI_OFF = [[-0.55, 0.35, -38], [0.7, -0.15, 26], [-0.45, 0.85, 52], [0.15, 1, -70], [0.75, 0.6, 34], [-0.1, 0.55, -28]];
   function scrollIntroHTML() {
     return '<section class="si" aria-label="MatIAs Tools"><div class="si__stick">' +
       '<div class="si__brain" aria-hidden="true"><span class="si__glow"></span><img class="si__dim" src="' + window.MATIAS_BRAIN_DIM + '" alt="" width="440" height="196"><img class="si__on" src="' + window.MATIAS_BRAIN + '" alt="" width="440" height="196"></div>' +
@@ -2293,8 +2294,8 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
       last = p;
       lts.forEach(function (l, i) {
         var o = SI_OFF[i], t = ease(seg(p, i * 0.035, 0.5 + i * 0.035)), k = 1 - t;
-        l.style.transform = "translate3d(" + (o[0] * vw * 0.42 * k).toFixed(1) + "px," + (o[1] * vh * 0.36 * k).toFixed(1) + "px,0) rotate(" + (o[2] * k).toFixed(1) + "deg) scale(" + (0.72 + 0.28 * t).toFixed(3) + ")";
-        l.style.opacity = (0.3 + 0.7 * t).toFixed(3);
+        l.style.transform = "translate3d(" + (o[0] * vw * 0.34 * k).toFixed(1) + "px," + (o[1] * vh * 0.3 * k).toFixed(1) + "px,0) rotate(" + (o[2] * k).toFixed(1) + "deg) scale(" + (0.72 + 0.28 * t).toFixed(3) + ")";
+        l.style.opacity = (0.5 + 0.5 * t).toFixed(3);
       });
       var b = seg(p, 0.18, 0.78), c = ease(seg(p, 0.56, 0.86)), g = seg(p, 0.8, 0.97);
       on.style.opacity = b.toFixed(3);
