@@ -4893,7 +4893,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
       x.lineWidth = 10; cols.forEach(function (cl, k) { x.strokeStyle = cl; x.beginPath(); x.moveTo(100 + k * 160, 120); x.lineTo(180 + k * 160, 120); x.stroke(); });
       var logo = new Image(), cup = new Image(), n = 0;
       function done() {
-        if (++n < 2) return;
+        if (++n < 3) return;
         try { x.drawImage(logo, 390, 170, 300, 300 * (logo.naturalHeight / logo.naturalWidth || 1)); } catch (e) {}
         x.textAlign = "center"; x.fillStyle = "#FFD54A"; x.font = "800 54px system-ui,sans-serif";
         x.fillText(cert ? "CERTIFICADO" : "MUNDO " + (w + 1) + " SUPERADO", 540, 590);
@@ -4924,7 +4924,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
   function certCanvas(name) {
     return loadCertFonts().then(function () { return new Promise(function (res) {
       var c = document.createElement("canvas"); c.width = 1920; c.height = 1080; var x = c.getContext("2d");
-      var tpl = new Image(), logo = new Image(), n = 0, NAVY = "#1D2B4F", GOLD = "#A9843A", SERIF = "Georgia,'Noto Serif','Times New Roman',serif";
+      var tpl = new Image(), logo = new Image(), sig = new Image(), n = 0, NAVY = "#1D2B4F", GOLD = "#A9843A", SERIF = "Georgia,'Noto Serif','Times New Roman',serif";
       function T(t, y, f, col, cx) { x.font = f; x.fillStyle = col; x.textAlign = "center"; x.fillText(t, cx || 960, y); }
       function fit(t, f, size, max) { do { x.font = f.replace("%", size); size -= 2; } while (x.measureText(t).width > max && size > 20); return x.font; }
       function done() {
@@ -4938,29 +4938,29 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
         x.strokeStyle = GOLD; x.lineWidth = 2; x.beginPath(); x.moveTo(560, 548); x.lineTo(1360, 548); x.stroke();
         T("Por haber completado con éxito los " + WORLDS.length + " mundos de la", 594, "26px " + SERIF, NAVY);
         T("GALAXIA DE CONOCIMIENTOS DE IA DE MATIAS", 662, fit("GALAXIA DE CONOCIMIENTOS DE IA DE MATIAS", "600 %px CertCaps," + SERIF, 52, 1450), NAVY);
-        T("Acreditando conocimientos básicos, intermedios y avanzados en Inteligencia Artificial.", 700, "italic 23px " + SERIF, NAVY);
-        T("Este certificado respalda el conocimiento y dominio en:", 744, "24px " + SERIF, NAVY);
+        T("Acreditando conocimientos básicos, intermedios y avanzados en Inteligencia Artificial.", 694, "italic 23px " + SERIF, NAVY);
+        T("Este certificado respalda el conocimiento y dominio en:", 728, "24px " + SERIF, NAVY);
         x.textAlign = "left";
         WORLDS.forEach(function (w, k) {
-          var col = k < 3 ? 0 : 1, row = k % 3, px = col ? 1095 : 290, py = 788 + row * 34;
+          var col = k < 3 ? 0 : 1, row = k % 3, px = col ? 1095 : 290, py = 764 + row * 30;
           var gr = x.createRadialGradient(px - 3, py - 12, 2, px, py - 8, 13); gr.addColorStop(0, "#FFF1B8"); gr.addColorStop(.6, "#D9A93A"); gr.addColorStop(1, "#8C6418");
           x.fillStyle = gr; x.beginPath(); x.arc(px, py - 8, 12, 0, 7); x.fill();
-          x.font = fit((k + 1) + ". " + w.t, "%px " + SERIF, 23, 540); x.fillStyle = NAVY; x.fillText((k + 1) + ". " + w.t, px + 22, py);
+          x.font = fit((k + 1) + ". " + w.t, "%px " + SERIF, 20, 540); x.fillStyle = NAVY; x.fillText((k + 1) + ". " + w.t, px + 22, py);
         });
         var d = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
         x.textAlign = "left"; x.font = "22px " + SERIF; x.fillStyle = NAVY; x.fillText("Fecha de emisión: " + d, 250, 922);
         x.strokeStyle = GOLD; x.beginPath(); x.moveTo(250, 932); x.lineTo(700, 932); x.stroke();
         x.font = "17px " + SERIF; x.fillText("Aprendé gratis en " + SITE + "  ·  @" + IG, 250, 962);
-        x.textAlign = "center"; x.font = "46px CertScript,cursive"; x.fillStyle = NAVY; x.fillText("Matías Gómez", 1450, 914);
-        x.strokeStyle = GOLD; x.beginPath(); x.moveTo(1240, 926); x.lineTo(1660, 926); x.stroke();
-        T("Firma autorizada", 952, "22px " + SERIF, NAVY, 1450); T("Dirección Académica · MatIAs Soluciones Inteligentes", 975, "17px " + SERIF, NAVY, 1450);
+        x.textAlign = "center"; if (sig.naturalWidth) { var sw = 112 * sig.naturalWidth / sig.naturalHeight; x.drawImage(sig, 1450 - sw / 2, 834, sw, 112); } else { x.font = "46px CertScript,cursive"; x.fillStyle = NAVY; x.fillText("MatIAs", 1450, 924); }
+        x.strokeStyle = GOLD; x.beginPath(); x.moveTo(1240, 940); x.lineTo(1660, 940); x.stroke();
+        T("Firma autorizada", 964, "22px " + SERIF, NAVY, 1450); T("Dirección Académica · MatIAs Soluciones Inteligentes", 984, "17px " + SERIF, NAVY, 1450);
         x.save(); x.translate(960, 900); x.font = "600 13px CertCaps," + SERIF; x.fillStyle = "#6B4A0E"; x.textAlign = "center";
         var st = "MATIAS SOLUCIONES INTELIGENTES • GALAXIA DE IA • ", step = Math.PI * 2 / st.length;
         for (var i = 0; i < st.length; i++) { x.save(); x.rotate(i * step - Math.PI / 2 + Math.PI / 2); x.translate(0, -76); x.fillText(st[i], 0, 0); x.restore(); }
         x.restore();
         c.toBlob(function (b) { res(b); }, "image/png");
       }
-      tpl.onload = tpl.onerror = done; logo.onload = logo.onerror = done; tpl.src = "cert/tpl.webp"; logo.src = LOGO;
+      tpl.onload = tpl.onerror = done; logo.onload = logo.onerror = done; sig.onload = sig.onerror = done; sig.src = "cert/firma.webp"; tpl.src = "cert/tpl.webp"; logo.src = LOGO;
     }); });
   }
   function shareStory(w, cert, btn) {
