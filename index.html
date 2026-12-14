@@ -1766,6 +1766,16 @@ body:has(.modal) .vg-fab{display:none}
 .wc.is-in .wc__sh{animation:wvIn .45s cubic-bezier(.22,1,.36,1) both .95s}
 .wc__box{max-height:100svh;overflow:auto}
 
+.gxn{margin:14px 0 4px;padding:16px;border-radius:18px;background:#fff;border:2px solid #7B2FFF;box-shadow:0 6px 18px rgba(123,47,255,.12)}
+.gxn__t{font-weight:800;font-size:17px;margin:0 0 4px}
+.gxn__in{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1.5px solid #c9c2e8;font:inherit;font-size:16px;margin:10px 0 8px;background:#fff;color:#111}
+.gxn__err{color:#C2185B;font-size:13px;margin:0 0 8px}
+.gxn .btn--primary{width:100%}
+.gxn--ok{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-color:#e3def5;box-shadow:none}
+.gxn--ok p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.gxn__fix{padding:6px 12px;font-size:13px;min-height:36px}
+.gx-wrap--wait{opacity:.45}
+
     </style>
   </head>
   <body>
@@ -4774,13 +4784,28 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
     return '<div class="info lv-head"><h3 class="gx-title">La galaxia de conocimientos de IA de Mat<span class="bia">IA</span>s</h3><p>' + WORLDS.length + ' mundos, de lo más simple a lo más avanzado. Tocá un mundo para entrar.</p>' +
       '<p class="count" aria-live="polite" style="margin:14px 0 6px">' + got + " de " + tot + ' niveles</p><div class="progress" aria-hidden="true"><span style="width:' + Math.round(got / tot * 100) + '%"></span></div></div>' +
       (all ? '<div class="lv-badge"><span class="lv-badge__ic lv-badge__ic--t">' + LV_TROPHY + '</span><div><p class="lv-badge__t">¡Conquistaste la galaxia!</p><p class="small">Superaste los ' + WORLDS.length + ' mundos. Compartí tu certificado y etiquetá a @' + IG + '.</p></div><button type="button" class="btn btn--primary" data-share="' + (WORLDS.length - 1) + '" data-cert="1">🎓 Mi certificado</button><a class="btn btn--primary" href="https://wa.me/5492615592708" target="_blank" rel="noopener">' + ic("wa", "ic--s") + "Escribime por WhatsApp</a></div>" : "") +
-      '<div class="gx-wrap"><div class="gx" id="gx"><svg class="gx__orb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="47" rx="35" ry="35"/><ellipse cx="50" cy="47" rx="22" ry="22" class="gx__orb2"/></svg>' +
+      gxNameHTML() + '<div class="gx-wrap' + (gxName() ? "" : " gx-wrap--wait") + '"><div class="gx" id="gx"><svg class="gx__orb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="47" rx="35" ry="35"/><ellipse cx="50" cy="47" rx="22" ry="22" class="gx__orb2"/></svg>' +
       '<div class="gx__sun" aria-hidden="true"><span class="gx__halo"></span><img src="' + LOGO + '" alt="" draggable="false"></div><ol class="gx__pl">' +
       WORLDS.map(function (w, k) {
         var s = wState(k), p = GX_PTS[k % GX_PTS.length], c = wCount(k);
         return '<li class="gx-p is-' + s + '" style="left:' + p[0] + "%;top:" + p[1] + "%;--h:var(" + WCOLS[k % WCOLS.length] + ");--dl:" + (-k * 0.9) + 's"><button type="button" data-world="' + k + '"' + (s === "locked" ? ' aria-disabled="true"' : "") + ' aria-label="Mundo ' + (k + 1) + ": " + esc(w.t) + ", " + c + " de " + w.niveles.length + ' niveles"><span class="gx-p__b' + (k % 2 ? " gx-p__b--ring" : "") + '"><span class="gx-p__n">' + (s === "locked" ? LV_LOCK : k + 1) + "</span>" + (s === "done" ? '<span class="gx-p__cup">' + LV_TROPHY + "</span>" : "") + '</span><span class="gx-p__l"><small>Mundo ' + (k + 1) + " · " + c + "/" + w.niveles.length + "</small>" + esc(w.t) + "</span></button></li>";
       }).join("") + "</ol></div></div>";
   }
+  function gxName() { return String(store.get("mh-name", "") || "").trim(); }
+  var gxEdit = false;
+  function gxNameHTML() {
+    var n = gxName();
+    if (n && !gxEdit) return '<div class="gxn gxn--ok"><p>Alumno: <b>' + esc(n) + '</b></p><button type="button" class="btn gxn__fix" data-gxn-edit>Corregir</button></div>';
+    return '<form class="gxn" data-gxn novalidate><p class="gxn__t">' + (n ? "Corregí tu nombre" : "Antes de empezar, registrate") + '</p><p class="small">Escribí tu nombre y apellido como querés que salga en tu certificado.</p><input id="gxn-in" class="gxn__in" aria-label="Nombre y apellido" maxlength="40" autocomplete="name" placeholder="Ej: Micaela Gómez" value="' + esc(n) + '"><p class="gxn__err" role="alert" hidden>Escribí nombre y apellido.</p><button type="submit" class="btn btn--primary">' + (n ? "Guardar" : "Empezar la galaxia") + "</button></form>";
+  }
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest && e.target.closest("[data-gxn]"); if (!f) return; e.preventDefault();
+    var v = $("#gxn-in", f).value.replace(/\s+/g, " ").trim();
+    if (v.split(" ").length < 2 || v.length < 5) { var er = $(".gxn__err", f); er.hidden = false; $("#gxn-in", f).focus(); return; }
+    v = v.split(" ").map(function (p) { return p.charAt(0).toLocaleUpperCase("es-AR") + p.slice(1); }).join(" ");
+    store.set("mh-name", v); gxEdit = false; aprDraw(); toast("¡Listo, " + v.split(" ")[0] + "! Ya podés entrar al Mundo 1");
+  });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-gxn-edit]")) { gxEdit = true; aprDraw(); var i = $("#gxn-in"); if (i) i.focus(); } });
   function worldHTML(w) {
     var W = WORLDS[w], d = lvDone(w), n = wCount(w), L = W.niveles;
     var path = LV_PTS.map(function (p, i) {
@@ -4799,6 +4824,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
   }
   var RM = function () { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; };
   function gxEnter(k, btn) {
+    if (!gxName()) { toast("Primero escribí tu nombre y apellido"); var ni = $("#gxn-in"); if (ni) ni.focus(); return; }
     if (wState(k) === "locked") { toast("Completá el Mundo " + k + " para abrir este"); return; }
     var gx = $("#gx");
     if (!gx || RM()) { lvWorld = k; aprDraw(); return; }
@@ -4947,7 +4973,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
           x.fillStyle = gr; x.beginPath(); x.arc(px, py - 8, 12, 0, 7); x.fill();
           x.font = fit((k + 1) + ". " + w.t, "%px " + SERIF, 20, 540); x.fillStyle = NAVY; x.fillText((k + 1) + ". " + w.t, px + 22, py);
         });
-        var d = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
+        var cd = new Date(store.get("mh-cert-date", "") || Date.now()); if (isNaN(cd)) cd = new Date(); var d = cd.toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
         x.textAlign = "left"; x.font = "22px " + SERIF; x.fillStyle = NAVY; x.fillText("Fecha de emisión: " + d, 250, 922);
         x.strokeStyle = GOLD; x.beginPath(); x.moveTo(250, 932); x.lineTo(700, 932); x.stroke();
         
@@ -4964,8 +4990,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
     }); });
   }
   function shareStory(w, cert, btn) {
-    var inp = document.getElementById("wc-name"), name = (inp && inp.value.trim()) || store.get("mh-name", "");
-    if (inp) store.set("mh-name", name);
+    var name = gxName();
     if (cert && !name) { name = (window.prompt("Tu nombre y apellido para el certificado") || "").trim().slice(0, 40); if (!name) return; store.set("mh-name", name); }
     var txt = (cert ? "¡Terminé La galaxia de conocimientos de IA de MatIAs! 🏆" : "¡Superé el Mundo " + (w + 1) + " de la galaxia de IA de MatIAs! 🏆") + " Aprendé gratis en " + SITE + " @" + IG;
     try { navigator.clipboard && navigator.clipboard.writeText(txt); } catch (e) {}
@@ -4979,7 +5004,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
     });
   }
   function shareBlock(w, cert) {
-    return '<div class="wc__sh"><label class="wc__lb" for="wc-name">' + (cert ? "Tu nombre para el certificado" : "Tu nombre para la insignia") + '</label><input id="wc-name" class="wc__in" maxlength="28" autocomplete="name" placeholder="Ej: Micaela Gómez" value="' + esc(store.get("mh-name", "")) + '">' +
+    return '<div class="wc__sh">' +
       '<button type="button" class="btn btn--primary wc__share" data-share="' + w + '" data-cert="' + (cert ? 1 : 0) + '">📲 ' + (cert ? "Compartir mi certificado" : "Compartir en mi historia") + '</button><p class="wc__tip">' + (cert ? "Compartilo en tu historia, LinkedIn o WhatsApp y etiquetá a" : "Subila a tu historia de Instagram y etiquetá a") + ' <b>@' + IG + '</b>. El texto ya queda copiado.</p></div>';
   }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-share]"); if (b) shareStory(+b.getAttribute("data-share"), b.getAttribute("data-cert") === "1", b); });
@@ -5026,7 +5051,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
       $$("[data-lvq]", m).forEach(function (x) { x.disabled = true; });
       b.classList.add("is-ok");
       if (qi < qs.length - 1) { msg.className = "lv-q__msg is-ok"; msg.textContent = "¡Bien!"; $("#lv-next", m).innerHTML = '<button type="button" class="btn btn--primary" data-lvnq>Siguiente pregunta</button>'; return; }
-      var d = lvDone(w); d[i] = true; store.set(wKey(w), d);
+      var d = lvDone(w); d[i] = true; store.set(wKey(w), d); if (WORLDS.every(function (x, k) { return wDone(k); }) && !store.get("mh-cert-date", "")) store.set("mh-cert-date", new Date().toISOString());
       msg.className = "lv-q__msg is-ok"; msg.textContent = boss ? "¡Venciste al jefe final!" : "¡Nivel superado! Ganaste una medalla de oro";
       var allDone = wDone(w);
       $("#lv-next", m).innerHTML = allDone ? '<button type="button" class="btn btn--primary" data-lvworld>🏆 Recibir la copa del mundo</button>' : i + 1 < L.length ? '<button type="button" class="btn btn--primary" data-lvnext>Siguiente nivel</button>' : '<button type="button" class="btn btn--primary" data-close>Volver al mapa</button>';
