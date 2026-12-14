@@ -4888,7 +4888,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
       for (var k = 0; k < 160; k++) { x.globalAlpha = .25 + Math.random() * .6; x.fillStyle = "#fff"; x.beginPath(); x.arc(Math.random() * 1080, Math.random() * 1920, Math.random() * 2.6, 0, 7); x.fill(); }
       x.globalAlpha = 1;
       var cols = ["#00E5FF", "#7B2FFF", "#FF2E9A", "#FF8A00", "#FFD54A", "#22C55E"];
-      x.lineWidth = 10; cols.forEach(function (cl, k) { x.strokeStyle = cl; x.beginPath(); x.moveTo(140 + k * 160, 120); x.lineTo(220 + k * 160, 120); x.stroke(); });
+      x.lineWidth = 10; cols.forEach(function (cl, k) { x.strokeStyle = cl; x.beginPath(); x.moveTo(100 + k * 160, 120); x.lineTo(180 + k * 160, 120); x.stroke(); });
       var logo = new Image(), cup = new Image(), n = 0;
       function done() {
         if (++n < 2) return;
