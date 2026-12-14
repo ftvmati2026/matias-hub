@@ -4914,13 +4914,63 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
       logo.src = LOGO; cup.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LV_TROPHY.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" '));
     });
   }
+  var certFonts = null;
+  function loadCertFonts() {
+    if (certFonts) return certFonts;
+    var L = [];
+    try { if (window.FontFace && document.fonts) { [["CertScript", "cert/gv.woff2"], ["CertCaps", "cert/cz.woff2"]].forEach(function (f) { var ff = new FontFace(f[0], "url(" + f[1] + ")"); L.push(ff.load().then(function (x) { document.fonts.add(x); }).catch(function () {})); }); } } catch (e) {}
+    certFonts = Promise.all(L); return certFonts;
+  }
+  function certCanvas(name) {
+    return loadCertFonts().then(function () { return new Promise(function (res) {
+      var c = document.createElement("canvas"); c.width = 1920; c.height = 1080; var x = c.getContext("2d");
+      var tpl = new Image(), logo = new Image(), n = 0, NAVY = "#1D2B4F", GOLD = "#A9843A", SERIF = "Georgia,'Noto Serif','Times New Roman',serif";
+      function T(t, y, f, col, cx) { x.font = f; x.fillStyle = col; x.textAlign = "center"; x.fillText(t, cx || 960, y); }
+      function fit(t, f, size, max) { do { x.font = f.replace("%", size); size -= 2; } while (x.measureText(t).width > max && size > 20); return x.font; }
+      function done() {
+        if (++n < 2) return;
+        if (tpl.naturalWidth) x.drawImage(tpl, 0, 0, 1920, 1080); else { x.fillStyle = "#F8F2E4"; x.fillRect(0, 0, 1920, 1080); x.strokeStyle = GOLD; x.lineWidth = 4; x.strokeRect(50, 50, 1820, 980); }
+        if (logo.naturalWidth) { var lw = 250, lh = lw * logo.naturalHeight / logo.naturalWidth; if (lh > 210) { lh = 210; lw = lh * logo.naturalWidth / logo.naturalHeight; } x.drawImage(logo, 960 - lw / 2, 50, lw, lh); }
+        x.save(); x.font = "600 28px CertCaps," + SERIF; if ("letterSpacing" in x) x.letterSpacing = "3px"; T("MATIAS SOLUCIONES INTELIGENTES", 300, x.font, NAVY); x.restore();
+        T("CERTIFICADO DE COMPLETITUD Y RECONOCIMIENTO", 370, fit("CERTIFICADO DE COMPLETITUD Y RECONOCIMIENTO", "600 %px CertCaps," + SERIF, 54, 1500), GOLD);
+        T("OTORGADO A", 425, "600 24px CertCaps," + SERIF, NAVY);
+        var nm = name || "Tu nombre"; T(nm, 520, fit(nm, "%px CertScript,cursive", 96, 1000), NAVY);
+        x.strokeStyle = GOLD; x.lineWidth = 2; x.beginPath(); x.moveTo(560, 548); x.lineTo(1360, 548); x.stroke();
+        T("Por haber completado con éxito los " + WORLDS.length + " mundos de la", 594, "26px " + SERIF, NAVY);
+        T("GALAXIA DE CONOCIMIENTOS DE IA DE MATIAS", 662, fit("GALAXIA DE CONOCIMIENTOS DE IA DE MATIAS", "600 %px CertCaps," + SERIF, 52, 1450), NAVY);
+        T("Acreditando conocimientos básicos, intermedios y avanzados en Inteligencia Artificial.", 700, "italic 23px " + SERIF, NAVY);
+        T("Este certificado respalda el conocimiento y dominio en:", 744, "24px " + SERIF, NAVY);
+        x.textAlign = "left";
+        WORLDS.forEach(function (w, k) {
+          var col = k < 3 ? 0 : 1, row = k % 3, px = col ? 1095 : 290, py = 788 + row * 34;
+          var gr = x.createRadialGradient(px - 3, py - 12, 2, px, py - 8, 13); gr.addColorStop(0, "#FFF1B8"); gr.addColorStop(.6, "#D9A93A"); gr.addColorStop(1, "#8C6418");
+          x.fillStyle = gr; x.beginPath(); x.arc(px, py - 8, 12, 0, 7); x.fill();
+          x.font = fit((k + 1) + ". " + w.t, "%px " + SERIF, 23, 540); x.fillStyle = NAVY; x.fillText((k + 1) + ". " + w.t, px + 22, py);
+        });
+        var d = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
+        x.textAlign = "left"; x.font = "22px " + SERIF; x.fillStyle = NAVY; x.fillText("Fecha de emisión: " + d, 250, 922);
+        x.strokeStyle = GOLD; x.beginPath(); x.moveTo(250, 932); x.lineTo(700, 932); x.stroke();
+        x.font = "17px " + SERIF; x.fillText("Aprendé gratis en " + SITE + "  ·  @" + IG, 250, 962);
+        x.textAlign = "center"; x.font = "46px CertScript,cursive"; x.fillStyle = NAVY; x.fillText("Matías Gómez", 1450, 914);
+        x.strokeStyle = GOLD; x.beginPath(); x.moveTo(1240, 926); x.lineTo(1660, 926); x.stroke();
+        T("Firma autorizada", 952, "22px " + SERIF, NAVY, 1450); T("Dirección Académica · MatIAs Soluciones Inteligentes", 975, "17px " + SERIF, NAVY, 1450);
+        x.save(); x.translate(960, 900); x.font = "600 13px CertCaps," + SERIF; x.fillStyle = "#6B4A0E"; x.textAlign = "center";
+        var st = "MATIAS SOLUCIONES INTELIGENTES • GALAXIA DE IA • ", step = Math.PI * 2 / st.length;
+        for (var i = 0; i < st.length; i++) { x.save(); x.rotate(i * step - Math.PI / 2 + Math.PI / 2); x.translate(0, -76); x.fillText(st[i], 0, 0); x.restore(); }
+        x.restore();
+        c.toBlob(function (b) { res(b); }, "image/png");
+      }
+      tpl.onload = tpl.onerror = done; logo.onload = logo.onerror = done; tpl.src = "cert/tpl.webp"; logo.src = LOGO;
+    }); });
+  }
   function shareStory(w, cert, btn) {
     var inp = document.getElementById("wc-name"), name = (inp && inp.value.trim()) || store.get("mh-name", "");
     if (inp) store.set("mh-name", name);
+    if (cert && !name) { name = (window.prompt("Tu nombre y apellido para el certificado") || "").trim().slice(0, 40); if (!name) return; store.set("mh-name", name); }
     var txt = (cert ? "¡Terminé La galaxia de conocimientos de IA de MatIAs! 🏆" : "¡Superé el Mundo " + (w + 1) + " de la galaxia de IA de MatIAs! 🏆") + " Aprendé gratis en " + SITE + " @" + IG;
     try { navigator.clipboard && navigator.clipboard.writeText(txt); } catch (e) {}
     if (btn) btn.disabled = true;
-    storyCanvas(w, name, cert).then(function (b) {
+    (cert ? certCanvas(name) : storyCanvas(w, name, cert)).then(function (b) {
       if (btn) btn.disabled = false;
       if (!b) { toast("No se pudo armar la imagen"); return; }
       var f = new File([b], cert ? "certificado-matias.png" : "mundo-" + (w + 1) + "-matias.png", { type: "image/png" });
@@ -4930,7 +4980,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
   }
   function shareBlock(w, cert) {
     return '<div class="wc__sh"><label class="wc__lb" for="wc-name">' + (cert ? "Tu nombre para el certificado" : "Tu nombre para la insignia") + '</label><input id="wc-name" class="wc__in" maxlength="28" autocomplete="name" placeholder="Ej: Micaela Gómez" value="' + esc(store.get("mh-name", "")) + '">' +
-      '<button type="button" class="btn btn--primary wc__share" data-share="' + w + '" data-cert="' + (cert ? 1 : 0) + '">📲 ' + (cert ? "Compartir mi certificado" : "Compartir en mi historia") + '</button><p class="wc__tip">Subila a tu historia de Instagram y etiquetá a <b>@' + IG + '</b>. El texto ya queda copiado.</p></div>';
+      '<button type="button" class="btn btn--primary wc__share" data-share="' + w + '" data-cert="' + (cert ? 1 : 0) + '">📲 ' + (cert ? "Compartir mi certificado" : "Compartir en mi historia") + '</button><p class="wc__tip">' + (cert ? "Compartilo en tu historia, LinkedIn o WhatsApp y etiquetá a" : "Subila a tu historia de Instagram y etiquetá a") + ' <b>@' + IG + '</b>. El texto ya queda copiado.</p></div>';
   }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-share]"); if (b) shareStory(+b.getAttribute("data-share"), b.getAttribute("data-cert") === "1", b); });
   function worldParty(w) {
