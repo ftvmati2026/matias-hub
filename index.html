@@ -1755,6 +1755,17 @@ body:has(.modal) .vg-fab{display:none}
 .wc.is-in .wc__t{animation-delay:.8s}.wc.is-in .wc__s{animation-delay:.9s}.wc.is-in .wc__go{animation-delay:1s}
 @media (prefers-reduced-motion:reduce){.gx,.gx--zoom{transition:none}.gx__halo,.gx-p__b,.gx-p.is-open .gx-p__b::after,.wc__rays{animation:none}.wc.is-in *{animation:none!important}.wv--in,.wv--out{animation:none;transition:none}}
 
+/* Compartir certificado / insignia */
+.wc__sh{margin:0 auto 14px;max-width:300px;text-align:left}
+.wc__lb{display:block;font-size:13px;color:#D9E0FF;margin-bottom:6px}
+.wc__in{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:#fff;color:#111;font:inherit;font-size:16px;margin-bottom:10px}
+.wc__share{width:100%;justify-content:center}
+.wc__tip{margin:8px 0 0;font-size:12.5px;color:#C8D0F5;text-align:center}
+.wc__tip b{color:#FF7AC0}
+.wc__go{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.wc.is-in .wc__sh{animation:wvIn .45s cubic-bezier(.22,1,.36,1) both .95s}
+.wc__box{max-height:100svh;overflow:auto}
+
     </style>
   </head>
   <body>
@@ -3025,6 +3036,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
   /* ================= base helpers ================= */
   var HUB = window.HUB || {};
   var logoImg = document.getElementById("logo-src");
+  var IG = "soluciones.matias", SITE = "matias-hub-one.vercel.app";
   var LOGO = window.MATIAS_LOGO || (logoImg && logoImg.getAttribute("src")) || "logo-matias.webp";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -4759,7 +4771,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
     var all = WORLDS.every(function (w, k) { return wDone(k); });
     return '<div class="info lv-head"><h3 class="gx-title">La galaxia de conocimientos de IA de Mat<span class="bia">IA</span>s</h3><p>' + WORLDS.length + ' mundos, de lo más simple a lo más avanzado. Tocá un mundo para entrar.</p>' +
       '<p class="count" aria-live="polite" style="margin:14px 0 6px">' + got + " de " + tot + ' niveles</p><div class="progress" aria-hidden="true"><span style="width:' + Math.round(got / tot * 100) + '%"></span></div></div>' +
-      (all ? '<div class="lv-badge"><span class="lv-badge__ic lv-badge__ic--t">' + LV_TROPHY + '</span><div><p class="lv-badge__t">¡Conquistaste la galaxia!</p><p class="small">Superaste los ' + WORLDS.length + ' mundos. Contame qué armaste.</p></div><a class="btn btn--primary" href="https://wa.me/5492615592708" target="_blank" rel="noopener">' + ic("wa", "ic--s") + "Escribime por WhatsApp</a></div>" : "") +
+      (all ? '<div class="lv-badge"><span class="lv-badge__ic lv-badge__ic--t">' + LV_TROPHY + '</span><div><p class="lv-badge__t">¡Conquistaste la galaxia!</p><p class="small">Superaste los ' + WORLDS.length + ' mundos. Compartí tu certificado y etiquetá a @' + IG + '.</p></div><button type="button" class="btn btn--primary" data-share="' + (WORLDS.length - 1) + '" data-cert="1">🎓 Mi certificado</button><a class="btn btn--primary" href="https://wa.me/5492615592708" target="_blank" rel="noopener">' + ic("wa", "ic--s") + "Escribime por WhatsApp</a></div>" : "") +
       '<div class="gx-wrap"><div class="gx" id="gx"><svg class="gx__orb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="47" rx="35" ry="35"/><ellipse cx="50" cy="47" rx="22" ry="22" class="gx__orb2"/></svg>' +
       '<div class="gx__sun" aria-hidden="true"><span class="gx__halo"></span><img src="' + LOGO + '" alt="" draggable="false"></div><ol class="gx__pl">' +
       WORLDS.map(function (w, k) {
@@ -4868,11 +4880,62 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
     window.addEventListener("resize", size);
     return function () { cancelAnimationFrame(raf); window.removeEventListener("resize", size); };
   }
+  function storyCanvas(w, name, cert) {
+    return new Promise(function (res) {
+      var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; var x = c.getContext("2d");
+      var g = x.createRadialGradient(540, 760, 80, 540, 900, 1300); g.addColorStop(0, "#2A1866"); g.addColorStop(.55, "#0E1030"); g.addColorStop(1, "#05060F");
+      x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+      for (var k = 0; k < 160; k++) { x.globalAlpha = .25 + Math.random() * .6; x.fillStyle = "#fff"; x.beginPath(); x.arc(Math.random() * 1080, Math.random() * 1920, Math.random() * 2.6, 0, 7); x.fill(); }
+      x.globalAlpha = 1;
+      var cols = ["#00E5FF", "#7B2FFF", "#FF2E9A", "#FF8A00", "#FFD54A", "#22C55E"];
+      x.lineWidth = 10; cols.forEach(function (cl, k) { x.strokeStyle = cl; x.beginPath(); x.moveTo(140 + k * 160, 120); x.lineTo(220 + k * 160, 120); x.stroke(); });
+      var logo = new Image(), cup = new Image(), n = 0;
+      function done() {
+        if (++n < 2) return;
+        try { x.drawImage(logo, 390, 170, 300, 300 * (logo.naturalHeight / logo.naturalWidth || 1)); } catch (e) {}
+        x.textAlign = "center"; x.fillStyle = "#FFD54A"; x.font = "800 54px system-ui,sans-serif";
+        x.fillText(cert ? "CERTIFICADO" : "MUNDO " + (w + 1) + " SUPERADO", 540, 590);
+        x.fillStyle = "#D9E0FF"; x.font = "500 38px system-ui,sans-serif";
+        x.fillText(cert ? "La galaxia de conocimientos de IA de MatIAs" : WORLDS[w].t, 540, 655);
+        x.save(); x.shadowColor = "rgba(255,190,40,.6)"; x.shadowBlur = 60; try { x.drawImage(cup, 390, 720, 300, 420); } catch (e) {} x.restore();
+        x.fillStyle = "#fff"; x.font = "800 " + (name.length > 18 ? 62 : 78) + "px system-ui,sans-serif"; x.fillText(name || "¡Lo logré!", 540, 1260);
+        x.fillStyle = "#D9E0FF"; x.font = "500 40px system-ui,sans-serif";
+        x.fillText(cert ? "completó los " + WORLDS.length + " mundos de IA" : "ganó la copa de este mundo", 540, 1330);
+        x.fillText(new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" }), 540, 1390);
+        x.fillStyle = "rgba(255,255,255,.1)"; x.beginPath(); if (x.roundRect) x.roundRect(170, 1500, 740, 220, 40); else x.rect(170, 1500, 740, 220); x.fill();
+        x.fillStyle = "#fff"; x.font = "700 46px system-ui,sans-serif"; x.fillText("Aprendé gratis en", 540, 1585);
+        x.fillStyle = "#00E5FF"; x.font = "800 50px system-ui,sans-serif"; x.fillText(SITE, 540, 1655);
+        x.fillStyle = "#FF2E9A"; x.font = "800 52px system-ui,sans-serif"; x.fillText("@" + IG, 540, 1810);
+        c.toBlob(function (b) { res(b); }, "image/png");
+      }
+      logo.onload = logo.onerror = done; cup.onload = cup.onerror = done;
+      logo.src = LOGO; cup.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LV_TROPHY.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" '));
+    });
+  }
+  function shareStory(w, cert, btn) {
+    var inp = document.getElementById("wc-name"), name = (inp && inp.value.trim()) || store.get("mh-name", "");
+    if (inp) store.set("mh-name", name);
+    var txt = (cert ? "¡Terminé La galaxia de conocimientos de IA de MatIAs! 🏆" : "¡Superé el Mundo " + (w + 1) + " de la galaxia de IA de MatIAs! 🏆") + " Aprendé gratis en " + SITE + " @" + IG;
+    try { navigator.clipboard && navigator.clipboard.writeText(txt); } catch (e) {}
+    if (btn) btn.disabled = true;
+    storyCanvas(w, name, cert).then(function (b) {
+      if (btn) btn.disabled = false;
+      if (!b) { toast("No se pudo armar la imagen"); return; }
+      var f = new File([b], cert ? "certificado-matias.png" : "mundo-" + (w + 1) + "-matias.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: txt }).catch(function () {}); }
+      else { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast("Imagen descargada. Subila a tu historia"); }
+    });
+  }
+  function shareBlock(w, cert) {
+    return '<div class="wc__sh"><label class="wc__lb" for="wc-name">' + (cert ? "Tu nombre para el certificado" : "Tu nombre para la insignia") + '</label><input id="wc-name" class="wc__in" maxlength="28" autocomplete="name" placeholder="Ej: Micaela Gómez" value="' + esc(store.get("mh-name", "")) + '">' +
+      '<button type="button" class="btn btn--primary wc__share" data-share="' + w + '" data-cert="' + (cert ? 1 : 0) + '">📲 ' + (cert ? "Compartir mi certificado" : "Compartir en mi historia") + '</button><p class="wc__tip">Subila a tu historia de Instagram y etiquetá a <b>@' + IG + '</b>. El texto ya queda copiado.</p></div>';
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-share]"); if (b) shareStory(+b.getAttribute("data-share"), b.getAttribute("data-cert") === "1", b); });
   function worldParty(w) {
     var W = WORLDS[w], last = w === WORLDS.length - 1;
     var ov = document.createElement("div"); ov.className = "wc"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Mundo superado");
     ov.innerHTML = '<canvas class="wc__fw" aria-hidden="true"></canvas><div class="wc__box"><div class="wc__rays" aria-hidden="true"></div><div class="wc__cup">' + LV_TROPHY + '<span class="wc__shine" aria-hidden="true"></span></div>' +
-      '<p class="wc__k">¡Campeón del Mundo ' + (w + 1) + '!</p><h2 class="wc__t">' + esc(W.t) + '</h2><p class="wc__s">' + (last ? "Ganaste la última copa de la galaxia." : "Ganaste la copa. Se abrió el Mundo " + (w + 2) + ": " + esc(WORLDS[w + 1].t) + ".") + '</p><button type="button" class="btn btn--primary wc__go">' + (last ? "Ver mi galaxia" : "Seguir") + "</button></div>";
+      '<p class="wc__k">¡Campeón del Mundo ' + (w + 1) + '!</p><h2 class="wc__t">' + esc(W.t) + '</h2><p class="wc__s">' + (last ? "Ganaste la última copa de la galaxia." : "Ganaste la copa. Se abrió el Mundo " + (w + 2) + ": " + esc(WORLDS[w + 1].t) + ".") + '</p>' + shareBlock(w, last) + '<button type="button" class="btn wc__go">' + (last ? "Ver mi galaxia" : "Seguir") + "</button></div>";
     document.documentElement.classList.add("fxz-on"); document.body.appendChild(ov);
     var stop = RM() ? null : fireworks(ov.querySelector(".wc__fw"), 4200);
     requestAnimationFrame(function () { ov.classList.add("is-in"); });
