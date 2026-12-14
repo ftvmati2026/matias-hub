@@ -4950,7 +4950,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
         var d = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
         x.textAlign = "left"; x.font = "22px " + SERIF; x.fillStyle = NAVY; x.fillText("Fecha de emisión: " + d, 250, 922);
         x.strokeStyle = GOLD; x.beginPath(); x.moveTo(250, 932); x.lineTo(700, 932); x.stroke();
-        x.font = "17px " + SERIF; x.fillText("Aprendé gratis en " + SITE + "  ·  @" + IG, 250, 962);
+        
         x.textAlign = "center"; if (sig.naturalWidth) { var sw = 112 * sig.naturalWidth / sig.naturalHeight; x.drawImage(sig, 1450 - sw / 2, 834, sw, 112); } else { x.font = "46px CertScript,cursive"; x.fillStyle = NAVY; x.fillText("MatIAs", 1450, 924); }
         x.strokeStyle = GOLD; x.beginPath(); x.moveTo(1240, 940); x.lineTo(1660, 940); x.stroke();
         T("Firma autorizada", 964, "22px " + SERIF, NAVY, 1450); T("Dirección Académica · MatIAs Soluciones Inteligentes", 984, "17px " + SERIF, NAVY, 1450);
