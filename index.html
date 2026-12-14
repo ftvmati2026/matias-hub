@@ -1861,6 +1861,8 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
     Object.keys(LAB).forEach(function (k) { (LAB[k] || []).forEach(function (x) { all[x.id] = x; }); });
     var out = {};
     LAB_KEEP.forEach(function (g) { out[g[0]] = g[1].map(function (id) { return all[id]; }).filter(Boolean); });
+    // 14 dic: show every recipe (curated ones first) so search and links reach all of them
+    Object.keys(LAB).forEach(function (k) { var o = out[k] || (out[k] = []); (LAB[k] || []).forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); });
     LAB = out;
     // the lens picker recipe gets its own title in the list and sheet
     var l85 = all["lente-85mm-portrait"]; if (l85) l85.nombre_en = "Elegí tu lente";
@@ -2226,9 +2228,27 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
     return INTENTS.filter(function (it) { return groups.some(function (g) { return (g.base || [g[0]]).some(function (w) { return it.re.test(w); }); }); });
   }
   /* «efectos de imagen/foto»: todas las recetas de imagen con ejemplo, en el orden del Laboratorio */
-  function fxQuery(q) { var n = norm(q); return /efect|edici|filtro|retoque/.test(n) && /imag|foto/.test(n); }
+  function fxQuery(q) { var n = norm(q); return /efect|edici|filtro|retoque|estilo|receta/.test(n) && /imag|foto/.test(n) || /^(efectos? de )?(imagen|imagenes|foto|fotos)$/.test(n.trim()); }
+  /* category queries return the whole category of lab recipes */
+  function labCatQuery(q) {
+    var n = norm(q).trim();
+    if (fxQuery(q)) return ["iluminacion", "lentes", "estilos", "edicion"];
+    if (/efect|ejemplo|receta|comando|prompt/.test(n) && /video/.test(n)) return ["efectos", "transiciones", "camara"];
+    if (/logo/.test(n)) return ["logos"];
+    if (/camara|movimiento/.test(n)) return ["camara"];
+    if (/transici/.test(n)) return ["transiciones"];
+    if (/iluminaci|^luz|^luces/.test(n)) return ["iluminacion"];
+    if (/^lentes?$|lentes? de|tipos? de lente/.test(n)) return ["lentes"];
+    if (/estilos? de (imagen|foto)/.test(n)) return ["estilos"];
+    if (/edici.*foto|editar foto/.test(n)) return ["edicion"];
+    return null;
+  }
   function search(q) {
-    if (fxQuery(q)) { var fx = INDEX.filter(function (o) { return o.type === "lab" && o.foto; }); fx.intent = "lab"; return fx; }
+    var cs = labCatQuery(q);
+    if (cs) { var fx = []; cs.forEach(function (k) { fx = fx.concat(INDEX.filter(function (o) { return o.type === "lab" && o.sec === k && (!fxQuery(q) || o.foto); })); }); if (fx.length) { fx.intent = "lab"; fx.cat = true; fx.rest = fxQuery(q) ? [] : searchBase(q).filter(function (o) { return o.type !== "lab"; }); return fx; } }
+    return searchBase(q);
+  }
+  function searchBase(q) {
     var groups = queryGroups(q);
     if (!groups.length) return [];
     var ints = intentsOf(groups);
@@ -2250,6 +2270,29 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
     if (!res.length) return '<p class="empty">No encontramos resultados para «' + esc(q) + '». Probá con otra palabra, por ejemplo «video», «vender» o «resumir».</p>';
     var h = '<div class="sres">';
     var order = res.intent ? [res.intent].concat(GROUP_ORDER.filter(function (t) { return t !== res.intent; })) : GROUP_ORDER;
+    if (res.cat) {
+      var secs = []; res.forEach(function (o) { if (secs.indexOf(o.sec) < 0) secs.push(o.sec); });
+      h += '<p class="sres__count">' + res.length + ' recetas</p>';
+      secs.forEach(function (k) {
+        var items = res.filter(function (o) { return o.sec === k; });
+        var shown = limit ? items.slice(0, limit) : items;
+        h += "<section><h4>" + esc(LAB_LABEL[k] || cap(k)) + " · " + items.length + "</h4><ul>" + shown.map(function (o) {
+          return '<li><button type="button" data-go="' + esc(o.href) + '"' + (o.foto ? ' class="sres__fx"><img src="/fx/' + esc(o.foto) + '.webp" width="56" height="75" loading="lazy" decoding="async" alt="">' : ">") + "<span>" + esc(o.title) + "</span>" + (o.sub ? "<small>" + esc(String(o.sub).slice(0, 140)) + "</small>" : "") + "</button></li>";
+        }).join("") + "</ul></section>";
+      });
+      GROUP_ORDER.forEach(function (type) {
+        var items = (res.rest || []).filter(function (o) { return o.type === type; });
+        if (!items.length) return;
+        var shown = limit ? items.slice(0, limit) : items;
+        h += "<section><h4>" + GROUP_LABEL[type] + " · " + items.length + "</h4><ul>" + shown.map(function (o) {
+          var attr = type === "herramienta" ? 'data-open-tool="' + esc(o.id) + '"' : type === "extension" ? 'data-open-ext="' + esc(o.id) + '"' : 'data-go="' + esc(o.href) + '"';
+          return "<li><button type=\"button\" " + attr + "><span>" + esc(o.title) + "</span>" + (o.sub ? "<small>" + esc(String(o.sub).slice(0, 140)) + "</small>" : "") + "</button></li>";
+        }).join("") + "</ul></section>";
+      });
+      h += "</div>";
+      if (limit && res.length > limit) h += '<div class="more"><button type="button" class="btn" data-search="' + esc(q) + '">Ver todos (' + res.length + ")</button></div>";
+      return h;
+    }
     order.forEach(function (type) {
       var items = res.filter(function (o) { return o.type === type; });
       if (!items.length) return;
