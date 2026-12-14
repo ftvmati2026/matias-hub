@@ -1683,6 +1683,17 @@ body:has(.modal) .vg-fab{display:none}
 .fxz__help{color:#fff;opacity:.8;font-size:13px;margin:10px 0 0;text-align:center}
 @media (prefers-reduced-motion:reduce){.fxz{transition:none}}
 
+/* Niveles: copa, festejo y papelitos */
+.lv-node.is-done .lv-node__c{background:#FFF7D6;border-color:#F5B300;box-shadow:0 6px 0 #C98A00,0 10px 18px rgba(168,111,0,.25)}
+.lv-node.is-done .lv-node__c svg{filter:none}
+.lv-node__party{position:absolute;top:-14px;left:44px;font-size:24px;line-height:1;transform-origin:50% 90%;animation:lvParty 3.2s cubic-bezier(.22,1,.36,1) infinite;pointer-events:none}
+.lv-node--r .lv-node__party{left:auto;right:44px}
+@keyframes lvParty{0%,62%,100%{transform:rotate(0) scale(1)}68%{transform:rotate(-16deg) scale(1.18)}76%{transform:rotate(14deg) scale(1.12)}84%{transform:rotate(-8deg) scale(1.05)}92%{transform:rotate(0) scale(1)}}
+.lv-badge__ic{background:#FFF7D6!important;border:3px solid #F5B300}
+.lv-conf{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden;contain:strict}
+.lv-conf i{position:absolute;display:block;margin:-4px 0 0 -4px;will-change:transform,opacity;border-radius:1px}
+@media (prefers-reduced-motion:reduce){.lv-node__party{animation:none}}
+
     </style>
   </head>
   <body>
@@ -3424,6 +3435,27 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
   var LV_PTS = [[80, 70], [240, 165], [88, 265], [232, 365], [88, 465], [228, 560]];
   var LV_HUE = ["--n-cy", "--n-bl", "--n-vi", "--n-pu", "--n-pk", "--n-or"];
   var LV_STAR = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+  var LV_CUP = '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lvcup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE98A"/><stop offset=".5" stop-color="#F5B300"/><stop offset="1" stop-color="#B87900"/></linearGradient></defs><g stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"><path fill="none" stroke-width="1.6" d="M6.2 5H3.4v1.8a3.8 3.8 0 0 0 3.8 3.8M17.8 5h2.8v1.8a3.8 3.8 0 0 1-3.8 3.8"/><path fill="url(#lvcup)" d="M5.8 2.6h12.4v5a6.2 6.2 0 0 1-12.4 0z"/><path fill="url(#lvcup)" d="M10.4 13.6h3.2v3.6h-3.2z"/><path fill="url(#lvcup)" d="M7.4 17.2h9.2a1 1 0 0 1 1 1v2.4H6.4v-2.4a1 1 0 0 1 1-1z"/></g><path fill="#fff" opacity=".75" d="M8 3.8h1.4v3.8a3.4 3.4 0 0 0 .8 2.3 3.8 3.8 0 0 1-2.2-3.4z"/></svg>';
+  function lvConfetti() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"); box.className = "lv-conf"; box.setAttribute("aria-hidden", "true");
+    var cols = ["#00E5FF", "#7B2FFF", "#FF2E9A", "#FF8A00", "#FFD54A", "#22C55E", "#2F6BFF", "#FF4D4D"];
+    var W = window.innerWidth, H = window.innerHeight, n = W < 600 ? 46 : 80, f = document.createDocumentFragment(), maxT = 0;
+    for (var k = 0; k < n; k++) {
+      var e = document.createElement("i"), sz = 6 + Math.random() * 7;
+      e.style.cssText = "left:" + (W / 2) + "px;top:" + (H * 0.62) + "px;width:" + sz + "px;height:" + (sz * (Math.random() < .5 ? .45 : 1)) + "px;background:" + cols[k % cols.length] + (Math.random() < .3 ? ";border-radius:50%" : "");
+      f.appendChild(e);
+      var ang = -Math.PI / 2 + (Math.random() - .5) * 1.9, v = H * (.45 + Math.random() * .45), dx = Math.cos(ang) * v, dy = Math.sin(ang) * v, fall = H * (.55 + Math.random() * .5), rot = (Math.random() - .5) * 1440, t = 1500 + Math.random() * 1100;
+      maxT = Math.max(maxT, t);
+      if (e.animate) e.animate([
+        { transform: "translate3d(0,0,0) rotate(0deg)", opacity: 1 },
+        { transform: "translate3d(" + dx * .8 + "px," + dy + "px,0) rotate(" + rot * .4 + "deg)", opacity: 1, offset: .35 },
+        { transform: "translate3d(" + dx * 1.2 + "px," + (dy + fall) + "px,0) rotate(" + rot + "deg)", opacity: 0 }
+      ], { duration: t, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
+    }
+    box.appendChild(f); document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, maxT + 100);
+  }
   var LV_LOCK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   function lvDone() { var d = store.get("mh-levels", []); return Array.isArray(d) ? d : []; }
   function lvState(i, d) { return d[i] ? "done" : (i === 0 || d[i - 1]) ? "open" : "locked"; }
@@ -3436,12 +3468,12 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
     }).join(" ");
     return '<div class="info lv-head"><div class="card__top"><span class="card__ic">' + ic("school") + '</span><div><h3>Tu camino con IA</h3><p>Seis niveles cortos. Superá uno y se abre el siguiente.</p></div></div>' +
       '<p class="count" aria-live="polite" style="margin:14px 0 6px">' + n + " de " + LVLS.length + ' niveles</p><div class="progress" aria-hidden="true"><span style="width:' + Math.round(n / LVLS.length * 100) + '%"></span></div></div>' +
-      (n === LVLS.length ? '<div class="lv-badge"><span class="lv-badge__ic">' + LV_STAR + '</span><div><p class="lv-badge__t">¡Ya usás IA en serio!</p><p class="small">Superaste los 6 niveles. Contame qué armaste.</p></div><a class="btn btn--primary" href="https://wa.me/5492615592708" target="_blank" rel="noopener">' + ic("wa", "ic--s") + "Escribime por WhatsApp</a></div>" : "") +
+      (n === LVLS.length ? '<div class="lv-badge"><span class="lv-badge__ic">' + LV_CUP + '</span><div><p class="lv-badge__t">¡Ya usás IA en serio!</p><p class="small">Superaste los 6 niveles. Contame qué armaste.</p></div><a class="btn btn--primary" href="https://wa.me/5492615592708" target="_blank" rel="noopener">' + ic("wa", "ic--s") + "Escribime por WhatsApp</a></div>" : "") +
       '<div class="lv-map"><svg class="lv-map__path" viewBox="0 0 320 630" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lv-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset=".4" stop-color="#7B2FFF"/><stop offset=".75" stop-color="#FF2E9A"/><stop offset="1" stop-color="#FF8A00"/></linearGradient></defs>' +
       '<path d="' + path + '" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/><path d="' + path + '" fill="none" stroke="url(#lv-grad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/></svg>' +
       '<ol class="lv-nodes">' + LVLS.map(function (l, i) {
         var s = lvState(i, d), p = LV_PTS[i];
-        return '<li class="lv-node is-' + s + (p[0] > 160 ? " lv-node--r" : "") + '" style="left:' + (p[0] / 320 * 100) + "%;top:" + (p[1] / 630 * 100) + "%;--h:var(" + LV_HUE[i] + ')"><button type="button" data-lvl="' + i + '"' + (s === "locked" ? ' aria-disabled="true"' : "") + ' aria-label="Nivel ' + (i + 1) + ": " + esc(l.t) + (s === "done" ? " (superado)" : s === "locked" ? " (bloqueado)" : " (abierto)") + '"><span class="lv-node__c">' + (s === "done" ? LV_STAR : s === "locked" ? LV_LOCK : i + 1) + '</span><span class="lv-node__l"><small>Nivel ' + (i + 1) + "</small>" + esc(l.t) + "</span></button></li>";
+        return '<li class="lv-node is-' + s + (p[0] > 160 ? " lv-node--r" : "") + '" style="left:' + (p[0] / 320 * 100) + "%;top:" + (p[1] / 630 * 100) + "%;--h:var(" + LV_HUE[i] + ')"><button type="button" data-lvl="' + i + '"' + (s === "locked" ? ' aria-disabled="true"' : "") + ' aria-label="Nivel ' + (i + 1) + ": " + esc(l.t) + (s === "done" ? " (superado)" : s === "locked" ? " (bloqueado)" : " (abierto)") + '"><span class="lv-node__c">' + (s === "done" ? LV_CUP : s === "locked" ? LV_LOCK : i + 1) + '</span>' + (s === "done" ? '<span class="lv-node__party" aria-hidden="true">🥳</span>' : "") + '<span class="lv-node__l"><small>Nivel ' + (i + 1) + "</small>" + esc(l.t) + "</span></button></li>";
       }).join("") + "</ol></div>";
   }
   function openLevel(i) {
@@ -3454,7 +3486,8 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
       '<h3>Pregunta</h3><p>' + esc(l.q) + '</p><div class="lv-q" role="group" aria-label="Opciones">' + l.o.map(function (o, k) { return '<button type="button" class="btn lv-q__o" data-lvq="' + k + '">' + "ABC".charAt(k) + ") " + esc(o) + "</button>"; }).join("") +
       '</div><p class="lv-q__msg" id="lv-msg" aria-live="polite"></p><div id="lv-next"></div>', { label: "Nivel " + (i + 1) + ": " + l.t });
     m.addEventListener("click", function (e) {
-      if (e.target.closest("[data-lvnext]")) { openLevel(i + 1); return; }
+      if (e.target.closest("[data-lvnext]")) { lvConfetti(); openLevel(i + 1); return; }
+      if (e.target.closest("#lv-next [data-close]")) lvConfetti();
       var b = e.target.closest("[data-lvq]");
       if (!b || b.disabled) return;
       var msg = $("#lv-msg", m);
