@@ -5007,6 +5007,7 @@ var A=window.HUB.aprende;(A.modulos||[]).forEach(function(m){(m.guias||[]).forEa
     return '<div class="wc__sh">' +
       '<button type="button" class="btn btn--primary wc__share" data-share="' + w + '" data-cert="' + (cert ? 1 : 0) + '">📲 ' + (cert ? "Compartir mi certificado" : "Compartir en mi historia") + '</button><p class="wc__tip">' + (cert ? "Compartilo en tu historia, LinkedIn o WhatsApp y etiquetá a" : "Subila a tu historia de Instagram y etiquetá a") + ' <b>@' + IG + '</b>. El texto ya queda copiado.</p></div>';
   }
+  try { var DEMO = (location.search.match(/[?&]demo=(mundo|galaxia)\b/) || [])[1]; if (DEMO) setTimeout(function () { worldParty(DEMO === "galaxia" ? WORLDS.length - 1 : 0); }, 1200); } catch (e) {}
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-share]"); if (b) shareStory(+b.getAttribute("data-share"), b.getAttribute("data-cert") === "1", b); });
   function worldParty(w) {
     var W = WORLDS[w], last = w === WORLDS.length - 1;
