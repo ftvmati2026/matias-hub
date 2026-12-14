@@ -1666,8 +1666,9 @@ body:has(.modal) .vg-fab{display:none}
 /* fx full-screen before/after viewer */
 .fx-ba{cursor:zoom-in}
 .fx-zoom{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tq);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.fxz{position:fixed;inset:0;z-index:9999;background:rgba(8,12,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 10px 16px;animation:fxzIn .2s ease}
-@keyframes fxzIn{from{opacity:0}to{opacity:1}}
+.fxz{position:fixed;inset:0;z-index:9999;background:#0a0e16;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 10px 16px;opacity:0;transition:opacity .15s ease;overscroll-behavior:contain;touch-action:none;contain:strict}
+.fxz.is-in{opacity:1}
+.fxz-on .lab-stage *,.fxz-on .lab-stage,.fxz-on .si *{animation-play-state:paused!important}
 .fxz__x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
 .fxz__box{position:relative;width:min(100%,calc((100svh - 120px) * 480 / 643));aspect-ratio:480/643;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#111}
 .fxz__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -1680,7 +1681,7 @@ body:has(.modal) .vg-fab{display:none}
 .fxz__rng{position:absolute;left:0;right:0;bottom:0;width:100%;height:1px;opacity:0;pointer-events:none}
 .fxz__rng:focus-visible{opacity:1;height:auto}
 .fxz__help{color:#fff;opacity:.8;font-size:13px;margin:10px 0 0;text-align:center}
-@media (prefers-reduced-motion:reduce){.fxz{animation:none}}
+@media (prefers-reduced-motion:reduce){.fxz{transition:none}}
 
     </style>
   </head>
@@ -3012,40 +3013,48 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
   }
   /* full-screen before/after viewer with a draggable vertical line */
   function openFxZoom(a, b) {
+    if (document.querySelector(".fxz")) return;
     var ov = document.createElement("div");
     ov.className = "fxz"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", a ? "Comparar antes y después" : "Imagen de ejemplo");
     ov.innerHTML = '<button type="button" class="fxz__x" aria-label="Cerrar">✕</button>' +
       '<div class="fxz__box">' + (a ?
-        '<img class="fxz__img" src="' + b + '" alt="Después" draggable="false"><img class="fxz__img fxz__top" src="' + a + '" alt="Antes" draggable="false">' +
+        '<img class="fxz__img" src="' + b + '" alt="Después" draggable="false" decoding="async"><img class="fxz__img fxz__top" src="' + a + '" alt="Antes" draggable="false" decoding="async">' +
         '<span class="fxz__tag fxz__tag--l">Antes</span><span class="fxz__tag fxz__tag--r">Después</span>' +
         '<div class="fxz__line"><span class="fxz__knob" aria-hidden="true">‹ ›</span></div>' +
         '<input class="fxz__rng" type="range" min="0" max="100" value="50" aria-label="Deslizá para comparar antes y después">'
-        : '<img class="fxz__img" src="' + b + '" alt="Ejemplo" draggable="false">') + '</div>' +
+        : '<img class="fxz__img" src="' + b + '" alt="Ejemplo" draggable="false" decoding="async">') + '</div>' +
       (a ? '<p class="fxz__help">Deslizá la línea para ver el antes y el después</p>' : '');
+    document.documentElement.classList.add("fxz-on");
     document.body.appendChild(ov);
-    var prevOv = document.body.style.overflow; document.body.style.overflow = "hidden";
     var box = ov.querySelector(".fxz__box"), top = ov.querySelector(".fxz__top"), line = ov.querySelector(".fxz__line"), rng = ov.querySelector(".fxz__rng");
-    function set(p) { p = Math.max(0, Math.min(100, p)); if (!top) return; top.style.clipPath = "inset(0 " + (100 - p) + "% 0 0)"; line.style.transform = "translateX(" + (p / 100 * box.clientWidth) + "px)"; rng.value = p; }
-    function at(e) { var r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
-    var drag = false;
+    var W = 0, L = 0, pend = -1, raf = 0, drag = false, closed = false;
+    function measure() { var r = box.getBoundingClientRect(); W = r.width; L = r.left; }
+    function paint() { raf = 0; if (pend < 0 || !top) return; var p = pend; top.style.clipPath = "inset(0 " + (100 - p) + "% 0 0)"; line.style.transform = "translate3d(" + (p / 100 * W) + "px,0,0)"; }
+    function set(p) { pend = Math.max(0, Math.min(100, p)); if (rng) rng.value = pend; if (!raf) raf = requestAnimationFrame(paint); }
+    function at(e) { if (W) set((e.clientX - L) / W * 100); }
+    function onResize() { measure(); set(pend < 0 ? 50 : pend); }
+    requestAnimationFrame(function () { ov.classList.add("is-in"); onResize(); });
     if (top) {
-      box.addEventListener("pointerdown", function (e) { drag = true; try { box.setPointerCapture(e.pointerId); } catch (_) {} at(e); });
-      box.addEventListener("pointermove", function (e) { if (drag) at(e); });
+      box.addEventListener("pointerdown", function (e) { drag = true; measure(); try { box.setPointerCapture(e.pointerId); } catch (_) {} at(e); });
+      box.addEventListener("pointermove", function (e) { if (drag) at(e); }, { passive: true });
       box.addEventListener("pointerup", function () { drag = false; });
       box.addEventListener("pointercancel", function () { drag = false; });
       rng.addEventListener("input", function () { set(+rng.value); });
-      var first = ov.querySelector(".fxz__img");
-      var init = function () { set(50); };
-      if (first.complete) init(); else first.addEventListener("load", init);
-      window.addEventListener("resize", init);
+      window.addEventListener("resize", onResize);
     }
-    function close() { window.removeEventListener("resize", init || function(){}); document.removeEventListener("keydown", key, true); document.body.style.overflow = prevOv; ov.remove(); if (opener) opener.focus(); }
-    var init, opener = document.activeElement;
+    var opener = document.activeElement;
+    function close() {
+      if (closed) return; closed = true;
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize); document.removeEventListener("keydown", key, true);
+      ov.classList.remove("is-in");
+      setTimeout(function () { ov.remove(); document.documentElement.classList.remove("fxz-on"); if (opener && opener.focus) { try { opener.focus({ preventScroll: true }); } catch (_) {} } }, 160);
+    }
     function key(e) { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); close(); } }
     document.addEventListener("keydown", key, true);
-    ov.querySelector(".fxz__x").addEventListener("click", close);
+    ov.querySelector(".fxz__x").addEventListener("click", function (e) { e.stopPropagation(); close(); });
     ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
-    ov.querySelector(".fxz__x").focus();
+    try { ov.querySelector(".fxz__x").focus({ preventScroll: true }); } catch (_) {}
   }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-fxz-b]");
