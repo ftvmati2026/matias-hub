@@ -1663,6 +1663,24 @@ body:has(.modal) .vg-fab{display:none}
 .sres__fx{display:grid!important;grid-template-columns:56px 1fr;column-gap:12px;align-items:center}
 .sres__fx img{grid-row:1/3;width:56px;height:75px;object-fit:cover;border-radius:8px;background:#eee}
 .sres__fx span,.sres__fx small{grid-column:2}
+/* fx full-screen before/after viewer */
+.fx-ba{cursor:zoom-in}
+.fx-zoom{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tq);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.fxz{position:fixed;inset:0;z-index:9999;background:rgba(8,12,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 10px 16px;animation:fxzIn .2s ease}
+@keyframes fxzIn{from{opacity:0}to{opacity:1}}
+.fxz__x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+.fxz__box{position:relative;width:min(100%,calc((100svh - 120px) * 480 / 643));aspect-ratio:480/643;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#111}
+.fxz__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fxz__top{clip-path:inset(0 50% 0 0)}
+.fxz__line{position:absolute;top:0;bottom:0;left:0;width:0;pointer-events:none;will-change:transform}
+.fxz__line::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5)}
+.fxz__knob{position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;color:#172033;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.fxz__tag{position:absolute;top:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;pointer-events:none}
+.fxz__tag--l{left:10px}.fxz__tag--r{right:10px}
+.fxz__rng{position:absolute;left:0;right:0;bottom:0;width:100%;height:1px;opacity:0;pointer-events:none}
+.fxz__rng:focus-visible{opacity:1;height:auto}
+.fxz__help{color:#fff;opacity:.8;font-size:13px;margin:10px 0 0;text-align:center}
+@media (prefers-reduced-motion:reduce){.fxz{animation:none}}
 
     </style>
   </head>
@@ -2939,12 +2957,57 @@ window.HUB.aprende.programadores={"verificado": "2026-12-11", "intro": "Nivel av
   var LAB_ICON = { camara: "video", efectos: "wand", transiciones: "scissors", logos: "spark", iluminacion: "sun", lentes: "eye", estilos: "palette", edicion: "image" };
   var LAB_NOTE = "Las instrucciones con / son descripciones creativas, no comandos oficiales de ninguna herramienta. Copiá el prompt completo en la herramienta que elijas. Los resultados dependen de cada herramienta. Las animaciones son demostraciones conceptuales, no resultados reales.";
   function fxBA(x) {
-    var dz = '<img src="/fx/' + esc(x.foto) + '.webp" width="480" height="643" loading="lazy" decoding="async" alt="' + esc("Ejemplo con " + x.traduccion) + '">';
-    if (x.solo) return '<div class="fx-ba fx-ba--solo"><figure>' + dz + '<figcaption>Ejemplo</figcaption></figure></div><p class="fx-ba__note">Imagen generada con IA para mostrar el resultado.</p>';
-    return '<div class="fx-ba"><figure><img src="/fx/' + esc(x.antes || "base") + '.webp" width="480" height="643" loading="lazy" decoding="async" alt="Foto original de ejemplo"><figcaption>Antes</figcaption></figure>' +
-      '<figure>' + dz + '<figcaption>Después</figcaption></figure></div>' +
+    var b = "/fx/" + esc(x.foto) + ".webp", a = "/fx/" + esc(x.antes || "base") + ".webp";
+    var dz = '<img src="' + b + '" width="480" height="643" loading="lazy" decoding="async" alt="' + esc("Ejemplo con " + x.traduccion) + '">';
+    var hint = '<button type="button" class="fx-zoom" data-fxz-a="' + (x.solo ? "" : a) + '" data-fxz-b="' + b + '">⤢ ' + (x.solo ? "Tocá para ver grande" : "Tocá para comparar antes y después") + '</button>';
+    if (x.solo) return '<div class="fx-ba fx-ba--solo" data-fxz-a="" data-fxz-b="' + b + '"><figure>' + dz + '<figcaption>Ejemplo</figcaption></figure></div>' + hint + '<p class="fx-ba__note">Imagen generada con IA para mostrar el resultado.</p>';
+    return '<div class="fx-ba" data-fxz-a="' + a + '" data-fxz-b="' + b + '"><figure><img src="' + a + '" width="480" height="643" loading="lazy" decoding="async" alt="Foto original de ejemplo"><figcaption>Antes</figcaption></figure>' +
+      '<figure>' + dz + '<figcaption>Después</figcaption></figure></div>' + hint +
       '<p class="fx-ba__note">Ejemplo generado con IA para mostrar el efecto.</p>';
   }
+  /* full-screen before/after viewer with a draggable vertical line */
+  function openFxZoom(a, b) {
+    var ov = document.createElement("div");
+    ov.className = "fxz"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", a ? "Comparar antes y después" : "Imagen de ejemplo");
+    ov.innerHTML = '<button type="button" class="fxz__x" aria-label="Cerrar">✕</button>' +
+      '<div class="fxz__box">' + (a ?
+        '<img class="fxz__img" src="' + b + '" alt="Después" draggable="false"><img class="fxz__img fxz__top" src="' + a + '" alt="Antes" draggable="false">' +
+        '<span class="fxz__tag fxz__tag--l">Antes</span><span class="fxz__tag fxz__tag--r">Después</span>' +
+        '<div class="fxz__line"><span class="fxz__knob" aria-hidden="true">‹ ›</span></div>' +
+        '<input class="fxz__rng" type="range" min="0" max="100" value="50" aria-label="Deslizá para comparar antes y después">'
+        : '<img class="fxz__img" src="' + b + '" alt="Ejemplo" draggable="false">') + '</div>' +
+      (a ? '<p class="fxz__help">Deslizá la línea para ver el antes y el después</p>' : '');
+    document.body.appendChild(ov);
+    var prevOv = document.body.style.overflow; document.body.style.overflow = "hidden";
+    var box = ov.querySelector(".fxz__box"), top = ov.querySelector(".fxz__top"), line = ov.querySelector(".fxz__line"), rng = ov.querySelector(".fxz__rng");
+    function set(p) { p = Math.max(0, Math.min(100, p)); if (!top) return; top.style.clipPath = "inset(0 " + (100 - p) + "% 0 0)"; line.style.transform = "translateX(" + (p / 100 * box.clientWidth) + "px)"; rng.value = p; }
+    function at(e) { var r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+    var drag = false;
+    if (top) {
+      box.addEventListener("pointerdown", function (e) { drag = true; try { box.setPointerCapture(e.pointerId); } catch (_) {} at(e); });
+      box.addEventListener("pointermove", function (e) { if (drag) at(e); });
+      box.addEventListener("pointerup", function () { drag = false; });
+      box.addEventListener("pointercancel", function () { drag = false; });
+      rng.addEventListener("input", function () { set(+rng.value); });
+      var first = ov.querySelector(".fxz__img");
+      var init = function () { set(50); };
+      if (first.complete) init(); else first.addEventListener("load", init);
+      window.addEventListener("resize", init);
+    }
+    function close() { window.removeEventListener("resize", init || function(){}); document.removeEventListener("keydown", key, true); document.body.style.overflow = prevOv; ov.remove(); if (opener) opener.focus(); }
+    var init, opener = document.activeElement;
+    function key(e) { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); close(); } }
+    document.addEventListener("keydown", key, true);
+    ov.querySelector(".fxz__x").addEventListener("click", close);
+    ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+    ov.querySelector(".fxz__x").focus();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-fxz-b]");
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    openFxZoom(t.getAttribute("data-fxz-a"), t.getAttribute("data-fxz-b"));
+  }, true);
   function labCard(x, sec) {
     return mrow({ id: "lab-" + x.id, hue: hueCls(sec), attr: 'data-open-lab="' + esc(x.id) + '"', icon: labThumb(labDemo(x)), title: x.nombre_en, line: x.traduccion, fav: ["lab", x.id] });
   }
