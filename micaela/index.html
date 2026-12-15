@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="es-AR">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4ecdd" />
+    <title>Felices 30 Micaela</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600;1,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --x-cream: #f4ecdd;
+        --x-paper: #fcf8ef;
+        --x-ink: #3a2420;
+        --x-ink-2: #6b4f45;
+        --x-wine: #7a1426;
+        --x-wine-2: #a31d33;
+        --x-gold: #b0812f;
+        --x-gold-soft: #dcbc74;
+        --x-kraft: #e3cba3;
+        --x-kraft-2: #d6b98b;
+        --x-serif-d: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --x-serif: "Lora", Georgia, "Times New Roman", serif;
+        --x-ease: cubic-bezier(.22, 1, .36, 1);
+      }
+      html body.x-body {
+        background-color: var(--x-cream);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        color: var(--x-ink);
+        font: 400 16px/1.65 var(--x-serif);
+        -webkit-tap-highlight-color: transparent;
+      }
+      body.x-locked { overflow: hidden; height: 100svh; }
+      .x-app { max-width: 430px; margin: 0 auto; width: 100%; }
+      .x-app[hidden] { display: none; }
+      .x-app.is-in { animation: x-rise 700ms var(--x-ease) both; }
+      @keyframes x-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- heart screen ---------- */
+      .x-heart-screen {
+        position: fixed; inset: 0; z-index: 20;
+        display: flex; flex-direction: column; align-items: center;
+        padding: max(28px, env(safe-area-inset-top)) 24px 36px;
+        min-height: 100svh;
+        background: transparent;
+        transition: opacity 650ms var(--x-ease), transform 650ms var(--x-ease);
+      }
+      .x-heart-screen.is-out { opacity: 0; transform: translateY(-28px); pointer-events: none; }
+      .x-name {
+        font: italic 400 26px/1.2 var(--x-serif-d); color: var(--x-wine); letter-spacing: .02em;
+        margin: 0;
+      }
+      .x-name::after {
+        content: ""; display: block; width: 36px; height: 1px; margin: 10px auto 0;
+        background: var(--x-gold);
+      }
+      .x-heart-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 22px; }
+      .x-heart-btn {
+        position: relative; width: 190px; height: 176px; padding: 0; border: 0; background: none; cursor: pointer;
+        touch-action: manipulation;
+      }
+      .x-heart-btn svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 10px 14px rgba(122, 20, 38, .28)); }
+      .x-heart-btn.is-beat svg { animation: x-beat 260ms var(--x-ease); }
+      @keyframes x-beat { 0% { transform: scale(1); } 35% { transform: scale(.9); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+      .x-heart-btn:focus-visible { outline: 2px solid var(--x-gold); outline-offset: 6px; border-radius: 20px; }
+      .x-mini {
+        position: absolute; left: 50%; top: 40%; pointer-events: none; color: var(--x-wine-2);
+        font-size: 16px; line-height: 1; animation: x-float 950ms var(--x-ease) forwards;
+      }
+      @keyframes x-float {
+        from { opacity: 1; transform: translate(-50%, 0) scale(.6); }
+        to { opacity: 0; transform: translate(calc(-50% + var(--dx)), -130px) scale(1.1); }
+      }
+      .x-phrase { position: relative; width: 100%; max-width: 300px; min-height: 64px; text-align: center; }
+      .x-phrase p {
+        position: absolute; inset: 0; margin: 0; font: italic 400 20px/1.35 var(--x-serif-d); color: var(--x-ink);
+        transition: opacity 280ms var(--x-ease), transform 280ms var(--x-ease);
+      }
+      .x-phrase p.is-off { opacity: 0; transform: translateY(6px); }
+      .x-progress { width: min(240px, 72vw); text-align: center; }
+      .x-bar { height: 6px; border-radius: 3px; background: rgba(122, 20, 38, .12); overflow: hidden; box-shadow: inset 0 1px 1px rgba(58, 36, 32, .08); }
+      .x-bar span {
+        display: block; height: 100%; background: linear-gradient(90deg, var(--x-wine), var(--x-wine-2));
+        transform: scaleX(0); transform-origin: left; transition: transform 400ms var(--x-ease);
+      }
+      .x-pct { margin-top: 8px; font: 600 14px/1 var(--x-serif); color: var(--x-ink-2); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+
+      /* ---------- shared ---------- */
+      .x-section { padding: 56px 0 8px; text-align: center; }
+      .x-title { font: italic 400 27px/1.3 var(--x-serif-d); color: var(--x-ink); margin: 0 auto; max-width: 340px; }
+      .x-title em { color: var(--x-wine); font-style: italic; }
+      .x-flourish { display: block; margin: 14px auto 0; width: 70px; height: 10px; color: var(--x-gold); }
+      .x-reveal { opacity: 0; transform: translateY(26px); transition: opacity 600ms var(--x-ease), transform 600ms var(--x-ease); }
+      .x-reveal.is-in { opacity: 1; transform: none; }
+      .x-polaroid {
+        background: #fffdf8; padding: 10px 10px 40px; margin: 0;
+        box-shadow: 0 1px 2px rgba(58, 36, 32, .12), 0 10px 22px rgba(58, 36, 32, .16);
+      }
+      .x-polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #e8dfd0; }
+
+      /* ---------- carousel ---------- */
+      .x-track {
+        display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        margin: 26px calc(-1 * var(--gutter)) 0; padding: 18px 13% 26px; scrollbar-width: none; overscroll-behavior-x: contain;
+      }
+      .x-track::-webkit-scrollbar { display: none; }
+      .x-slide { flex: 0 0 74%; scroll-snap-align: center; scroll-snap-stop: always; }
+      .x-slide:nth-child(odd) .x-polaroid { transform: rotate(-2deg); }
+      .x-slide:nth-child(even) .x-polaroid { transform: rotate(2deg); }
+      .x-slide img.x-face { object-position: center 35%; }
+      .x-dots { display: flex; justify-content: center; gap: 10px; }
+      .x-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(122, 20, 38, .22); transition: transform 180ms var(--x-ease), background-color 180ms; }
+      .x-dots span.is-on { background: var(--x-wine); transform: scale(1.3); }
+      .x-hint {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--x-ink-2);
+        font: italic 400 16px/1 var(--x-serif-d); transition: opacity 300ms var(--x-ease);
+      }
+      .x-hint b { font: 400 22px/1 var(--x-serif); color: var(--x-wine); display: inline-block; animation: x-nudge 1.3s var(--x-ease) infinite; }
+      @keyframes x-nudge { 0%, 100% { transform: translateX(0); } 45% { transform: translateX(9px); } }
+      .x-hint.is-gone { opacity: 0; }
+
+      /* ---------- envelope ---------- */
+      .x-letter-stage { position: relative; margin-top: 30px; }
+      .x-env-box { display: flex; flex-direction: column; align-items: center; transition: opacity 450ms var(--x-ease), transform 450ms var(--x-ease); }
+      .x-env-box[hidden] { display: none; }
+      .x-env-box.is-gone { opacity: 0; transform: translateY(-20px) scale(.96); }
+      .x-env {
+        --x-ew: min(300px, 84vw); --x-eh: calc(var(--x-ew) * 2 / 3);
+        position: relative; width: var(--x-ew); height: var(--x-eh); margin-top: 20px; overflow: visible; isolation: isolate;
+      }
+      /* layer order: back 1 → open flap 2 → letter 3 → front pocket 4 → closed flap 5 → seal 10 */
+      .x-env__back { position: absolute; inset: 0; z-index: 1; background: var(--x-kraft-2); border-radius: 6px; box-shadow: 0 12px 26px rgba(58, 36, 32, .2); }
+      /* the letter's window: everything above the pocket's top edge (the V), so it can never draw over the front */
+      .x-env__slot {
+        position: absolute; left: 0; right: 0; top: calc(var(--x-eh) * -1.6); bottom: 0; z-index: 3; pointer-events: none;
+        -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(var(--x-eh) * 1.6), 50% calc(var(--x-eh) * 2.14), 0 calc(var(--x-eh) * 1.6));
+        clip-path: polygon(0 0, 100% 0, 100% calc(var(--x-eh) * 1.6), 50% calc(var(--x-eh) * 2.14), 0 calc(var(--x-eh) * 1.6));
+      }
+      .x-env__paper {
+        position: absolute; left: 7%; right: 7%; bottom: calc(var(--x-eh) * .06); height: calc(var(--x-eh) * .86);
+        background: var(--x-paper); border-radius: 3px; box-shadow: 0 -2px 6px rgba(58, 36, 32, .12);
+        background-image: repeating-linear-gradient(180deg, transparent 0 17px, rgba(122, 20, 38, .08) 17px 18px);
+        transform: translateY(0); transition: transform 650ms var(--x-ease), opacity 380ms var(--x-ease);
+      }
+      .x-env__front {
+        position: absolute; inset: 0; z-index: 4; border-radius: 6px; background: var(--x-kraft);
+        -webkit-clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+        clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+        background-image: linear-gradient(160deg, rgba(255, 255, 255, .18), transparent 60%);
+      }
+      .x-env__flap {
+        position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 5; transform-origin: 50% 0;
+        -webkit-backface-visibility: visible; backface-visibility: visible;
+        transform: perspective(900px) rotateX(0deg); transition: transform 280ms cubic-bezier(.5, 0, .9, .5);
+      }
+      .x-env__flap::before {
+        content: ""; position: absolute; inset: 0; background: #ead6b3;
+        -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 6px 6px 0 0;
+      }
+      /* first half: up to edge-on; second half (below the letter): down behind the envelope's top */
+      .x-env.is-open .x-env__flap { transform: perspective(900px) rotateX(90deg); }
+      .x-env.is-open-late .x-env__flap { z-index: 2; transform: perspective(900px) rotateX(180deg); transition: transform 340ms cubic-bezier(.1, .5, .5, 1); }
+      .x-env.is-open-late .x-env__flap::before { background: #dcc49c; }
+      .x-env.is-rise .x-env__paper { transform: translateY(calc(var(--x-eh) * -1.02)); }
+      .x-env.is-grow .x-env__paper { transform: translateY(calc(var(--x-eh) * -1.02)) scale(1.08); opacity: 0; }
+      .x-seal {
+        position: absolute; left: 50%; top: 62%; z-index: 10; width: 72px; height: 72px; margin: -36px 0 0 -36px;
+        -webkit-appearance: none; appearance: none; border: 0; padding: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation;
+        background: #7a1426; color: #fbeedd; opacity: 1; visibility: visible; overflow: visible;
+        box-shadow: 0 4px 10px rgba(58, 20, 20, .45);
+        transform: translateZ(0); -webkit-tap-highlight-color: transparent;
+        transition: transform 160ms var(--x-ease), opacity 260ms var(--x-ease);
+        display: block;
+      }
+      .x-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+      .x-seal:active { transform: translateZ(0) scale(.94); }
+      .x-seal:focus-visible { outline: 2px solid var(--x-gold); outline-offset: 6px; }
+      .x-seal i { position: absolute; inset: 0; opacity: 0; transition: opacity 120ms; }
+      .x-seal i::before {
+        content: ""; position: absolute; left: 47%; top: -2px; width: 6px; height: 72px; background: var(--x-paper);
+        clip-path: polygon(50% 0, 100% 18%, 20% 35%, 90% 55%, 10% 72%, 70% 100%, 30% 100%, 0 72%, 60% 55%, 0 35%, 60% 18%);
+      }
+      .x-seal.is-crack i { opacity: 1; }
+      .x-seal.is-gone { opacity: 0; transform: scale(.6) rotate(-14deg); pointer-events: none; }
+      .x-seal-note { margin-top: 18px; font: italic 400 15px/1.2 var(--x-serif-d); color: var(--x-ink-2); }
+
+      .x-letter {
+        position: relative; text-align: left; margin: 0 2px; padding: 30px 22px 30px 28px;
+        background: var(--x-paper); border-radius: 3px; transform-origin: top center;
+        background-image: repeating-linear-gradient(180deg, transparent 0 26px, rgba(122, 20, 38, .06) 26px 27px);
+        box-shadow: 0 1px 2px rgba(58, 36, 32, .1), 0 14px 30px rgba(58, 36, 32, .14);
+        border-left: 2px solid rgba(163, 29, 51, .18);
+      }
+      .x-letter[hidden] { display: none; }
+      .x-letter.is-in { animation: x-letter-in 520ms var(--x-ease) both; }
+      @keyframes x-letter-in { from { opacity: 0; transform: translateY(-24px) scale(.82); } to { opacity: 1; transform: none; } }
+      .x-letter h3 { font: italic 700 26px/1.25 var(--x-serif-d); color: var(--x-wine); margin: 0 0 18px; }
+      .x-letter p { margin: 0 0 14px; font-size: 16px; line-height: 1.7; }
+      .x-letter p:last-child { margin-bottom: 0; }
+      .x-letter strong { font-weight: 600; color: var(--x-ink); }
+      .x-letter .x-p { opacity: 0; transform: translateY(8px); transition: opacity 380ms var(--x-ease), transform 380ms var(--x-ease); }
+      .x-letter .x-p.is-in { opacity: 1; transform: none; }
+      .x-drift { position: absolute; pointer-events: none; color: var(--x-wine-2); font-size: 15px; animation: x-drift 1800ms var(--x-ease) forwards; }
+      @keyframes x-drift {
+        0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+        20% { opacity: 1; }
+        100% { opacity: 0; transform: translate(var(--dx), -140px) rotate(var(--r)) scale(1); }
+      }
+      .x-down { display: block; margin: 22px auto 0; font: 400 22px/1 var(--x-serif); color: var(--x-gold); opacity: 0; transition: opacity 400ms var(--x-ease); }
+      .x-down.is-in { opacity: .85; animation: x-bob 1.6s var(--x-ease) 3; }
+      @keyframes x-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+      /* ---------- toast ---------- */
+      .x-toast { position: relative; height: 330px; margin-top: 10px; }
+      .x-thirty {
+        position: absolute; left: 0; right: 0; top: 0; margin: 0; text-align: center;
+        font: italic 700 112px/1 var(--x-serif-d);
+        background: linear-gradient(170deg, #f0d48f 10%, var(--x-gold) 55%, #8a6220 95%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 3px 4px rgba(120, 80, 20, .25));
+        opacity: 0; transform: scale(.4);
+      }
+      .x-toast.is-thirty .x-thirty { animation: x-pop 520ms var(--x-ease) forwards; }
+      @keyframes x-pop { 0% { opacity: 0; transform: scale(.4); } 65% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+      .x-glasses { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; height: 196px; }
+      .x-glass { width: 70px; height: 190px; transform-origin: 50% 100%; }
+      .x-glass--l { transform: translateX(-90px); }
+      .x-glass--r { transform: translateX(90px); }
+      .x-toast.is-clink .x-glass--l { animation: x-clink-l 900ms var(--x-ease) forwards; }
+      .x-toast.is-clink .x-glass--r { animation: x-clink-r 900ms var(--x-ease) forwards; }
+      @keyframes x-clink-l { 0% { transform: translateX(-90px) rotate(0); } 72% { transform: translateX(-18px) rotate(11deg); } 86% { transform: translateX(-23px) rotate(9deg); } 100% { transform: translateX(-20px) rotate(10deg); } }
+      @keyframes x-clink-r { 0% { transform: translateX(90px) rotate(0); } 72% { transform: translateX(18px) rotate(-11deg); } 86% { transform: translateX(23px) rotate(-9deg); } 100% { transform: translateX(20px) rotate(-10deg); } }
+      .x-glass svg { width: 100%; height: 100%; overflow: visible; }
+      .x-bub { transform-box: fill-box; transform-origin: center; opacity: 0; }
+      .x-toast.is-clink .x-bub { animation: x-bub 1.8s ease-out infinite; }
+      @keyframes x-bub { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-58px); } }
+      .x-spark { position: absolute; left: 50%; bottom: 176px; width: 46px; height: 46px; margin-left: -23px; color: var(--x-gold); opacity: 0; transform: scale(.2); }
+      .x-toast.is-spark .x-spark { animation: x-spark 600ms var(--x-ease) forwards; }
+      @keyframes x-spark { 0% { opacity: 0; transform: scale(.2) rotate(0); } 40% { opacity: 1; transform: scale(1.15) rotate(20deg); } 100% { opacity: 0; transform: scale(.9) rotate(45deg); } }
+      .x-toast-text { margin-top: 26px; }
+      .x-streamers { position: absolute; left: 50%; top: 58px; width: 0; height: 0; pointer-events: none; }
+      .x-streamer { position: absolute; left: -9px; top: -26px; width: 18px; height: 52px; opacity: 0; transform: translate(0, 0) scale(.2); }
+      .x-streamer svg { width: 100%; height: 100%; overflow: visible; display: block; }
+      .x-toast.is-thirty .x-streamer { animation: x-streamer 760ms var(--x-ease) forwards; animation-delay: var(--d, 0ms); }
+      @keyframes x-streamer {
+        0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.2); }
+        60% { opacity: 1; }
+        100% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+      }
+
+      /* ---------- final ---------- */
+      .x-final { width: 88%; margin: 30px auto 0; transform: rotate(-1.5deg); }
+      .x-final .x-polaroid { padding: 12px 12px 54px; }
+      .x-final .x-polaroid img { aspect-ratio: 1 / 1; }
+      .x-thanks { margin: 26px auto 0; font: italic 400 22px/1.35 var(--x-serif-d); color: var(--x-ink); max-width: 300px; }
+
+      .x-save-wrap { padding: 44px 0 10px; text-align: center; }
+      .x-save {
+        position: relative; min-height: 52px; padding: 14px 30px; border: 0; cursor: pointer; touch-action: manipulation;
+        background: var(--x-wine); color: #fbeedd; border-radius: 3px;
+        font: italic 600 18px/1.2 var(--x-serif-d); letter-spacing: .02em;
+        box-shadow: inset 0 0 0 1px rgba(220, 188, 116, .0), 0 6px 14px rgba(122, 20, 38, .28);
+        outline: 1px solid var(--x-gold-soft); outline-offset: -6px;
+        transition: transform 150ms var(--x-ease), background-color 150ms;
+      }
+      .x-save:active { transform: translateY(1px) scale(.98); background: #6a1020; }
+      .x-save:focus-visible { box-shadow: 0 0 0 3px var(--x-cream), 0 0 0 5px var(--x-gold); }
+      .x-save-wrap { position: relative; }
+      .x-foot { padding: 46px 0 24px; text-align: center; font: italic 400 13px/1.4 var(--x-serif-d); color: var(--x-ink-2); }
+
+      .x-overlay {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 1000;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+        gap: 20px; padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+        background: #2a1414; background-color: #2a1414; opacity: 1;
+        overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-sizing: border-box;
+      }
+      .x-overlay > :first-child { margin-top: auto; }
+      .x-overlay > :last-child { margin-bottom: auto; }
+      .x-overlay > * { flex-shrink: 0; opacity: 0; transition: opacity 300ms var(--x-ease); }
+      .x-overlay.is-in > * { opacity: 1; }
+      html.x-modal, body.x-modal { overflow: hidden; overscroll-behavior: none; }
+      body.x-modal > .page, body.x-modal .x-sound, body.x-modal .x-confetti { visibility: hidden; }
+      .x-overlay img { -webkit-user-drag: auto; }
+
+      /* ---------- music ---------- */
+      .x-yt { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; z-index: -1; }
+      .x-yt iframe { width: 1px; height: 1px; border: 0; }
+      .x-sound {
+        position: fixed; z-index: 50; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
+        width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation;
+        -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+        display: grid; place-items: center; font-size: 15px; line-height: 1;
+        background: transparent; border: 0; color: var(--x-wine); isolation: isolate;
+        transition: opacity 200ms var(--x-ease), transform 150ms var(--x-ease);
+      }
+      .x-sound::before {
+        content: ""; position: absolute; left: 2px; top: 2px; width: 40px; height: 40px; border-radius: 50%; z-index: -1; box-sizing: border-box;
+        background: rgba(252, 248, 239, .9); border: 1px solid rgba(176, 129, 47, .45);
+        box-shadow: 0 2px 8px rgba(58, 36, 32, .12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      }
+      .x-sound:active { transform: scale(.94); }
+      .x-sound:focus-visible { outline: 2px solid var(--x-gold); outline-offset: 3px; }
+      .x-sound[hidden] { display: none; }
+      .x-overlay[hidden] { display: none; }
+      .x-overlay.is-in { opacity: 1; }
+      .x-overlay img { max-width: min(340px, 86vw); max-height: 68svh; width: auto; box-shadow: 0 12px 30px rgba(0, 0, 0, .4); -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; pointer-events: auto; position: relative; z-index: 1; }
+      .x-overlay a.x-overlay-dl {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 10px 24px; border-radius: 3px;
+        background: #fbeedd; color: #7a1426; font: italic 600 16px/1 var(--x-serif-d); text-decoration: none;
+      }
+      .x-overlay p { color: #fbeedd; font: italic 400 17px/1.35 var(--x-serif-d); text-align: center; margin: 0; max-width: 300px; }
+      .x-overlay button {
+        min-height: 44px; padding: 10px 24px; border: 1px solid var(--x-gold-soft); background: transparent; color: #fbeedd;
+        font: italic 400 16px/1 var(--x-serif-d); border-radius: 3px; cursor: pointer;
+      }
+
+      .x-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; display: none; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+        .x-mini, .x-drift { display: none; }
+      }
+    </style>
+  </head>
+  <body class="x-body x-locked">
+    <div class="page" id="top">
+      <section class="x-heart-screen" id="x-heart-screen" aria-label="Corazón">
+        <h1 class="x-name">Micaela</h1>
+        <div class="x-heart-wrap">
+          <button class="x-heart-btn" id="x-heart" type="button" aria-label="Tocá el corazón">
+            <svg viewBox="0 0 100 92" aria-hidden="true">
+              <defs>
+                <radialGradient id="x-hg" cx="35%" cy="28%" r="80%">
+                  <stop offset="0" stop-color="#d6354b" />
+                  <stop offset=".55" stop-color="#a31d33" />
+                  <stop offset="1" stop-color="#6e1020" />
+                </radialGradient>
+              </defs>
+              <g style="transform-origin: 50px 50px; transform-box: view-box">
+                <path d="M50 88 C20 66 4 48 4 28 C4 14 15 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 48 80 66 50 88Z" fill="url(#x-hg)" />
+                <path d="M20 22 C22 15 28 12 34 13" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" />
+              </g>
+            </svg>
+          </button>
+          <div class="x-phrase" aria-live="polite">
+            <p id="x-ph-a">Tocá el corazón, mi reina</p>
+            <p id="x-ph-b" class="is-off" aria-hidden="true"></p>
+          </div>
+          <div class="x-progress">
+            <div class="x-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="x-bar"><span id="x-bar-fill"></span></div>
+            <p class="x-pct" id="x-pct">0%</p>
+          </div>
+        </div>
+      </section>
+      <main class="main x-app" id="x-app" hidden>
+        <section class="x-section" id="fotos" aria-label="Fotos">
+          <h2 class="x-title">Hoy es el cumpleaños de la persona más importante en mi vida</h2>
+          <svg class="x-flourish" viewBox="0 0 70 10" aria-hidden="true"><path d="M2 5 H28 M42 5 H68" stroke="currentColor" stroke-width="1" /><path d="M35 1.5 L38.5 5 L35 8.5 L31.5 5 Z" fill="currentColor" /></svg>
+          <div class="x-track" id="x-track" aria-label="Fotos, deslizá para ver más">
+            <div class="x-slide"><figure class="x-polaroid"><img class="x-face" src="foto_jardin.jpg" alt="Matías y Micaela en un jardín" /></figure></div>
+            <div class="x-slide"><figure class="x-polaroid"><img src="foto_cafe.jpg" alt="Matías y Micaela en un café con algo para tomar" loading="lazy" /></figure></div>
+            <div class="x-slide"><figure class="x-polaroid"><img class="x-face" src="foto_30.jpg" alt="Matías y Micaela con su perro y una torta con el número 30" loading="lazy" /></figure></div>
+          </div>
+          <div class="x-dots" id="x-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+          <p class="x-hint" id="x-hint" aria-hidden="true">Deslizá <b>→</b></p>
+        </section>
+
+        <section class="x-section" id="carta" aria-label="Carta">
+          <div class="x-letter-stage">
+            <div class="x-env-box" id="x-env-box">
+              <div class="x-env" id="x-env">
+                <div class="x-env__back"></div>
+                <div class="x-env__slot"><div class="x-env__paper"></div></div>
+                <div class="x-env__front"></div>
+                <div class="x-env__flap"></div>
+                <button class="x-seal" id="x-seal" type="button" aria-label="Abrir la carta"><svg viewBox="0 0 72 72" aria-hidden="true"><defs><radialGradient id="x-wax" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#c13046" /><stop offset=".58" stop-color="#7a1426" /><stop offset="1" stop-color="#4f0b17" /></radialGradient></defs><path d="M36 1.5 C42 2 45 4.5 50 5 C56 7 59 11 63 15 C67 20 70 25 70.5 32 C71 38 69 43 68 48 C66 54 62 58 58 62 C53 66 47 69.5 41 70 C35 71 29 70 24 68 C18 66 13 62 9 57 C5 52 2.5 46 1.8 40 C1.2 34 2.5 28 5 22 C8 16 12 11 17 7.5 C23 3.5 29 1.2 36 1.5 Z" fill="url(#x-wax)" /><circle cx="36" cy="36" r="25" fill="none" stroke="#5a0d1b" stroke-width="2" opacity=".7" /><circle cx="36" cy="36" r="23" fill="none" stroke="#ffb4aa" stroke-width="1" opacity=".3" /><path d="M36 48 C24 40 21 34 22.5 29.5 C24 25 30 24 33 28 L36 31.5 L39 28 C42 24 48 25 49.5 29.5 C51 34 48 40 36 48 Z" fill="#5e0e1c" stroke="#ffb4aa" stroke-opacity=".35" stroke-width="1" transform="translate(0 1)" /><ellipse cx="26" cy="20" rx="7" ry="3.5" fill="#fff" opacity=".14" transform="rotate(-30 26 20)" /></svg><i></i></button>
+              </div>
+              <p class="x-seal-note">Tocá el sello</p>
+            </div>
+            <article class="x-letter" id="x-letter" hidden>
+              <h3 class="x-p">Felices 30, mi amor. ❤️</h3>
+              <p class="x-p">Hay personas que llegan a tu vida y, sin darte cuenta, te cambian todo. Para mí, vos sos esa persona.</p>
+              <p class="x-p">Hoy celebro tus 30 años, pero también celebro la suerte de tenerte en mi vida, de compartir nuestras locuras, nuestras risas, nuestros sueños y hasta esos días en los que no todo sale como esperamos.</p>
+              <p class="x-p">Y como si hoy no fuera un día lo suficientemente especial, también cumplimos 3 años y 7 meses juntos. De amarnos, de disfrutarnos, de lucharla, de aprender el uno del otro y de seguir eligiéndonos, incluso cuando las cosas no son fáciles. Y qué lindo es poder celebrar tu vida y nuestra historia en un mismo día.</p>
+              <p class="x-p">Me encanta saber que, después de cualquier día, tengo a alguien con quien compartir mi vida y sentirme en casa.</p>
+              <p class="x-p">Deseo que esta nueva etapa te encuentre cumpliendo sueños, creciendo, disfrutando y descubriendo todo lo lindo que todavía te queda por vivir.</p>
+              <p class="x-p">Y quiero estar ahí, acompañándote en cada paso, festejando tus logros, abrazándote en los momentos difíciles y construyendo nuevos recuerdos juntos.</p>
+              <p class="x-p">Te amo. Felices 30, hermosa. Y feliz aniversario para nosotros.</p>
+              <p class="x-p"><strong>Tuve la suerte de estar a tu lado cuando cumpliste 26, hoy tengo la alegría de celebrar tus 30 con vos, y mi mayor deseo es seguir siendo parte de cada capítulo de tu historia, hasta que los años nos llenen de canas y tengamos toda una vida de recuerdos juntos. ❤️</strong></p>
+            </article>
+            <span class="x-down" id="x-down" aria-hidden="true">↓</span>
+          </div>
+        </section>
+
+        <section class="x-section" id="brindis" aria-label="Brindis">
+          <div class="x-toast" id="x-toast">
+            <div class="x-streamers" aria-hidden="true">
+              <span class="x-streamer" style="--x: -118px; --y: -22px; --r: -32deg; --d: 0ms; color: #c8102e"><svg viewBox="0 0 18 52"><path d="M9 2 C17 9 1 15 9 22 C17 29 1 35 9 42 C13 46 11 49 9 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+              <span class="x-streamer" style="--x: 116px; --y: -18px; --r: 28deg; --d: 60ms; color: #1fb5ad"><svg viewBox="0 0 18 52"><path d="M9 2 C17 9 1 15 9 22 C17 29 1 35 9 42 C13 46 11 49 9 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+              <span class="x-streamer" style="--x: -84px; --y: 46px; --r: -64deg; --d: 110ms; color: #d4a537"><svg viewBox="0 0 18 52"><path d="M9 2 C17 9 1 15 9 22 C17 29 1 35 9 42 C13 46 11 49 9 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+              <span class="x-streamer" style="--x: 88px; --y: 48px; --r: 58deg; --d: 150ms; color: #f28cb1"><svg viewBox="0 0 18 52"><path d="M9 2 C17 9 1 15 9 22 C17 29 1 35 9 42 C13 46 11 49 9 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+              <span class="x-streamer" style="--x: -62px; --y: -58px; --r: -12deg; --d: 200ms; color: #3fa34d"><svg viewBox="0 0 18 52"><path d="M9 2 C17 9 1 15 9 22 C17 29 1 35 9 42 C13 46 11 49 9 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+              <span class="x-streamer" style="--x: 64px; --y: -60px; --r: 14deg; --d: 240ms; color: #ff5a6e"><svg viewBox="0 0 18 52"><path d="M9 2 C17 9 1 15 9 22 C17 29 1 35 9 42 C13 46 11 49 9 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+              <span class="x-streamer" style="--x: -140px; --y: 30px; --r: -80deg; --d: 280ms; color: #e8c15a"><svg viewBox="0 0 18 52"><path d="M9 2 C17 9 1 15 9 22 C17 29 1 35 9 42 C13 46 11 49 9 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+              <span class="x-streamer" style="--x: 140px; --y: 28px; --r: 76deg; --d: 320ms; color: #c8102e"><svg viewBox="0 0 18 52"><path d="M9 2 C17 9 1 15 9 22 C17 29 1 35 9 42 C13 46 11 49 9 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+            </div>
+            <p class="x-thirty" id="x-thirty" aria-label="30">30</p>
+            <svg class="x-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z" fill="currentColor" /><circle cx="7" cy="8" r="1.6" fill="currentColor" /><circle cx="33" cy="9" r="1.3" fill="currentColor" /></svg>
+            <div class="x-glasses" aria-hidden="true">
+              <div class="x-glass x-glass--l">
+                <svg viewBox="0 0 70 190">
+                  <defs>
+                    <clipPath id="x-bowl-1"><path d="M12 4 L58 4 C58 60 48 100 35 110 C22 100 12 60 12 4 Z" /></clipPath>
+                    <linearGradient id="x-gold-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98f" /><stop offset="1" stop-color="#c9963a" /></linearGradient>
+                  </defs>
+                  <g clip-path="url(#x-bowl-1)">
+                    <rect x="0" y="0" width="70" height="120" fill="#fffaf0" fill-opacity=".55" />
+                    <rect x="0" y="30" width="70" height="90" fill="url(#x-gold-1)" />
+                    <rect x="0" y="28" width="70" height="4" fill="#fbecc0" />
+                    <circle class="x-bub" cx="30" cy="96" r="1.6" fill="#fff8e0" style="animation-delay: .1s" />
+                    <circle class="x-bub" cx="38" cy="90" r="1.2" fill="#fff8e0" style="animation-delay: .7s" />
+                    <circle class="x-bub" cx="34" cy="100" r="1.4" fill="#fff8e0" style="animation-delay: 1.2s" />
+                  </g>
+                  <path d="M12 4 L58 4 C58 60 48 100 35 110 C22 100 12 60 12 4 Z" fill="none" stroke="#a88a5c" stroke-width="1.4" />
+                  <path d="M18 10 C18 46 24 80 31 96" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" />
+                  <rect x="33.4" y="108" width="3.2" height="66" fill="#d9c8a6" stroke="#a88a5c" stroke-width=".8" />
+                  <ellipse cx="35" cy="176" rx="22" ry="5" fill="#ece0c8" stroke="#a88a5c" stroke-width="1.2" />
+                </svg>
+              </div>
+              <div class="x-glass x-glass--r">
+                <svg viewBox="0 0 70 190">
+                  <defs>
+                    <clipPath id="x-bowl-2"><path d="M12 4 L58 4 C58 60 48 100 35 110 C22 100 12 60 12 4 Z" /></clipPath>
+                    <linearGradient id="x-gold-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98f" /><stop offset="1" stop-color="#c9963a" /></linearGradient>
+                  </defs>
+                  <g clip-path="url(#x-bowl-2)">
+                    <rect x="0" y="0" width="70" height="120" fill="#fffaf0" fill-opacity=".55" />
+                    <rect x="0" y="30" width="70" height="90" fill="url(#x-gold-2)" />
+                    <rect x="0" y="28" width="70" height="4" fill="#fbecc0" />
+                    <circle class="x-bub" cx="36" cy="94" r="1.4" fill="#fff8e0" style="animation-delay: .4s" />
+                    <circle class="x-bub" cx="31" cy="99" r="1.2" fill="#fff8e0" style="animation-delay: 1s" />
+                    <circle class="x-bub" cx="40" cy="86" r="1.6" fill="#fff8e0" style="animation-delay: 1.5s" />
+                  </g>
+                  <path d="M12 4 L58 4 C58 60 48 100 35 110 C22 100 12 60 12 4 Z" fill="none" stroke="#a88a5c" stroke-width="1.4" />
+                  <path d="M18 10 C18 46 24 80 31 96" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" />
+                  <rect x="33.4" y="108" width="3.2" height="66" fill="#d9c8a6" stroke="#a88a5c" stroke-width=".8" />
+                  <ellipse cx="35" cy="176" rx="22" ry="5" fill="#ece0c8" stroke="#a88a5c" stroke-width="1.2" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <h2 class="x-title x-toast-text x-reveal" id="x-toast-text">Por muchos cumpleaños más juntos</h2>
+        </section>
+
+        <section class="x-section" id="final" aria-label="Foto final">
+          <div class="x-final x-reveal">
+            <figure class="x-polaroid"><img id="x-beso" src="foto_beso.jpg" alt="Matías le da un beso en la mejilla a Micaela" /></figure>
+          </div>
+          <p class="x-thanks x-reveal">Gracias por compartir tu vida conmigo</p>
+        </section>
+
+        <div class="x-save-wrap">
+          <button class="x-save" id="x-save" type="button">Guardar este momento</button>
+        </div>
+        <footer class="x-foot">Con todo mi amor, Matías</footer>
+      </main>
+    </div>
+    <canvas class="x-confetti" id="x-confetti" aria-hidden="true"></canvas>
+    <div class="x-overlay" id="x-overlay" hidden role="dialog" aria-modal="true" aria-label="Imagen para guardar">
+      <img id="x-overlay-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Recuerdo: Felices 30, Micaela" />
+      <p>Mantené apretada la foto y elegí «Descargar imagen»</p>
+      <a class="x-overlay-dl" id="x-overlay-dl" href="#" download="felices-30-micaela.png" target="_blank" rel="noopener">Descargar</a>
+      <button type="button" id="x-overlay-close">Cerrar</button>
+    </div>
+    <button class="x-sound" id="x-sound" type="button" aria-label="Silenciar música" aria-pressed="false">🔊</button>
+    <div class="x-yt" aria-hidden="true"><div id="x-yt-player"></div></div>
+    <script src="hark.js"></script>
+    <script>
+      /* ---------- background music: YouTube IFrame Player API ---------- */
+      (function () {
+        var IDS = ["DlFXDl_ROAM", "kPa7bsKwL-c"], idx = 0;
+        var btn = document.getElementById("x-sound");
+        var player = null, ready = false, started = false, muted = false, dead = false, wantPlay = false;
+        function icon() {
+          btn.textContent = muted ? "🔇" : "🔊";
+          btn.setAttribute("aria-label", muted ? "Activar música" : "Silenciar música");
+          btn.setAttribute("aria-pressed", muted ? "true" : "false");
+        }
+        function fail() { dead = true; btn.hidden = true; }
+        function play() {
+          if (!player || !ready) { wantPlay = true; return; }
+          try {
+            player.setVolume(70);
+            if (muted) player.mute(); else player.unMute();
+            player.playVideo();
+            started = true;
+          } catch (e) {}
+        }
+        function build() {
+          var host = document.getElementById("x-yt-player");
+          if (!host) {
+            host = document.createElement("div"); host.id = "x-yt-player";
+            document.querySelector(".x-yt").appendChild(host);
+          }
+          ready = false;
+          var id = IDS[idx];
+          try {
+            player = new YT.Player("x-yt-player", {
+              width: 1, height: 1, videoId: id,
+              playerVars: { autoplay: 0, controls: 0, playsinline: 1, loop: 1, playlist: id, start: 0, rel: 0, disablekb: 1, fs: 0 },
+              events: {
+                onReady: function () {
+                  if (dead) return;
+                  ready = true;
+                  if (wantPlay || started) { wantPlay = false; play(); }
+                },
+                onError: function () {
+                  idx++;
+                  try { player.destroy(); } catch (e) {}
+                  if (idx < IDS.length) { if (started) wantPlay = true; build(); } else fail();
+                },
+                onStateChange: function (e) {
+                  if (e.data === 1 && !playing) { playing = true; unlisten(); }
+                  if (e.data === 0) { try { player.seekTo(0, true); player.playVideo(); } catch (er) {} }
+                }
+              }
+            });
+          } catch (e) { fail(); }
+        }
+        window.onYouTubeIframeAPIReady = function () { if (!dead) build(); };
+        window.xMusicFail = fail;
+        /* no ready player within 8s: hide the speaker */
+        setTimeout(function () { if (!ready) fail(); }, 8000);
+        /* start on the very first touch anywhere; later touch events retry until playback is confirmed */
+        var playing = false, EVTS = ["pointerdown", "touchstart", "touchend", "click"];
+        function onTouch() { if (dead || playing) { unlisten(); return; } play(); }
+        function unlisten() { EVTS.forEach(function (n) { document.removeEventListener(n, onTouch, true); }); }
+        EVTS.forEach(function (n) { document.addEventListener(n, onTouch, { capture: true, passive: true }); });
+        window.xMusicStart = function () { if (!dead && !playing) play(); };
+        btn.addEventListener("click", function () {
+          muted = !muted; icon();
+          if (!player || !ready) return;
+          try {
+            if (muted) player.mute();
+            else if (!started) play();
+            else { player.unMute(); player.setVolume(70); }
+          } catch (e) {}
+        });
+        icon();
+      })();
+    </script>
+    <script src="https://www.youtube.com/iframe_api" onerror="window.xMusicFail && window.xMusicFail()"></script>
+    <script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var $ = function (id) { return document.getElementById(id); };
+
+        /* ---------- confetti + serpentinas (one at a time, auto-cleaned) ---------- */
+        var cv = $("x-confetti"), cx = cv.getContext("2d"), raf = 0, parts = [], t0 = 0, DUR = 3000;
+        var COLORS = ["#c8102e", "#d4a537", "#f28cb1", "#1fb5ad", "#3fa34d", "#e8c15a", "#ff5a6e"];
+        function rnd(a, b) { return a + Math.random() * (b - a); }
+        function burst(origin) {
+          if (reduced) return;
+          cancelAnimationFrame(raf);
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = window.innerWidth, H = window.innerHeight;
+          cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cv.style.display = "block"; parts = [];
+          var n = origin ? 70 : 110, s = origin ? 12 : 18, i, p, ang, sp;
+          function src() {
+            if (origin) { ang = rnd(0, Math.PI * 2); sp = rnd(3, 9); return { x: origin.x, y: origin.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 3 }; }
+            var left = Math.random() < .5;
+            if (Math.random() < .3) return { x: rnd(0, W), y: rnd(-40, -10), vx: rnd(-1, 1), vy: rnd(1, 3) };
+            ang = left ? rnd(-1.35, -0.85) : rnd(-2.3, -1.8); sp = rnd(10, 17);
+            return { x: left ? -5 : W + 5, y: H * rnd(.75, .95), vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp };
+          }
+          for (i = 0; i < n; i++) {
+            p = src(); p.k = 0; p.c = COLORS[i % COLORS.length]; p.w = rnd(5, 9); p.h = rnd(3, 6);
+            p.r = rnd(0, 6.28); p.vr = rnd(-.25, .25); p.f = rnd(0, 6.28); parts.push(p);
+          }
+          for (i = 0; i < s; i++) {
+            p = src(); p.k = 1; p.c = COLORS[i % COLORS.length]; p.len = rnd(34, 60); p.amp = rnd(4, 7);
+            p.r = rnd(0, 6.28); p.vr = rnd(-.06, .06); p.f = rnd(0, 6.28); p.vx *= .8; p.vy *= .85; parts.push(p);
+          }
+          t0 = performance.now(); var last = t0;
+          function frame(now) {
+            var dt = Math.min((now - last) / 16.7, 3), el = now - t0; last = now;
+            cx.clearRect(0, 0, W, H);
+            if (el > DUR) { cv.style.display = "none"; parts = []; return; }
+            cx.globalAlpha = el > DUR - 700 ? (DUR - el) / 700 : 1;
+            for (var j = 0; j < parts.length; j++) {
+              var q = parts[j];
+              q.vx *= Math.pow(q.k ? .97 : .985, dt); q.vy = q.vy * Math.pow(q.k ? .97 : .985, dt) + (q.k ? .09 : .16) * dt;
+              q.x += q.vx * dt; q.y += q.vy * dt; q.r += q.vr * dt; q.f += .2 * dt;
+              if (q.y > H + 60) continue;
+              cx.save(); cx.translate(q.x, q.y); cx.rotate(q.r);
+              if (q.k) {
+                cx.strokeStyle = q.c; cx.lineWidth = 2.6; cx.lineCap = "round"; cx.beginPath();
+                for (var m = 0; m <= 12; m++) { var yy = (m / 12) * q.len; var xx = Math.sin(m * .9 + q.f) * q.amp; m ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); }
+                cx.stroke();
+              } else {
+                cx.fillStyle = q.c; cx.scale(1, Math.cos(q.f)); cx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h);
+              }
+              cx.restore();
+            }
+            raf = requestAnimationFrame(frame);
+          }
+          raf = requestAnimationFrame(frame);
+        }
+
+        /* ---------- tiny floating hearts ---------- */
+        function hearts(host, count, cls, opts) {
+          if (reduced) return;
+          for (var i = 0; i < count; i++) {
+            var h = document.createElement("span");
+            h.className = cls; h.textContent = "❤"; h.setAttribute("aria-hidden", "true");
+            h.style.setProperty("--dx", Math.round(rnd(-60, 60)) + "px");
+            h.style.setProperty("--r", Math.round(rnd(-30, 30)) + "deg");
+            h.style.fontSize = Math.round(rnd(12, 19)) + "px";
+            h.style.animationDelay = Math.round(i * (opts && opts.stagger || 60)) + "ms";
+            if (opts && opts.left != null) { h.style.left = opts.left(); h.style.top = opts.top(); }
+            h.addEventListener("animationend", function () { this.remove(); });
+            host.appendChild(h);
+          }
+        }
+
+        /* ---------- 1) heart screen ---------- */
+        var PHRASES = [
+          "Tocá el corazón, mi reina",
+          "Otra vez, mi vida",
+          "Una vez más, mi reina",
+          "Dale que ya casi terminamos, mi vida hermosa",
+          "Seguí así, mi amor, que falta poquito",
+          "Estamos a un pasito, mi amorcito",
+          "Muy bien, amor de mi vida, llegaste al 100%"
+        ];
+        var PCT = [0, 17, 33, 50, 67, 83, 100];
+        var taps = 0, done = false, heart = $("x-heart"), phA = $("x-ph-a"), phB = $("x-ph-b"), front = phA;
+        function setPhrase(txt) {
+          if (front.textContent === txt) return;
+          var back = front === phA ? phB : phA;
+          back.textContent = txt; back.classList.remove("is-off"); back.removeAttribute("aria-hidden");
+          front.classList.add("is-off"); front.setAttribute("aria-hidden", "true"); front = back;
+        }
+        heart.addEventListener("click", function () {
+          if (taps === 0 && window.xMusicStart) { try { window.xMusicStart(); } catch (e) {} }
+          if (done) return;
+          taps++;
+          heart.classList.remove("is-beat"); void heart.offsetWidth; heart.classList.add("is-beat");
+          hearts(heart, 4, "x-mini", { stagger: 50 });
+          $("x-bar-fill").style.transform = "scaleX(" + PCT[taps] / 100 + ")";
+          $("x-bar").setAttribute("aria-valuenow", PCT[taps]);
+          $("x-pct").textContent = PCT[taps] + "%";
+          setPhrase(PHRASES[taps]);
+          if (taps >= 6) {
+            done = true; heart.setAttribute("aria-disabled", "true");
+            burst();
+            setTimeout(enterPage, reduced ? 1200 : 2500);
+          }
+        });
+        function enterPage() {
+          var hs = $("x-heart-screen"), app = $("x-app");
+          hs.classList.add("is-out");
+          setTimeout(function () {
+            hs.remove(); document.body.classList.remove("x-locked");
+            window.scrollTo(0, 0);
+            app.hidden = false; app.classList.add("is-in");
+            setupObservers();
+          }, reduced ? 50 : 600);
+        }
+
+        /* ---------- 2) carousel ---------- */
+        var track = $("x-track"), dots = $("x-dots").children, hint = $("x-hint"), swiped = false, tick = false;
+        track.addEventListener("scroll", function () {
+          if (tick) return; tick = true;
+          requestAnimationFrame(function () {
+            tick = false;
+            var slide = track.children[0], step = slide.offsetWidth + 18;
+            var idx = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / step)));
+            for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("is-on", i === idx);
+            if (!swiped && track.scrollLeft > 30) { swiped = true; hint.classList.add("is-gone"); }
+          });
+        }, { passive: true });
+
+        /* ---------- 3) letter ---------- */
+        var seal = $("x-seal"), env = $("x-env"), opened = false;
+        seal.addEventListener("click", function () {
+          if (opened) return; opened = true;
+          var k = reduced ? 0.05 : 1;
+          seal.classList.add("is-crack");
+          setTimeout(function () { seal.classList.add("is-gone"); }, 180 * k);
+          setTimeout(function () { env.classList.add("is-open"); }, 300 * k);
+          setTimeout(function () { env.classList.add("is-open-late"); }, 590 * k);
+          setTimeout(function () { env.classList.add("is-rise"); }, 960 * k);
+          setTimeout(function () { env.classList.add("is-grow"); }, 1640 * k);
+          setTimeout(function () {
+            $("x-env-box").classList.add("is-gone");
+            setTimeout(function () {
+              $("x-env-box").hidden = true;
+              var letter = $("x-letter");
+              letter.hidden = false; letter.classList.add("is-in");
+              hearts(letter, 7, "x-drift", {
+                stagger: 110,
+                left: function () { return rnd(15, 85) + "%"; },
+                top: function () { return rnd(40, 160) + "px"; }
+              });
+              var ps = letter.querySelectorAll(".x-p");
+              ps.forEach(function (p, i) { setTimeout(function () { p.classList.add("is-in"); }, (reduced ? 0 : 280) + i * (reduced ? 0 : 110)); });
+              setTimeout(function () { $("x-down").classList.add("is-in"); }, (reduced ? 0 : 280) + ps.length * 110 + 300);
+            }, 420 * k);
+          }, 1700 * k);
+        });
+
+        /* ---------- 4/5) scroll-in effects ---------- */
+        function setupObservers() {
+          var reveals = document.querySelectorAll(".x-reveal:not(#x-toast-text)");
+          if (!("IntersectionObserver" in window)) {
+            reveals.forEach(function (el) { el.classList.add("is-in"); });
+            toast(); return;
+          }
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+          }, { threshold: 0.2 });
+          reveals.forEach(function (el) { io.observe(el); });
+          /* plays on entering, holds its final state while on screen, resets once fully off screen */
+          var tio = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (!e.isIntersecting) toastReset();
+              else if (e.intersectionRatio >= 0.55) toast();
+            });
+          }, { threshold: [0, 0.55] });
+          tio.observe($("x-toast"));
+        }
+        var toastTimers = [], toastPlaying = false;
+        function toastReset() {
+          toastTimers.forEach(clearTimeout); toastTimers = [];
+          toastPlaying = false;
+          $("x-toast").classList.remove("is-clink", "is-spark", "is-thirty");
+          $("x-toast-text").classList.remove("is-in");
+        }
+        function toast() {
+          if (toastPlaying) return;
+          toastPlaying = true;
+          var t = $("x-toast"), k = reduced ? 0.05 : 1;
+          void t.offsetWidth;
+          t.classList.add("is-clink");
+          toastTimers.push(setTimeout(function () { t.classList.add("is-spark"); }, 640 * k));
+          toastTimers.push(setTimeout(function () {
+            t.classList.add("is-thirty");
+            var r = $("x-thirty").getBoundingClientRect();
+            burst({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+          }, 900 * k));
+          toastTimers.push(setTimeout(function () { $("x-toast-text").classList.add("is-in"); }, 1400 * k));
+        }
+
+        /* ---------- 6) keepsake ---------- */
+        var save = $("x-save"), overlay = $("x-overlay");
+        function rrect(c, x, y, w, h) { c.fillRect(x, y, w, h); }
+        function makeKeepsake() {
+          var W = 1080, H = 1350, c = document.createElement("canvas");
+          c.width = W; c.height = H;
+          var g = c.getContext("2d");
+          g.fillStyle = "#f4ecdd"; g.fillRect(0, 0, W, H);
+          for (var i = 0; i < 2600; i++) { g.fillStyle = "rgba(90,60,40," + (Math.random() * 0.05) + ")"; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
+          g.strokeStyle = "#b0812f"; g.lineWidth = 2; g.strokeRect(40, 40, W - 80, H - 80);
+          var img = $("x-beso");
+          g.save(); g.translate(W / 2, 560); g.rotate(-0.03);
+          g.shadowColor = "rgba(58,36,32,.28)"; g.shadowBlur = 40; g.shadowOffsetY = 16;
+          g.fillStyle = "#fffdf8"; rrect(g, -350, -390, 700, 800);
+          g.shadowColor = "transparent";
+          var side = Math.min(img.naturalWidth, img.naturalHeight) || 1;
+          g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, -320, -360, 640, 640);
+          g.restore();
+          g.textAlign = "center"; g.fillStyle = "#7a1426";
+          g.font = 'italic 700 82px "Playfair Display", Georgia, serif';
+          g.fillText("Felices 30, Micaela ❤️", W / 2, 1100);
+          g.fillStyle = "#b0812f"; g.fillRect(W / 2 - 40, 1140, 80, 2);
+          g.fillStyle = "#6b4f45"; g.font = '400 36px "Lora", Georgia, serif';
+          g.fillText("16 de diciembre de 2026", W / 2, 1205);
+          g.fillText("3 años y 7 meses juntos", W / 2, 1255);
+          return c;
+        }
+        function showOverlay(url) {
+          $("x-overlay-img").src = url; $("x-overlay-dl").href = url;
+          document.documentElement.classList.add("x-modal"); document.body.classList.add("x-modal");
+          overlay.hidden = false; overlay.scrollTop = 0;
+          requestAnimationFrame(function () { overlay.classList.add("is-in"); });
+        }
+        $("x-overlay-close").addEventListener("click", function () {
+          overlay.classList.remove("is-in");
+          setTimeout(function () {
+            overlay.hidden = true;
+            document.documentElement.classList.remove("x-modal"); document.body.classList.remove("x-modal");
+          }, 300);
+        });
+        function markSaved() {
+          save.textContent = "Guardado ❤️";
+          hearts(save.parentNode, 8, "x-drift", {
+            stagger: 60,
+            left: function () { return rnd(30, 70) + "%"; },
+            top: function () { return rnd(40, 70) + "px"; }
+          });
+        }
+        /* the user tapping "Descargar" in the overlay counts as saved; default action left alone */
+        $("x-overlay-dl").addEventListener("click", function () { markSaved(); });
+        save.addEventListener("click", function () {
+          var img = $("x-beso");
+          var ready = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+          var fonts = document.fonts && document.fonts.load
+            ? Promise.all([document.fonts.load('italic 700 82px "Playfair Display"'), document.fonts.load('400 36px "Lora"')]).catch(function () {})
+            : Promise.resolve();
+          Promise.all([ready, fonts]).then(function () {
+            var c;
+            try { c = makeKeepsake(); } catch (e) { return; }
+            var NAME = "felices-30-micaela.png", dataUrl = null;
+            function getData() { if (!dataUrl) { try { dataUrl = c.toDataURL("image/png"); } catch (e) { dataUrl = ""; } } return dataUrl; }
+            function saved() { markSaved(); }
+            /* every case but a resolved share: the overlay with the real image */
+            function fallback() { var u = getData(); if (u) showOverlay(u); }
+            function withBlob(blob) {
+              var framed = false;
+              try { framed = window.self !== window.top; } catch (e) { framed = true; }
+              var file = null;
+              if (blob) { try { file = new File([blob], NAME, { type: "image/png" }); } catch (e) { file = null; } }
+              var canShare = false;
+              if (!framed) {
+                try { canShare = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShare = false; }
+              }
+              if (!canShare) { fallback(); return; }
+              var p;
+              try { p = navigator.share({ files: [file], title: "Felices 30, Micaela" }); } catch (e) { fallback(); return; }
+              if (!p || typeof p.then !== "function") { fallback(); return; }
+              p.then(saved, function (err) {
+                if (err && err.name === "AbortError") return;
+                fallback();
+              });
+            }
+            try {
+              if (c.toBlob) c.toBlob(function (b) { withBlob(b); }, "image/png");
+              else withBlob(null);
+            } catch (e) { withBlob(null); }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
