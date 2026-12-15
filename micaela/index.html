@@ -295,8 +295,15 @@
       .x-overlay img { -webkit-user-drag: auto; }
 
       /* ---------- music ---------- */
-      .x-yt { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; z-index: -1; }
-      .x-yt iframe { width: 1px; height: 1px; border: 0; }
+      .x-yt { position: fixed; left: 0; bottom: 0; width: 200px; height: 200px; opacity: 0.01; pointer-events: none; overflow: hidden; z-index: 1; }
+      .x-yt iframe { width: 200px; height: 200px; border: 0; }
+      .x-yt.is-show { left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: 240px; height: auto; opacity: 1; pointer-events: auto; z-index: 60;
+        background: rgba(252,248,239,.97); border: 1px solid rgba(176,129,47,.5); border-radius: 14px; padding: 10px; box-shadow: 0 10px 30px rgba(58,36,32,.25); text-align: center; }
+      .x-yt.is-show iframe { width: 220px; height: 124px; border-radius: 8px; }
+      .x-yt-msg { display: none; font: 500 14px/1.3 "Lora", Georgia, serif; color: #7a1426; margin: 0 0 8px; }
+      .x-yt.is-show .x-yt-msg { display: block; }
+      .x-yt-x { display: none; margin-top: 8px; background: none; border: 0; color: #6b4f45; font: 14px "Lora", Georgia, serif; text-decoration: underline; }
+      .x-yt.is-show .x-yt-x { display: inline-block; }
       .x-sound {
         position: fixed; z-index: 50; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
         width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation;
@@ -481,11 +488,11 @@
     <div class="x-overlay" id="x-overlay" hidden role="dialog" aria-modal="true" aria-label="Imagen para guardar">
       <img id="x-overlay-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Recuerdo: Felices 30, Micaela" />
       <p>Mantené apretada la foto y elegí «Descargar imagen»</p>
-      <a class="x-overlay-dl" id="x-overlay-dl" href="#" download="felices-30-micaela.png" target="_blank" rel="noopener">Descargar</a>
+      <a class="x-overlay-dl" id="x-overlay-dl" href="#" download="felices-30-micaela.png">Descargar otra vez</a>
       <button type="button" id="x-overlay-close">Cerrar</button>
     </div>
     <button class="x-sound" id="x-sound" type="button" aria-label="Silenciar música" aria-pressed="false">🔊</button>
-    <div class="x-yt" aria-hidden="true"><div id="x-yt-player"></div></div>
+    <div class="x-yt" id="x-yt"><p class="x-yt-msg">Tocá ▶ para poner nuestra canción</p><div id="x-yt-player"></div><button type="button" class="x-yt-x" id="x-yt-x">Cerrar</button></div>
     <script src="hark.js"></script>
     <script>
       /* ---------- background music: YouTube IFrame Player API ---------- */
@@ -498,7 +505,7 @@
           btn.setAttribute("aria-label", muted ? "Activar música" : "Silenciar música");
           btn.setAttribute("aria-pressed", muted ? "true" : "false");
         }
-        function fail() { dead = true; btn.hidden = true; }
+        function fail() { dead = true; btn.hidden = true; try { document.getElementById("x-yt").classList.remove("is-show"); } catch (e) {} }
         function play() {
           if (!player || !ready) { wantPlay = true; return; }
           try {
@@ -518,7 +525,7 @@
           var id = IDS[idx];
           try {
             player = new YT.Player("x-yt-player", {
-              width: 1, height: 1, videoId: id,
+              width: 200, height: 200, videoId: id,
               playerVars: { autoplay: 0, controls: 0, playsinline: 1, loop: 1, playlist: id, start: 0, rel: 0, disablekb: 1, fs: 0 },
               events: {
                 onReady: function () {
@@ -532,7 +539,7 @@
                   if (idx < IDS.length) { if (started) wantPlay = true; build(); } else fail();
                 },
                 onStateChange: function (e) {
-                  if (e.data === 1 && !playing) { playing = true; unlisten(); }
+                  if (e.data === 1 && !playing) { playing = true; unlisten(); setTimeout(hideBox, 600); }
                   if (e.data === 0) { try { player.seekTo(0, true); player.playVideo(); } catch (er) {} }
                 }
               }
@@ -542,10 +549,15 @@
         window.onYouTubeIframeAPIReady = function () { if (!dead) build(); };
         window.xMusicFail = fail;
         /* no ready player within 8s: hide the speaker */
-        setTimeout(function () { if (!ready) fail(); }, 8000);
+        var box = document.getElementById("x-yt"), shown = false;
+        function showBox() { if (playing || dead || shown) return; shown = true; box.classList.add("is-show"); }
+        function hideBox() { box.classList.remove("is-show"); }
+        document.getElementById("x-yt-x").addEventListener("click", function (e) { e.stopPropagation(); hideBox(); });
+        function checkLater() { setTimeout(function () { if (!playing && !muted) showBox(); }, 2500); }
         /* start on the very first touch anywhere; later touch events retry until playback is confirmed */
         var playing = false, EVTS = ["pointerdown", "touchstart", "touchend", "click"];
-        function onTouch() { if (dead || playing) { unlisten(); return; } play(); }
+        var checked = false;
+        function onTouch() { if (dead || playing) { unlisten(); return; } play(); if (!checked) { checked = true; checkLater(); } }
         function unlisten() { EVTS.forEach(function (n) { document.removeEventListener(n, onTouch, true); }); }
         EVTS.forEach(function (n) { document.addEventListener(n, onTouch, { capture: true, passive: true }); });
         window.xMusicStart = function () { if (!dead && !playing) play(); };
@@ -554,7 +566,7 @@
           if (!player || !ready) return;
           try {
             if (muted) player.mute();
-            else if (!started) play();
+            else if (!started || !playing) { play(); shown = false; checkLater(); }
             else { player.unMute(); player.setVolume(70); }
           } catch (e) {}
         });
@@ -820,36 +832,33 @@
           var fonts = document.fonts && document.fonts.load
             ? Promise.all([document.fonts.load('italic 700 82px "Playfair Display"'), document.fonts.load('400 36px "Lora"')]).catch(function () {})
             : Promise.resolve();
-          Promise.all([ready, fonts]).then(function () {
+          Promise.race([Promise.all([ready, fonts]), new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
             var c;
             try { c = makeKeepsake(); } catch (e) { return; }
             var NAME = "felices-30-micaela.png", dataUrl = null;
             function getData() { if (!dataUrl) { try { dataUrl = c.toDataURL("image/png"); } catch (e) { dataUrl = ""; } } return dataUrl; }
             function saved() { markSaved(); }
-            /* every case but a resolved share: the overlay with the real image */
-            function fallback() { var u = getData(); if (u) showOverlay(u); }
-            function withBlob(blob) {
-              var framed = false;
-              try { framed = window.self !== window.top; } catch (e) { framed = true; }
-              var file = null;
-              if (blob) { try { file = new File([blob], NAME, { type: "image/png" }); } catch (e) { file = null; } }
-              var canShare = false;
-              if (!framed) {
-                try { canShare = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShare = false; }
-              }
-              if (!canShare) { fallback(); return; }
-              var p;
-              try { p = navigator.share({ files: [file], title: "Felices 30, Micaela" }); } catch (e) { fallback(); return; }
-              if (!p || typeof p.then !== "function") { fallback(); return; }
-              p.then(saved, function (err) {
-                if (err && err.name === "AbortError") return;
-                fallback();
-              });
+            function download(href) {
+              try {
+                var a = document.createElement("a");
+                a.href = href; a.download = NAME; a.rel = "noopener";
+                a.style.display = "none"; document.body.appendChild(a); a.click();
+                setTimeout(function () { a.remove(); }, 1000);
+              } catch (e) {}
+            }
+            function done(href) {
+              $("x-overlay-dl").href = href;
+              download(href);
+              showOverlay(href);
+              saved();
             }
             try {
-              if (c.toBlob) c.toBlob(function (b) { withBlob(b); }, "image/png");
-              else withBlob(null);
-            } catch (e) { withBlob(null); }
+              if (c.toBlob && window.URL && URL.createObjectURL) {
+                c.toBlob(function (b) {
+                  if (b) done(URL.createObjectURL(b)); else { var u = getData(); if (u) done(u); }
+                }, "image/png");
+              } else { var u = getData(); if (u) done(u); }
+            } catch (e) { var u2 = getData(); if (u2) done(u2); }
           });
         });
       })();
