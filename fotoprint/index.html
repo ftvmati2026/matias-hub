@@ -62,7 +62,7 @@ table.pl tr.hl td{background:#fff3b0;transition:background 1.5s}
 <header>
   <div class="av">FP</div>
   <div class="hd"><b>Fotoprint</b><small id="st" data-n="+54 9 261 540-1118">en línea · responde al instante</small></div>
-  <button class="own" id="ob">👤 Dueño</button><button class="info" id="ib">ℹ️</button>
+  <button class="info" id="ib">ℹ️</button>
 </header>
 <div id="chat">
   <div class="day">HOY</div>
@@ -145,7 +145,7 @@ async function call(extra){
 }
 function rule(text){const n=norm(text);for(const [re,k] of RULES){if(re.test(n))return KB[k]}return null}
 let paused=false;
-function done(out){document.getElementById('st').textContent='en línea · responde al instante';const h=/\[HUMANO\]/.test(out);out=out.replace(/\s*\[HUMANO\]\s*/g,' ').trim();add(out,'b');convo.push({r:'b',t:out});if(h)humanBtn()}
+function done(out,src){if(/\[DUENO\]/.test(out)){document.getElementById('st').textContent='en línea · responde al instante';convo.pop();askPin(src||'');return}document.getElementById('st').textContent='en línea · responde al instante';const h=/\[HUMANO\]/.test(out);out=out.replace(/\s*\[HUMANO\]\s*/g,' ').trim();add(out,'b');convo.push({r:'b',t:out});if(h)humanBtn()}
 function humanBtn(){const b=document.createElement('button');b.className='rb';b.textContent='🙋 Hablar con una persona';b.onclick=()=>{document.querySelectorAll('.rb').forEach(x=>x.disabled=true);add('🙋 Hablar con una persona','u');convo.push({r:'u',t:'Hablar con una persona'});paused=true;const n=document.createElement('div');n.className='pend';n.innerHTML='<b>●</b> Así lo ve el dueño: este chat queda <b>sin leer, con la bolita verde</b>, en su WhatsApp Business. El asistente deja de responder esta charla hasta que la atienda una persona.';chat.appendChild(n);chat.scrollTop=chat.scrollHeight};chat.appendChild(b);chat.scrollTop=chat.scrollHeight}
 
 function propose(j){
@@ -176,17 +176,21 @@ async function adminSend(text,audio){
   t.remove();document.getElementById('st').textContent='modo dueño';
   return j;
 }
-function setMode(a){ADM=a;document.querySelector('.app').classList.toggle('adm',a);chatC.style.display=a?'none':'';chatA.style.display=a?'':'none';chat=a?chatA:chatC;chat.id='chat';(a?chatC:chatA).id=a?'chatC':'chatA';
-  document.querySelector('.hd b').textContent=a?'Fotoprint · admin':'Fotoprint';document.getElementById('st').textContent=a?'modo dueño':'en línea · responde al instante';
-  document.getElementById('ob').textContent=a?'💬 Cliente':'👤 Dueño';q2.placeholder=a?'Ej: fotos 10x15 a $9.500':'Escribí un mensaje';renderChips();
-  if(a&&!chatA.dataset.hi){chatA.dataset.hi=1;add('Hola 👋 Desde acá me pedís cualquier cambio de la página, por texto o audio: precios, horarios, avisos, o un mensaje a tus clientes. Por ejemplo: "subí todo un 10%" o "mañana no atendemos, avisales". Te muestro el cambio antes de aplicarlo.','b')}}
+const PIN='1234';let pinWait=false,pending='',pinTries=0,ownT=null;
+function askPin(t){pending=t||'';pinWait=true;add('Eso solo lo puede hacer el dueño 🔐 Mandame tu PIN de seguridad para confirmar que sos vos.','b');const n=document.createElement('div');n.className='pend';n.innerHTML='🔐 <b>Demo:</b> el PIN de prueba es <b>1234</b>. En el WhatsApp real, además, el asistente solo acepta cambios desde el celular personal del dueño (número autorizado).';chat.appendChild(n);chat.scrollTop=chat.scrollHeight}
+function setMode(a){ADM=a;document.querySelector('.app').classList.toggle('adm',a);
+  document.querySelector('.hd b').textContent=a?'Fotoprint · dueño verificado':'Fotoprint';document.getElementById('st').textContent=a?'modo dueño':'en línea · responde al instante';
+  q2.placeholder=a?'Ej: fotos 10x15 a $9.500':'Escribí un mensaje';renderChips();clearTimeout(ownT);if(a)ownT=setTimeout(()=>{if(ADM){setMode(false);add('Cerré el modo dueño por seguridad (10 minutos sin cambios). Para otro cambio, pedímelo y te vuelvo a pedir el PIN 🔐','b')}},10*60*1000)}
 async function reply(text){
+  if(pinWait){pinWait=false;const v=norm(text).replace(/\D/g,'');if(v===PIN){pinTries=0;setMode(true);add('✅ Listo, verifiqué que sos el dueño. '+(pending?'Ahora lo veo 👇':'¿Qué querés cambiar? Precios, horarios, un aviso en la página o un mensaje a tus clientes, por texto o audio.'),'b');if(pending){const t0=pending;pending='';const j=await adminSend(t0);if(j)propose(j);else add('Se me cortó la conexión 🙈 Mandámelo de nuevo.','b')}}else{pinTries++;pending='';add(pinTries>=3?'PIN incorrecto. Por seguridad no hago cambios; si sos el dueño, probá más tarde.':'Ese PIN no es correcto, así que no cambio nada 🙂 ¿Te ayudo con otra cosa?','b')}return}
+  if(ADM&&/^(salir|listo|chau|gracias)\b/.test(norm(text))){setMode(false);add('Perfecto, salí del modo dueño 👋','b');return}
   if(ADM){const j=await adminSend(text);if(j)propose(j);else add('Se me cortó la conexión 🙈 Mandámelo de nuevo.','b');return}
+  if(text==='Quiero cambiar los precios'&&!paused){askPin(text);return}
   convo.push({r:'u',t:text});
   if(paused)return;
   const t=typing();let out;
   try{out=(await call()).a}catch(e){out=rule(text)||"Dame un segundito que le consulto al equipo y te respondo por acá 🙌"}
-  t.remove();done(out);
+  t.remove();done(out,text);
 }
 const q2=document.getElementById('q'),sb=document.getElementById('sb'),rec=document.getElementById('rec'),rt=document.getElementById('rt');
 function icon(){sb.textContent=(q2.value.trim()||mr)?'➤':'🎤'}
@@ -210,15 +214,15 @@ async function sendAudio(blob,secs){
   const t=typing();let out;
   try{const j=await call({audio:{mime:blob.type,b64}});out=j.a;const tr=j.tr||'(audio)';const sp=document.createElement('span');sp.className='tr';sp.textContent='🎤 '+tr;d.insertBefore(sp,d.lastChild);convo.push({r:'u',t:'[audio] '+tr})}
   catch(e){out='No pude escuchar bien el audio 🙈 ¿Me lo escribís o lo mandás de nuevo?'}
-  t.remove();done(out);
+  t.remove();done(out,(convo[convo.length-1]||{}).t?String(convo[convo.length-1].t).replace('[audio] ',''):'');
 }
 document.getElementById('f').onsubmit=e=>{e.preventDefault();if(mr){mr.stop();return}const v=q2.value.trim();if(!v){startRec();return}add(v,'u');q2.value='';icon();reply(v)};
-const CH=["Hola","¿Cuánto salen 10 fotos 10x15?","¿Qué horario tienen?","¿Hacen fotos carnet?","¿Cómo les mando las fotos?","¿Dónde están?","Quiero hablar con una persona"];
-const CHA=["🌐 Ver la página","📋 Ver lista de precios","Subí todo un 10%","Mañana no atendemos, avisales a los clientes y ponelo en la página","Los cuadros 15x20 a $12.000","Sacá el aviso de la página"];
+const CH=["Hola","Quiero cambiar los precios","¿Cuánto salen 10 fotos 10x15?","¿Qué horario tienen?","¿Hacen fotos carnet?","¿Cómo les mando las fotos?","¿Dónde están?","Quiero hablar con una persona"];
+const CHA=["🌐 Ver la página","📋 Ver lista de precios","Salir del modo dueño","Subí todo un 10%","Mañana no atendemos, avisales a los clientes y ponelo en la página","Los cuadros 15x20 a $12.000","Sacá el aviso de la página"];
 const cbox=document.getElementById('chips');
 function renderChips(){cbox.innerHTML='';(ADM?CHA:CH).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{if(c.startsWith('🌐')){location.href='pagina.html';return}if(c.startsWith('📋')){showP();return}add(c,'u');reply(c)};cbox.appendChild(b)})}
 saveP();renderChips();
-document.getElementById('ob').onclick=()=>setMode(!ADM);if(/dueno/.test(location.search))setTimeout(()=>setMode(true),600);
+if(/dueno/.test(location.search))setTimeout(()=>{add('Quiero cambiar los precios','u');askPin('')},600);
 document.getElementById('px').onclick=()=>document.getElementById('sp').classList.remove('on');
 document.getElementById('pr').onclick=()=>{PR=DEFP.map(x=>x.slice());hl=[];saveP();showP()};
 document.getElementById('ib').onclick=()=>document.getElementById('sh').classList.add('on');

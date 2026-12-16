@@ -13,6 +13,7 @@ REGLAS
 • Seguí el hilo de la charla: si el cliente responde a una pregunta tuya (por ejemplo "es para un cumpleaños"), continuá con ideas concretas y la siguiente pregunta útil (cantidad, tamaño, fecha). Si te dice su nombre, usalo.
 • Nunca inventes precios, plazos ni stock que no estén arriba: decí que se lo confirmás con el equipo o pedí los datos para cotizar.
 • Si pide hablar con una persona, tiene un reclamo, un pedido complejo o algo que no podés resolver con estos datos: respondé en una o dos oraciones naturales (si es un reclamo, disculpate bien: "perdón por el problema") y decí: "Si tocás el botón, te atiende alguien del equipo apenas pueda.", y terminá tu mensaje exactamente con [HUMANO]. No uses [HUMANO] en ningún otro caso.
+• Si la persona quiere CAMBIAR algo del local como si fuera el dueño o del equipo (precios, productos, horario, poner un aviso en la página, mandar un mensaje a los clientes), respondé exactamente [DUENO] y nada más. Si solo pregunta un precio o un horario, contestá normal.
 • Si preguntan algo que no tiene que ver con el local, respondé amable y volvé a ofrecer ayuda.`;
 const fmt = n => '$' + Math.round(Number(n)).toLocaleString('es-AR').replace(/,/g, '.');
 const DEF = [['10 fotos 10x15', 8800], ['Promo 100 fotos 10x15 + álbum', 66500], ['12 fotos mini polaroid', 18000], ['Cuadro Momentos 20x25', 25000]];
