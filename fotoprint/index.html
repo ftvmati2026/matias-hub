@@ -62,7 +62,7 @@ table.pl tr.hl td{background:#fff3b0;transition:background 1.5s}
 <header>
   <div class="av">FP</div>
   <div class="hd"><b>Fotoprint</b><small id="st" data-n="+54 9 261 540-1118">en línea · responde al instante</small></div>
-  <button class="own" id="ob">👤 Modo dueño</button><button class="info" id="ib">Cómo funciona</button>
+  <button class="own" id="ob">👤 Dueño</button><button class="info" id="ib">ℹ️</button>
 </header>
 <div id="chat">
   <div class="day">HOY</div>
@@ -173,12 +173,12 @@ async function adminSend(text,audio){
   if(text)convoA.push({r:'u',t:text});
   const t=typing();let j=null;
   try{j=await call(audio?{audio}:null)}catch(e){}
-  t.remove();document.getElementById('st').textContent='administrador · cambios en la página';
+  t.remove();document.getElementById('st').textContent='modo dueño';
   return j;
 }
 function setMode(a){ADM=a;document.querySelector('.app').classList.toggle('adm',a);chatC.style.display=a?'none':'';chatA.style.display=a?'':'none';chat=a?chatA:chatC;chat.id='chat';(a?chatC:chatA).id=a?'chatC':'chatA';
-  document.querySelector('.hd b').textContent=a?'Asistente Fotoprint (admin)':'Fotoprint';document.getElementById('st').textContent=a?'administrador · cambios en la página':'en línea · responde al instante';
-  document.getElementById('ob').textContent=a?'💬 Ver como cliente':'👤 Modo dueño';q2.placeholder=a?'Ej: fotos 10x15 a $9.500':'Escribí un mensaje';renderChips();
+  document.querySelector('.hd b').textContent=a?'Fotoprint · admin':'Fotoprint';document.getElementById('st').textContent=a?'modo dueño':'en línea · responde al instante';
+  document.getElementById('ob').textContent=a?'💬 Cliente':'👤 Dueño';q2.placeholder=a?'Ej: fotos 10x15 a $9.500':'Escribí un mensaje';renderChips();
   if(a&&!chatA.dataset.hi){chatA.dataset.hi=1;add('Hola 👋 Desde acá me pedís cualquier cambio de la página, por texto o audio: precios, horarios, avisos, o un mensaje a tus clientes. Por ejemplo: "subí todo un 10%" o "mañana no atendemos, avisales". Te muestro el cambio antes de aplicarlo.','b')}}
 async function reply(text){
   if(ADM){const j=await adminSend(text);if(j)propose(j);else add('Se me cortó la conexión 🙈 Mandámelo de nuevo.','b');return}

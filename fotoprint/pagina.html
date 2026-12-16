@@ -73,12 +73,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--sub);fon
 
 <section>
 <h2>Horario</h2>
-<div class="box rv" id="hor"></div>
+<div class="box" id="hor"></div>
 </section>
 
 <section>
 <h2>Dónde estamos</h2>
-<div class="box rv">Av. José Vicente Zapata 145, Ciudad de Mendoza</div>
+<div class="box">Av. José Vicente Zapata 145, Ciudad de Mendoza</div>
 <p class="mini">Efectivo, transferencia, débito y crédito.</p>
 </section>
 
@@ -100,10 +100,10 @@ const fresh=ts&&Date.now()-ts<30*60*1000;
 const list=document.getElementById('list');let changed=0;
 const cats=[];PR.forEach(x=>{const c=x[2]||'Otros';if(!cats.includes(c))cats.push(c)});
 cats.forEach(c=>{const h=document.createElement('div');h.className='cat';h.textContent=c;list.appendChild(h);const g=document.createElement('div');g.className='grid';
- PR.filter(x=>(x[2]||'Otros')===c).forEach(x=>{const d=document.createElement('div');d.className='it rv';const o=PREV[x[0]];const ch=fresh&&o!=null&&o!==x[1];const nw=fresh&&Object.keys(PREV).length&&o==null;if(ch||nw){d.classList.add('ch');changed++}
+ PR.filter(x=>(x[2]||'Otros')===c).forEach(x=>{const d=document.createElement('div');d.className='it';const o=PREV[x[0]];const ch=fresh&&o!=null&&o!==x[1];const nw=fresh&&Object.keys(PREV).length&&o==null;if(ch||nw){d.classList.add('ch');changed++}
   d.innerHTML='<b></b><div class="pr">'+(ch?'<s>'+money(o)+'</s>':'')+'<span class="now"></span></div>';d.querySelector('b').textContent=x[0];if(ch||nw){const t=document.createElement('span');t.className='tag';t.textContent=nw?'NUEVO':'ACTUALIZADO';d.querySelector('b').appendChild(t)}d.querySelector('.now').textContent=money(x[1]);g.appendChild(d)});
  list.appendChild(g)});
-if(fresh&&(changed||SITE.aviso)){const u=document.getElementById('upd');const t=new Date(ts).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});u.textContent='✨ Actualizado hoy a las '+t+' por el asistente'+(changed?' · '+changed+' precio'+(changed>1?'s':'')+' nuevo'+(changed>1?'s':''):'');u.classList.add('on')}
+if(fresh&&(changed||SITE.aviso)){const u=document.getElementById('upd');const t=new Date(ts).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Argentina/Buenos_Aires'});u.textContent='✨ Actualizado hoy a las '+t+' por el asistente'+(changed?' · '+changed+' precio'+(changed>1?'s':'')+' nuevo'+(changed>1?'s':''):'');u.classList.add('on')}
 if(SITE.aviso){document.getElementById('avt').textContent=SITE.aviso;document.getElementById('av').classList.add('on')}
 document.getElementById('hor').textContent=SITE.horario;
 // abierto ahora (horario habitual, hora de Mendoza)
