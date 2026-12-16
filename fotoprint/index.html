@@ -45,7 +45,7 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
 <div class="app">
 <header>
   <div class="av">FP</div>
-  <div class="hd"><b>Fotoprint</b><small id="st">en línea · responde al instante</small></div>
+  <div class="hd"><b>Fotoprint</b><small id="st" data-n="+54 9 261 540-1118">en línea · responde al instante</small></div>
   <button class="info" id="ib">Cómo funciona</button>
 </header>
 <div id="chat">
@@ -65,6 +65,7 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
   <ul><li>Presupuestos especiales o reclamos</li><li>Si el cliente pide hablar con alguien</li></ul>
   <h3>Cómo se instala</h3>
   <ul><li>Se conecta al mismo número de WhatsApp Business del local</li><li>El equipo ve todas las charlas y puede intervenir cuando quiera</li><li>Precios y horarios se actualizan en un minuto</li></ul>
+  <p>WhatsApp del local: +54 9 261 540-1118 · fotoprintmendoza@gmail.com</p>
   <p class="brand">MatIAS Soluciones Inteligentes · WhatsApp +54 9 261 559-2708</p>
 </div></div>
 </div>
@@ -77,7 +78,7 @@ const KB={
  carnet:"🪪 Sí, hacemos fotos carnet en el local, para DNI, pasaporte, visa y trámites. Se sacan y se imprimen en el momento. Vení en nuestro horario, no hace falta turno.",
  rollo:"🎞️ Revelamos rollos color C-41 y escaneamos los negativos. También vendemos rollos analógicos. Traelo al local y te avisamos cuando esté listo.",
  instax:"📷 Tenemos cámaras Instax, impresoras e insumos (películas). Pasá por el local o decinos qué modelo buscás y te decimos stock y precio.",
- grafica:"🖨️ También hacemos gráfica: impresión láser e inkjet, ploteo ecosolvente (carteles, vinilos), DTF, pines y sellos profesionales. Mandanos el archivo y la medida y te cotizamos.",
+ grafica:"🖨️ También hacemos diseño y gráfica: cartelería, banners, vinilos, DTF textil y UV, impresiones láser e inkjet, pines y sellos. Mandanos el archivo (o la idea, que lo diseñamos) y la medida, y te cotizamos.",
  regalos:"🎁 Hacemos regalos personalizados: tazas y objetos sublimados, remeras estampadas (DTF), cuadros, portarretratos y álbumes. ¿Para qué ocasión es?",
  pago:"💳 Aceptamos efectivo, transferencia, débito y crédito. Si es un pedido grande se puede señar por transferencia.",
  tiempo:"⏱️ Las fotos comunes suelen estar el mismo día o al día siguiente, según la cantidad. Te confirmamos el horario exacto cuando nos pasás el pedido.",
@@ -102,7 +103,7 @@ const RULES=[
  [/(gracias|genial|perfecto|dale)/,'gracias']
 ];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const SYS="Sos el asistente de WhatsApp de Fotoprint, laboratorio fotográfico e imprenta en Av. José Vicente Zapata 145, Mendoza (desde 2010). Respondé en español rioplatense, cálido, breve (máximo 3 oraciones), con un emoji. Datos: horario L-V 8 a 19, sáb 8 a 13:30. Precios: 10 fotos 10x15 $8.800; promo 100 fotos 10x15 + álbum $66.500; 12 mini polaroid $18.000; cuadro 20x25 $25.000. Servicios: revelado digital y químico (Fujifilm Frontier), fotos carnet, rollos C-41, Instax, álbumes, portarretratos, sublimación, remeras DTF, sellos, pines, láser, inkjet, ploteo ecosolvente. Si no sabés un precio, ofrecé cotizarlo. Nunca inventes precios.";
+const SYS="Sos el asistente de WhatsApp de Fotoprint, laboratorio fotográfico e imprenta en Av. José Vicente Zapata 145, Mendoza (desde 2010). Respondé en español rioplatense, cálido, breve (máximo 3 oraciones), con un emoji. Datos: horario L-V 8 a 19, sáb 8 a 13:30. Precios: 10 fotos 10x15 $8.800; promo 100 fotos 10x15 + álbum $66.500; 12 mini polaroid $18.000; cuadro 20x25 $25.000. Servicios: diseño, cartelería, banners, vinilos, DTF textil y UV, revelado digital y químico (Fujifilm Frontier), fotos carnet, rollos C-41, Instax, álbumes, portarretratos, sublimación, remeras DTF, sellos, pines, láser, inkjet, ploteo ecosolvente. Si no sabés un precio, ofrecé cotizarlo. Nunca inventes precios.";
 const hist=[];
 const chat=document.getElementById('chat'),q=document.getElementById('q');
 const now=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
