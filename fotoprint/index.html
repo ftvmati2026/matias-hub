@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fotoprint · Asistente de WhatsApp (demo)</title>
+<meta name="theme-color" content="#075e54">
+<style>
+:root{--wa:#075e54;--wa2:#128c7e;--me:#d9fdd3;--bg:#efeae2;--txt:#111b21;--sub:#667781}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#d1d7db;color:var(--txt);display:flex;justify-content:center}
+.app{width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative}
+header{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+.av{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--wa);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
+.hd{flex:1;min-width:0}.hd b{display:block;font-size:16px}.hd small{font-size:12.5px;opacity:.85}
+.info{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:5px 8px;font-size:12px}
+#chat{flex:1;overflow-y:auto;padding:12px 10px 6px;background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px}
+.day{align-self:center;text-align:center;margin:4px auto 10px;background:#fff;color:var(--sub);font-size:12px;padding:4px 10px;border-radius:7px;width:max-content;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.note{margin:0 auto 10px;background:#fff7d6;color:#54656f;font-size:12px;padding:6px 10px;border-radius:7px;max-width:92%;text-align:center}
+.m{max-width:82%;padding:6px 8px 18px;border-radius:8px;margin:3px 0;font-size:14.6px;line-height:1.38;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-wrap;word-wrap:break-word;animation:in .22s cubic-bezier(.22,1,.36,1)}
+.m time{position:absolute;right:7px;bottom:3px;font-size:11px;color:var(--sub)}
+.b{background:#fff;margin-right:auto;border-top-left-radius:0}
+.u{background:var(--me);margin-left:auto;border-top-right-radius:0}
+.u time::after{content:" ✓✓";color:#53bdeb}
+.typing{display:inline-flex;gap:3px;padding:10px 12px}.typing i{width:7px;height:7px;border-radius:50%;background:#9aa5ab;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:var(--bg);scrollbar-width:none}
+.chips button{flex:none;background:#fff;border:1px solid #d1d7db;color:var(--wa2);border-radius:16px;padding:6px 11px;font-size:13px}
+form{display:flex;gap:6px;padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
+input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outline:none;background:#fff}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:var(--wa2);color:#fff;font-size:19px;transition:transform .15s}
+.send:active{transform:scale(.92)}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.card{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:86dvh;overflow:auto;font-size:14.5px;line-height:1.45}
+.card h2{font-size:18px;margin-bottom:8px;color:var(--wa)}.card h3{font-size:15px;margin:12px 0 4px}
+.card li{margin-left:18px}.card .x{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px}
+.brand{font-size:12px;color:var(--sub);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="av">FP</div>
+  <div class="hd"><b>Fotoprint</b><small id="st">en línea · responde al instante</small></div>
+  <button class="info" id="ib">Cómo funciona</button>
+</header>
+<div id="chat">
+  <div class="day">HOY</div>
+  <div class="note">🔒 Demo del asistente automático de WhatsApp de Fotoprint, hecho por MatIAS Soluciones Inteligentes.</div>
+</div>
+<div class="chips" id="chips"></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Escribí un mensaje"><button class="send" aria-label="Enviar">➤</button></form>
+
+<div class="sheet" id="sh"><div class="card">
+  <button class="x" id="cx">✕</button>
+  <h2>Cómo funciona</h2>
+  <p>El cliente le escribe al WhatsApp de Fotoprint y un asistente con inteligencia artificial le contesta en segundos, a cualquier hora, con la información real del local.</p>
+  <h3>Qué resuelve solo</h3>
+  <ul><li>Precios, promos y tamaños de fotos</li><li>Horarios, dirección y cómo llegar</li><li>Cómo mandar las fotos y cuándo están listas</li><li>Carnet, revelado de rollos, Instax, sublimación, gráfica</li></ul>
+  <h3>Cuándo pasa a una persona</h3>
+  <ul><li>Presupuestos especiales o reclamos</li><li>Si el cliente pide hablar con alguien</li></ul>
+  <h3>Cómo se instala</h3>
+  <ul><li>Se conecta al mismo número de WhatsApp Business del local</li><li>El equipo ve todas las charlas y puede intervenir cuando quiera</li><li>Precios y horarios se actualizan en un minuto</li></ul>
+  <p class="brand">MatIAS Soluciones Inteligentes · WhatsApp +54 9 261 559-2708</p>
+</div></div>
+</div>
+<script>
+const KB={
+ horario:"🕗 Nuestro horario:\nLunes a viernes de 8 a 19 h\nSábados de 8 a 13:30 h\nDomingos cerrado.",
+ direccion:"📍 Estamos en Av. José Vicente Zapata 145, Ciudad de Mendoza.\nhttps://maps.google.com/?q=Av.+Jos%C3%A9+Vicente+Zapata+145+Mendoza",
+ precios:"📸 Algunos precios de referencia:\n• 10 fotos 10x15: $8.800\n• Promo 100 fotos 10x15 + álbum: $66.500\n• 12 fotos mini polaroid: $18.000\n• Cuadro Momentos 20x25: $25.000\n¿Qué tamaño y cuántas fotos necesitás? Te paso el total.",
+ enviar:"📲 Podés mandarnos las fotos por acá mismo, en la mejor calidad (como documento si podés). Decinos tamaño, cantidad y si las querés brillo o mate. Te confirmamos el total y te avisamos cuando estén listas para retirar.",
+ carnet:"🪪 Sí, hacemos fotos carnet en el local, para DNI, pasaporte, visa y trámites. Se sacan y se imprimen en el momento. Vení en nuestro horario, no hace falta turno.",
+ rollo:"🎞️ Revelamos rollos color C-41 y escaneamos los negativos. También vendemos rollos analógicos. Traelo al local y te avisamos cuando esté listo.",
+ instax:"📷 Tenemos cámaras Instax, impresoras e insumos (películas). Pasá por el local o decinos qué modelo buscás y te decimos stock y precio.",
+ grafica:"🖨️ También hacemos gráfica: impresión láser e inkjet, ploteo ecosolvente (carteles, vinilos), DTF, pines y sellos profesionales. Mandanos el archivo y la medida y te cotizamos.",
+ regalos:"🎁 Hacemos regalos personalizados: tazas y objetos sublimados, remeras estampadas (DTF), cuadros, portarretratos y álbumes. ¿Para qué ocasión es?",
+ pago:"💳 Aceptamos efectivo, transferencia, débito y crédito. Si es un pedido grande se puede señar por transferencia.",
+ tiempo:"⏱️ Las fotos comunes suelen estar el mismo día o al día siguiente, según la cantidad. Te confirmamos el horario exacto cuando nos pasás el pedido.",
+ humano:"👋 Listo, le aviso a alguien del equipo para que siga con vos por acá. Mientras tanto, contame en qué te ayudamos así lo tienen todo a mano.",
+ saludo:"¡Hola! 👋 Soy el asistente de Fotoprint. Te ayudo con precios, horarios, fotos carnet, revelado, Instax, regalos y gráfica. ¿Qué necesitás?",
+ gracias:"¡Gracias a vos! 😊 Cualquier cosa, escribinos cuando quieras."
+};
+const RULES=[
+ [/(persona|humano|alguien|encargad|atiend|reclamo|queja)/,'humano'],
+ [/(horario|abren|abiert|cierran|hasta que hora|sabado|domingo|feriado)/,'horario'],
+ [/(donde|direcci|ubicaci|como llego|local|queda)/,'direccion'],
+ [/(carnet|dni|pasaporte|visa|4x4|3x3)/,'carnet'],
+ [/(rollo|negativo|analog|c-?41|revelar rollo)/,'rollo'],
+ [/(instax|polaroid camara|camara|pelicula)/,'instax'],
+ [/(taza|remera|regalo|sublima|cuadro|album|portarretrato|dtf textil)/,'regalos'],
+ [/(pago|pagar|tarjeta de credito|transferencia|efectivo|mercado ?pago|cuotas)/,'pago'],
+ [/(plot|vinil|cartel|lona|sello|pin|grafica|tarjeta|folleto|flyer|a4|a3|fotocopia)/,'grafica'],
+ [/(cuando|listo|demora|tarda|tiempo|para hoy|urgente)/,'tiempo'],
+ [/(mandar|enviar|envio las|paso las|subir|archivo|desde el celu)/,'enviar'],
+ [/(precio|cuanto|sale|cuesta|valor|promo|10x15|13x18|15x21|fotos|imprimir|revelad)/,'precios'],
+ [/(hola|buen[ao]s|buen dia|que tal)/,'saludo'],
+ [/(gracias|genial|perfecto|dale)/,'gracias']
+];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const SYS="Sos el asistente de WhatsApp de Fotoprint, laboratorio fotográfico e imprenta en Av. José Vicente Zapata 145, Mendoza (desde 2010). Respondé en español rioplatense, cálido, breve (máximo 3 oraciones), con un emoji. Datos: horario L-V 8 a 19, sáb 8 a 13:30. Precios: 10 fotos 10x15 $8.800; promo 100 fotos 10x15 + álbum $66.500; 12 mini polaroid $18.000; cuadro 20x25 $25.000. Servicios: revelado digital y químico (Fujifilm Frontier), fotos carnet, rollos C-41, Instax, álbumes, portarretratos, sublimación, remeras DTF, sellos, pines, láser, inkjet, ploteo ecosolvente. Si no sabés un precio, ofrecé cotizarlo. Nunca inventes precios.";
+const hist=[];
+const chat=document.getElementById('chat'),q=document.getElementById('q');
+const now=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const tm=document.createElement('time');tm.textContent=now();d.appendChild(tm);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function typing(){const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;document.getElementById('st').textContent='escribiendo…';return d}
+async function ai(text){
+  const msgs=[{role:'system',content:SYS},...hist.slice(-6),{role:'user',content:text}];
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
+  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai-fast',messages:msgs}),signal:ctl.signal});
+  if(!r.ok)throw 0;const j=await r.json();const c=j.choices&&j.choices[0].message.content;if(!c||/limit|pollinations/i.test(c))throw 0;return c.trim();
+}
+async function reply(text){
+  const n=norm(text);let key=null;
+  for(const [re,k] of RULES){if(re.test(n)){key=k;break}}
+  const t=typing();let out;
+  if(key){await new Promise(r=>setTimeout(r,700+Math.random()*500));out=KB[key]}
+  else{try{out=await ai(text)}catch(e){out="Buena pregunta 🙌 Para eso te paso con alguien del equipo, que te responde enseguida por acá. ¿Me dejás tu nombre?"}}
+  t.remove();document.getElementById('st').textContent='en línea · responde al instante';
+  add(out,'b');hist.push({role:'user',content:text},{role:'assistant',content:out});
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(!v)return;add(v,'u');q.value='';reply(v)};
+const CH=["Hola","¿Cuánto salen 10 fotos 10x15?","¿Qué horario tienen?","¿Hacen fotos carnet?","¿Cómo les mando las fotos?","¿Dónde están?","Quiero hablar con una persona"];
+const cbox=document.getElementById('chips');
+CH.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{add(c,'u');reply(c)};cbox.appendChild(b)});
+document.getElementById('ib').onclick=()=>document.getElementById('sh').classList.add('on');
+document.getElementById('cx').onclick=()=>document.getElementById('sh').classList.remove('on');
+setTimeout(()=>add(KB.saludo,'b'),500);
+</script>
+</body>
+</html>
