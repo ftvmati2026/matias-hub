@@ -23,15 +23,17 @@ module.exports = async (req, res) => {
   list.push(now); hits.set(ip, list);
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+  const au = body && body.audio && body.audio.b64 ? body.audio : null;
   const msgs = Array.isArray(body && body.msgs) ? body.msgs.slice(-14) : [];
   const contents0 = msgs.filter(m => m && m.t).map(m => ({ role: m.r === 'u' ? 'user' : 'model', parts: [{ text: String(m.t).slice(0, 700) }] }));
   const contents = [];
   contents0.forEach(c => { const l = contents[contents.length - 1]; if (l && l.role === c.role) l.parts[0].text += '\n' + c.parts[0].text; else contents.push(c); });
   while (contents.length && contents[0].role !== 'user') contents.shift();
   if (!au && (!contents.length || contents[contents.length - 1].role !== 'user')) { res.status(400).json({ error: 'empty' }); return; }
-  const au = body && body.audio && body.audio.b64 ? body.audio : null;
   if (au) {
-    contents.push({ role: 'user', parts: [{ inlineData: { mimeType: String(au.mime || 'audio/webm').split(';')[0], data: String(au.b64) } }, { text: 'El cliente mandó este audio de WhatsApp. Respondé SOLO JSON: {"tr": transcripción literal del audio, "a": tu respuesta como asistente de Fotoprint}' }] });
+    const ap = [{ inlineData: { mimeType: String(au.mime || 'audio/webm').split(';')[0], data: String(au.b64) } }, { text: 'El cliente mandó este audio de WhatsApp. Respondé SOLO JSON: {"tr": transcripción literal del audio, "a": tu respuesta como asistente de Fotoprint}' }];
+    const l = contents[contents.length - 1];
+    if (l && l.role === 'user') l.parts.push(...ap); else contents.push({ role: 'user', parts: ap });
   }
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(503).json({ error: 'nokey' }); return; }
