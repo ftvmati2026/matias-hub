@@ -104,25 +104,23 @@ const RULES=[
 ];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const SYS="Sos el asistente de WhatsApp de Fotoprint, laboratorio fotográfico e imprenta en Av. José Vicente Zapata 145, Mendoza (desde 2010). Respondé en español rioplatense, cálido, breve (máximo 3 oraciones), con un emoji. Datos: horario L-V 8 a 19, sáb 8 a 13:30. Precios: 10 fotos 10x15 $8.800; promo 100 fotos 10x15 + álbum $66.500; 12 mini polaroid $18.000; cuadro 20x25 $25.000. Servicios: diseño, cartelería, banners, vinilos, DTF textil y UV, revelado digital y químico (Fujifilm Frontier), fotos carnet, rollos C-41, Instax, álbumes, portarretratos, sublimación, remeras DTF, sellos, pines, láser, inkjet, ploteo ecosolvente. Si no sabés un precio, ofrecé cotizarlo. Nunca inventes precios.";
-const hist=[];
 const chat=document.getElementById('chat'),q=document.getElementById('q');
 const now=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
 function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const tm=document.createElement('time');tm.textContent=now();d.appendChild(tm);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 function typing(){const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;document.getElementById('st').textContent='escribiendo…';return d}
-async function ai(text){
-  const msgs=[{role:'system',content:SYS},...hist.slice(-6),{role:'user',content:text}];
-  const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
-  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai-fast',messages:msgs}),signal:ctl.signal});
-  if(!r.ok)throw 0;const j=await r.json();const c=j.choices&&j.choices[0].message.content;if(!c||/limit|pollinations/i.test(c))throw 0;return c.trim();
+const convo=[];
+async function ai(){
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),15000);
+  const r=await fetch('/api/fotoprint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msgs:convo}),signal:ctl.signal});
+  if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j.a;
 }
+function rule(text){const n=norm(text);for(const [re,k] of RULES){if(re.test(n))return KB[k]}return null}
 async function reply(text){
-  const n=norm(text);let key=null;
-  for(const [re,k] of RULES){if(re.test(n)){key=k;break}}
+  convo.push({r:'u',t:text});
   const t=typing();let out;
-  if(key){await new Promise(r=>setTimeout(r,700+Math.random()*500));out=KB[key]}
-  else{try{out=await ai(text)}catch(e){out="Buena pregunta 🙌 Para eso te paso con alguien del equipo, que te responde enseguida por acá. ¿Me dejás tu nombre?"}}
+  try{out=await ai()}catch(e){out=rule(text)||"Dame un segundito que le consulto al equipo y te respondo por acá 🙌"}
   t.remove();document.getElementById('st').textContent='en línea · responde al instante';
-  add(out,'b');hist.push({role:'user',content:text},{role:'assistant',content:out});
+  add(out,'b');convo.push({r:'b',t:out});
 }
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(!v)return;add(v,'u');q.value='';reply(v)};
 const CH=["Hola","¿Cuánto salen 10 fotos 10x15?","¿Qué horario tienen?","¿Hacen fotos carnet?","¿Cómo les mando las fotos?","¿Dónde están?","Quiero hablar con una persona"];
@@ -130,7 +128,7 @@ const cbox=document.getElementById('chips');
 CH.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{add(c,'u');reply(c)};cbox.appendChild(b)});
 document.getElementById('ib').onclick=()=>document.getElementById('sh').classList.add('on');
 document.getElementById('cx').onclick=()=>document.getElementById('sh').classList.remove('on');
-setTimeout(()=>add(KB.saludo,'b'),500);
+setTimeout(()=>{add(KB.saludo,'b');convo.push({r:'b',t:KB.saludo})},500);
 </script>
 </body>
 </html>
