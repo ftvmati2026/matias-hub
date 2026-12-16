@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fotoprint · Revelado Digital · Mendoza</title>
+<meta name="theme-color" content="#111">
+<style>
+:root{--r:#e8341c;--o:#f26a1b;--ink:#141414;--sub:#5f5a55;--bg:#faf7f2;--card:#fff;--line:#ece6dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.demo{background:#141414;color:#f3e9da;font-size:12px;text-align:center;padding:6px 10px}
+header{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.96);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header img{height:28px;width:auto}
+header a.wa{background:#25d366;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:8px 13px;border-radius:8px}
+.aviso{background:linear-gradient(90deg,var(--r),var(--o));color:#fff;font-weight:700;font-size:15.5px;padding:14px 0;display:none}
+.aviso.on{display:block;animation:in .5s cubic-bezier(.22,1,.36,1)}
+.aviso .wrap{display:flex;gap:10px;align-items:flex-start}
+.hero{position:relative;height:300px;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72))}
+.hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26px}
+.hero h1{font-size:30px;line-height:1.1;letter-spacing:-.5px;max-width:520px}
+.hero p{opacity:.9;margin-top:6px;font-size:15px}
+.st{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:5px 10px;border-radius:7px;font-size:13px;font-weight:600;width:max-content}
+.st i{width:8px;height:8px;border-radius:50%;background:#3ddc84}.st.off i{background:#ff6b5a}
+section{padding:34px 0 8px}
+h2{font-size:22px;letter-spacing:-.3px}
+.lead{color:var(--sub);font-size:14px;margin-top:4px}
+.upd{display:none;margin-top:10px;background:#fff4d6;border:1px solid #f1d58a;color:#6b5414;font-size:13px;padding:8px 11px;border-radius:8px}
+.upd.on{display:block}
+.cat{margin-top:22px;font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--r)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.hero{height:380px}.hero h1{font-size:40px}}
+.it{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.it b{font-weight:600;font-size:15px}
+.pr{text-align:right;white-space:nowrap}
+.pr .now{font-weight:800;font-size:18px}
+.pr s{display:block;color:#9a938a;font-size:12.5px}
+.it.ch{border-color:#f1b98c;background:#fff8f1}
+.it.ch .now{color:var(--r)}
+.tag{display:inline-block;margin-left:6px;background:var(--r);color:#fff;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:4px;vertical-align:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px;white-space:pre-line;font-size:15px}
+.mini{color:var(--sub);font-size:12.5px;margin-top:8px}
+.cta{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:10px;margin:26px 0 10px;font-size:16px}
+.asis{display:block;text-align:center;color:var(--ink);font-size:13.5px;margin-bottom:24px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--sub);font-size:12.5px;text-align:center}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">Página de muestra hecha por MatIAS · precios de ejemplo</div>
+<header><div class="wrap"><img src="img/logo.png" alt="Fotoprint" width="600" height="104"><a class="wa" href="index.html">💬 WhatsApp</a></div></header>
+<div class="aviso" id="av"><div class="wrap"><span>📢</span><span id="avt"></span></div></div>
+<div class="hero"><img src="img/hero.jpg" alt="Fotos impresas sobre la mesa del laboratorio" width="1100" height="614"><div class="wrap">
+<h1>Tus fotos, impresas como se merecen</h1>
+<p>Laboratorio fotográfico e imprenta en el centro de Mendoza, desde 2010.</p>
+<span class="st" id="st"><i></i><span id="stt">Abierto ahora</span></span>
+</div></div>
+
+<main class="wrap">
+<section>
+<h2>Precios</h2>
+<p class="lead">Mandanos tus fotos por WhatsApp y te confirmamos el total.</p>
+<div class="upd" id="upd"></div>
+<div id="list"></div>
+</section>
+
+<section>
+<h2>Horario</h2>
+<div class="box rv" id="hor"></div>
+</section>
+
+<section>
+<h2>Dónde estamos</h2>
+<div class="box rv">Av. José Vicente Zapata 145, Ciudad de Mendoza</div>
+<p class="mini">Efectivo, transferencia, débito y crédito.</p>
+</section>
+
+<a class="cta" href="index.html">Pedí por WhatsApp</a>
+<a class="asis" href="index.html?dueno">👤 Soy el dueño: cambiar la página con el asistente</a>
+</main>
+<footer>Fotoprint Revelado Digital · Mendoza<br>Página de muestra hecha por MatIAS Soluciones Inteligentes</footer>
+
+<script>
+const DEFP=[['10 fotos 10x15',8800,'Fotos'],['Foto 13x18 (c/u)',1300,'Fotos'],['Foto 15x21 (c/u)',2200,'Fotos'],['Promo 100 fotos 10x15 + álbum',66500,'Fotos'],['12 fotos mini polaroid',18000,'Fotos'],['Fotos carnet (x4)',6500,'Fotos'],['Revelado de rollo 36 fotos',14000,'Fotos'],['Cuadro 15x20',10500,'Cuadros'],['Cuadro Momentos 20x25',25000,'Cuadros'],['Cuadro canvas 30x40',32000,'Cuadros'],['Taza sublimada',9900,'Regalos'],['Remera estampada DTF',18500,'Regalos'],['Imán personalizado',3500,'Regalos']];
+if(localStorage.getItem('fp_v')!=='2'){localStorage.removeItem('fp_prices');localStorage.removeItem('fp_prev');localStorage.removeItem('fp_site');localStorage.setItem('fp_v','2')}
+const J=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let PR=J('fp_prices');if(!Array.isArray(PR)||!PR.length)PR=DEFP;
+const PREV=J('fp_prev')||{};
+const SITE=J('fp_site')||{horario:'Lunes a viernes: 8 a 19 h\nSábados: 8 a 13:30 h\nDomingos: cerrado',aviso:''};
+const money=n=>'$'+Math.round(n).toLocaleString('es-AR').replace(/,/g,'.');
+const ts=Number(localStorage.getItem('fp_ts'))||0;
+const fresh=ts&&Date.now()-ts<30*60*1000;
+const list=document.getElementById('list');let changed=0;
+const cats=[];PR.forEach(x=>{const c=x[2]||'Otros';if(!cats.includes(c))cats.push(c)});
+cats.forEach(c=>{const h=document.createElement('div');h.className='cat';h.textContent=c;list.appendChild(h);const g=document.createElement('div');g.className='grid';
+ PR.filter(x=>(x[2]||'Otros')===c).forEach(x=>{const d=document.createElement('div');d.className='it rv';const o=PREV[x[0]];const ch=fresh&&o!=null&&o!==x[1];const nw=fresh&&Object.keys(PREV).length&&o==null;if(ch||nw){d.classList.add('ch');changed++}
+  d.innerHTML='<b></b><div class="pr">'+(ch?'<s>'+money(o)+'</s>':'')+'<span class="now"></span></div>';d.querySelector('b').textContent=x[0];if(ch||nw){const t=document.createElement('span');t.className='tag';t.textContent=nw?'NUEVO':'ACTUALIZADO';d.querySelector('b').appendChild(t)}d.querySelector('.now').textContent=money(x[1]);g.appendChild(d)});
+ list.appendChild(g)});
+if(fresh&&(changed||SITE.aviso)){const u=document.getElementById('upd');const t=new Date(ts).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});u.textContent='✨ Actualizado hoy a las '+t+' por el asistente'+(changed?' · '+changed+' precio'+(changed>1?'s':'')+' nuevo'+(changed>1?'s':''):'');u.classList.add('on')}
+if(SITE.aviso){document.getElementById('avt').textContent=SITE.aviso;document.getElementById('av').classList.add('on')}
+document.getElementById('hor').textContent=SITE.horario;
+// abierto ahora (horario habitual, hora de Mendoza)
+const ar=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Buenos_Aires'}));const dw=ar.getDay(),hm=ar.getHours()+ar.getMinutes()/60;
+const open=(dw>=1&&dw<=5&&hm>=8&&hm<19)||(dw===6&&hm>=8&&hm<13.5);
+const st=document.getElementById('st');if(!open){st.classList.add('off');document.getElementById('stt').textContent='Cerrado ahora'}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%6,5)*50+'ms';io?io.observe(el):el.classList.add('in')});
+</script>
+</body>
+</html>

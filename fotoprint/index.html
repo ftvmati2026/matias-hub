@@ -48,6 +48,12 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
 .pend{margin:10px auto;background:#e7f3ef;border:1px solid #b9dccf;color:#1f4f45;font-size:12.5px;padding:8px 10px;border-radius:8px;max-width:92%;text-align:center}
 .pend b{color:#25d366}
 .m .tr{display:block;font-size:12.5px;color:#54656f;font-style:italic;margin-top:4px}
+.own{background:#fff;color:var(--wa);border:0;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700;margin-right:4px}
+.app.adm header{background:#1f2c34}.app.adm .own{background:#25d366;color:#fff}
+.cf{display:flex;gap:6px;margin:4px 0 2px;max-width:82%}.cf button{flex:1;background:#fff;border:0;border-radius:8px;padding:10px;font-size:14px;font-weight:600;color:var(--wa2);box-shadow:0 1px .5px rgba(0,0,0,.13)}.cf button:disabled{color:#9aa5ab}
+table.pl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}table.pl th{background:#0f9d58;color:#fff;text-align:left;padding:6px}table.pl td{border-bottom:1px solid #e3e3e3;padding:6px}table.pl td:last-child,table.pl th:last-child{text-align:right;white-space:nowrap}
+table.pl tr.hl td{background:#fff3b0;transition:background 1.5s}
+.rst{margin-top:12px;border:1px solid #ccc;background:#fff;border-radius:6px;padding:6px 10px;font-size:12.5px;color:#54656f}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -56,16 +62,18 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
 <header>
   <div class="av">FP</div>
   <div class="hd"><b>Fotoprint</b><small id="st" data-n="+54 9 261 540-1118">en línea · responde al instante</small></div>
-  <button class="info" id="ib">Cómo funciona</button>
+  <button class="own" id="ob">👤 Modo dueño</button><button class="info" id="ib">Cómo funciona</button>
 </header>
 <div id="chat">
   <div class="day">HOY</div>
   <div class="note">🔒 Demo del asistente automático de WhatsApp de Fotoprint, hecho por MatIAS Soluciones Inteligentes.</div>
 </div>
+<div id="chatA" style="display:none"><div class="day">HOY</div><div class="note">👤 Modo dueño: así le escribe el dueño al asistente desde su celular personal (autorizado como administrador) para cambiar la página: precios, horarios, avisos y mensajes a clientes, con texto o audio.</div></div>
 <div class="chips" id="chips"></div>
 <div class="rec" id="rec"><span class="dotr"></span><span id="rt">0:00</span><span class="rh">Grabando… tocá ➤ para enviar</span><button type="button" id="rc" aria-label="Cancelar">🗑️</button></div>
 <form id="f"><input id="q" autocomplete="off" placeholder="Escribí un mensaje"><button class="send" id="sb" aria-label="Enviar o grabar audio">🎤</button></form>
 
+<div class="sheet" id="sp"><div class="card"><button class="x" id="px">✕</button><h2>📋 Lista de precios</h2><p style="font-size:12.5px;color:#667781">Planilla de Google del local. De acá leen el asistente y la página web.</p><table class="pl" id="pt"></table><button class="rst" id="pr">↺ Volver a los precios originales de la demo</button></div></div>
 <div class="sheet" id="sh"><div class="card">
   <button class="x" id="cx">✕</button>
   <h2>Cómo funciona</h2>
@@ -76,7 +84,7 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
   <ul><li>Presupuestos especiales o reclamos</li><li>Si el cliente pide hablar con alguien</li></ul>
   <p>El asistente le ofrece el botón "Hablar con una persona". Cuando lo toca, el chat queda sin leer, con la bolita verde, en el WhatsApp del local, y el asistente no responde más esa charla hasta que la atienda alguien.</p>
   <h3>Cómo se instala</h3>
-  <ul><li>Se conecta al mismo número de WhatsApp Business del local</li><li>El equipo ve todas las charlas y puede intervenir cuando quiera</li><li>Precios y horarios se actualizan en un minuto</li></ul>
+  <ul><li>Se conecta al mismo número de WhatsApp Business del local</li><li>El equipo ve todas las charlas y puede intervenir cuando quiera</li><li>El dueño cambia precios escribiéndole o mandándole un audio al asistente desde su celular (probalo en "Modo dueño")</li></ul>
   <p>WhatsApp del local: +54 9 261 540-1118 · fotoprintmendoza@gmail.com</p>
   <p class="brand">MatIAS Soluciones Inteligentes · WhatsApp +54 9 261 559-2708</p>
 </div></div>
@@ -114,23 +122,66 @@ const RULES=[
  [/(hola|buen[ao]s|buen dia|que tal)/,'saludo'],
  [/(gracias|genial|perfecto|dale)/,'gracias']
 ];
+
+const DEFP=[['10 fotos 10x15',8800,'Fotos'],['Foto 13x18 (c/u)',1300,'Fotos'],['Foto 15x21 (c/u)',2200,'Fotos'],['Promo 100 fotos 10x15 + álbum',66500,'Fotos'],['12 fotos mini polaroid',18000,'Fotos'],['Fotos carnet (x4)',6500,'Fotos'],['Revelado de rollo 36 fotos',14000,'Fotos'],['Cuadro 15x20',10500,'Cuadros'],['Cuadro Momentos 20x25',25000,'Cuadros'],['Cuadro canvas 30x40',32000,'Cuadros'],['Taza sublimada',9900,'Regalos'],['Remera estampada DTF',18500,'Regalos'],['Imán personalizado',3500,'Regalos']];
+if(localStorage.getItem('fp_v')!=='2'){localStorage.removeItem('fp_prices');localStorage.removeItem('fp_prev');localStorage.removeItem('fp_site');localStorage.setItem('fp_v','2')}
+let PR;try{PR=JSON.parse(localStorage.getItem('fp_prices'))}catch(e){}if(!Array.isArray(PR)||!PR.length)PR=DEFP.map(x=>x.slice());
+const money=n=>'$'+Math.round(n).toLocaleString('es-AR').replace(/,/g,'.');
+let SITE;try{SITE=JSON.parse(localStorage.getItem('fp_site'))}catch(e){}if(!SITE||typeof SITE!=='object')SITE={horario:'Lunes a viernes: 8 a 19 h\nSábados: 8 a 13:30 h\nDomingos: cerrado',aviso:''};
+function saveP(){localStorage.setItem('fp_prices',JSON.stringify(PR));localStorage.setItem('fp_site',JSON.stringify(SITE));KB.horario='🕗 Nuestro horario:\n'+SITE.horario+(SITE.aviso?'\n\n📢 '+SITE.aviso:'');KB.precios="📸 Algunos precios:\n"+PR.map(x=>'• '+x[0]+': '+money(x[1])).join('\n')+"\n¿Qué tamaño y cuántas fotos necesitás? Te paso el total."}
+let hl=[];
+function showP(){const t=document.getElementById('pt');t.innerHTML='<tr><th>Producto</th><th>Precio</th></tr>';PR.forEach((x,i)=>{const r=document.createElement('tr');if(hl.includes(i))r.className='hl';r.innerHTML='<td></td><td></td>';r.cells[0].textContent=x[0];r.cells[1].textContent=money(x[1]);t.appendChild(r)});document.getElementById('sp').classList.add('on');setTimeout(()=>{hl=[];t.querySelectorAll('.hl').forEach(r=>r.classList.remove('hl'))},2500)}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const SYS="Sos el asistente de WhatsApp de Fotoprint, laboratorio fotográfico e imprenta en Av. José Vicente Zapata 145, Mendoza (desde 2010). Respondé en español rioplatense, cálido, breve (máximo 3 oraciones), con un emoji. Datos: horario L-V 8 a 19, sáb 8 a 13:30. Precios: 10 fotos 10x15 $8.800; promo 100 fotos 10x15 + álbum $66.500; 12 mini polaroid $18.000; cuadro 20x25 $25.000. Servicios: diseño, cartelería, banners, vinilos, DTF textil y UV, revelado digital y químico (Fujifilm Frontier), fotos carnet, rollos C-41, Instax, álbumes, portarretratos, sublimación, remeras DTF, sellos, pines, láser, inkjet, ploteo ecosolvente. Si no sabés un precio, ofrecé cotizarlo. Nunca inventes precios.";
-const chat=document.getElementById('chat'),q=document.getElementById('q');
+let chat=document.getElementById('chat');const q=document.getElementById('q');const chatC=chat,chatA=document.getElementById('chatA');let ADM=false;const convoA=[];
 const now=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
 function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const tm=document.createElement('time');tm.textContent=now();d.appendChild(tm);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 function typing(){const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;document.getElementById('st').textContent='escribiendo…';return d}
 const convo=[];
 async function call(extra){
   const ctl=new AbortController();setTimeout(()=>ctl.abort(),20000);
-  const r=await fetch('/api/fotoprint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({msgs:convo},extra||{})),signal:ctl.signal});
-  if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j;
+  const r=await fetch('/api/fotoprint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({msgs:ADM?convoA.slice(-1):convo,prices:PR,site:SITE,mode:ADM?'admin':''},extra||{})),signal:ctl.signal});
+  if(!r.ok)throw 0;const j=await r.json();if(!j.a&&!ADM)throw 0;return j;
 }
 function rule(text){const n=norm(text);for(const [re,k] of RULES){if(re.test(n))return KB[k]}return null}
 let paused=false;
 function done(out){document.getElementById('st').textContent='en línea · responde al instante';const h=/\[HUMANO\]/.test(out);out=out.replace(/\s*\[HUMANO\]\s*/g,' ').trim();add(out,'b');convo.push({r:'b',t:out});if(h)humanBtn()}
 function humanBtn(){const b=document.createElement('button');b.className='rb';b.textContent='🙋 Hablar con una persona';b.onclick=()=>{document.querySelectorAll('.rb').forEach(x=>x.disabled=true);add('🙋 Hablar con una persona','u');convo.push({r:'u',t:'Hablar con una persona'});paused=true;const n=document.createElement('div');n.className='pend';n.innerHTML='<b>●</b> Así lo ve el dueño: este chat queda <b>sin leer, con la bolita verde</b>, en su WhatsApp Business. El asistente deja de responder esta charla hasta que la atienda una persona.';chat.appendChild(n);chat.scrollTop=chat.scrollHeight};chat.appendChild(b);chat.scrollTop=chat.scrollHeight}
+
+function propose(j){
+  const ch=(j.changes||[]).filter(c=>c&&c.p&&Number(c.new)>=0);
+  const av=(j.aviso||'').trim(),ho=(j.horario||'').trim(),df=(j.difusion||'').trim();
+  if(!ch.length&&!av&&!ho&&!df){add(j.q||'No entendí qué cambiar 🤔 Podés pedirme precios, horarios, un aviso en la página o un mensaje a los clientes.','b');return}
+  const L=[];
+  ch.forEach(c=>{const o=(c.i>=0&&PR[c.i])?PR[c.i][1]:null;L.push(Number(c.new)===0?'• '+c.p+': se saca de la página':o!=null?'• '+PR[c.i][0]+': '+money(o)+' → '+money(c.new):'• Nuevo: '+c.p+' a '+money(c.new))});
+  if(av)L.push(av==='BORRAR'?'• Saco el aviso de la página':'• Aviso en la página: "'+av+'"');
+  if(ho)L.push('• Horario nuevo:\n'+ho);
+  add('Te confirmo:\n'+L.join('\n')+(df?'\n\nY a los clientes les mando este mensaje 👇':'')+(df?'':'\n¿Lo actualizo?'),'b');
+  if(df){add(df,'b');add('¿Lo actualizo y lo mando?','b')}
+  const w=document.createElement('div');w.className='cf';const y=document.createElement('button'),n=document.createElement('button');y.textContent=df?'✅ Sí, actualizar y enviar':'✅ Sí, actualizar';n.textContent='✖ Cancelar';w.append(y,n);chat.appendChild(w);chat.scrollTop=chat.scrollHeight;
+  y.onclick=()=>{y.disabled=n.disabled=true;add(y.textContent.slice(2),'u');hl=[];const prev={};PR.forEach(x=>prev[x[0]]=x[1]);
+    if(ch.length){localStorage.setItem('fp_prev',JSON.stringify(prev));const del=[];ch.forEach(c=>{const v=Math.round(Number(c.new));if(c.i>=0&&PR[c.i]){if(v===0)del.push(c.i);else{PR[c.i][1]=v;hl.push(c.i)}}else if(v>0){PR.push([String(c.p),v,'Otros']);hl.push(PR.length-1)}});del.sort((a,b)=>b-a).forEach(i=>PR.splice(i,1))}
+    if(av)SITE.aviso=av==='BORRAR'?'':av;if(ho)SITE.horario=ho;
+    localStorage.setItem('fp_ts',String(Date.now()));saveP();
+    const msg=[];if(ch.length||av||ho)msg.push('ya está actualizada la página');if(df)msg.push('le mandé el mensaje a tus clientes');
+    add('✅ Listo, '+msg.join(' y ')+'. El asistente ya responde con la info nueva. '+(ch.length||av||ho?'Actualizá la página y fijate cómo quedó.':''),'b');
+    if(df){const n2=document.createElement('div');n2.className='pend';n2.innerHTML='📤 <b>Demo:</b> en la versión real este mensaje sale por WhatsApp a tus clientes.';chat.appendChild(n2)}
+    if(ch.length||av||ho){const b=document.createElement('a');b.className='rb';b.style.cssText='margin:4px auto 2px 0;text-align:center;text-decoration:none';b.textContent='🌐 Abrir la página';b.href='pagina.html';chat.appendChild(b)}chat.scrollTop=chat.scrollHeight};
+  n.onclick=()=>{y.disabled=n.disabled=true;add('Cancelar','u');add('Listo, no cambié nada 👍','b')};
+}
+async function adminSend(text,audio){
+  if(text)convoA.push({r:'u',t:text});
+  const t=typing();let j=null;
+  try{j=await call(audio?{audio}:null)}catch(e){}
+  t.remove();document.getElementById('st').textContent='administrador · cambios en la página';
+  return j;
+}
+function setMode(a){ADM=a;document.querySelector('.app').classList.toggle('adm',a);chatC.style.display=a?'none':'';chatA.style.display=a?'':'none';chat=a?chatA:chatC;chat.id='chat';(a?chatC:chatA).id=a?'chatC':'chatA';
+  document.querySelector('.hd b').textContent=a?'Asistente Fotoprint (admin)':'Fotoprint';document.getElementById('st').textContent=a?'administrador · cambios en la página':'en línea · responde al instante';
+  document.getElementById('ob').textContent=a?'💬 Ver como cliente':'👤 Modo dueño';q2.placeholder=a?'Ej: fotos 10x15 a $9.500':'Escribí un mensaje';renderChips();
+  if(a&&!chatA.dataset.hi){chatA.dataset.hi=1;add('Hola 👋 Desde acá me pedís cualquier cambio de la página, por texto o audio: precios, horarios, avisos, o un mensaje a tus clientes. Por ejemplo: "subí todo un 10%" o "mañana no atendemos, avisales". Te muestro el cambio antes de aplicarlo.','b')}}
 async function reply(text){
+  if(ADM){const j=await adminSend(text);if(j)propose(j);else add('Se me cortó la conexión 🙈 Mandámelo de nuevo.','b');return}
   convo.push({r:'u',t:text});
   if(paused)return;
   const t=typing();let out;
@@ -154,6 +205,7 @@ document.getElementById('rc').onclick=()=>{cancel=true;mr&&mr.stop()};
 async function sendAudio(blob,secs){
   const d=add('','u');const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(blob);d.insertBefore(au,d.firstChild);
   const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+  if(ADM){const j=await adminSend('',{mime:blob.type,b64});if(j){if(j.tr){const sp=document.createElement('span');sp.className='tr';sp.textContent='🎤 '+j.tr;d.insertBefore(sp,d.lastChild);convoA.push({r:'u',t:j.tr})}propose(j)}else add('No pude escuchar bien el audio 🙈 ¿Me lo escribís?','b');return}
   if(paused){convo.push({r:'u',t:'[audio]'});return}
   const t=typing();let out;
   try{const j=await call({audio:{mime:blob.type,b64}});out=j.a;const tr=j.tr||'(audio)';const sp=document.createElement('span');sp.className='tr';sp.textContent='🎤 '+tr;d.insertBefore(sp,d.lastChild);convo.push({r:'u',t:'[audio] '+tr})}
@@ -162,8 +214,13 @@ async function sendAudio(blob,secs){
 }
 document.getElementById('f').onsubmit=e=>{e.preventDefault();if(mr){mr.stop();return}const v=q2.value.trim();if(!v){startRec();return}add(v,'u');q2.value='';icon();reply(v)};
 const CH=["Hola","¿Cuánto salen 10 fotos 10x15?","¿Qué horario tienen?","¿Hacen fotos carnet?","¿Cómo les mando las fotos?","¿Dónde están?","Quiero hablar con una persona"];
+const CHA=["🌐 Ver la página","📋 Ver lista de precios","Subí todo un 10%","Mañana no atendemos, avisales a los clientes y ponelo en la página","Los cuadros 15x20 a $12.000","Sacá el aviso de la página"];
 const cbox=document.getElementById('chips');
-CH.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{add(c,'u');reply(c)};cbox.appendChild(b)});
+function renderChips(){cbox.innerHTML='';(ADM?CHA:CH).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{if(c.startsWith('🌐')){location.href='pagina.html';return}if(c.startsWith('📋')){showP();return}add(c,'u');reply(c)};cbox.appendChild(b)})}
+saveP();renderChips();
+document.getElementById('ob').onclick=()=>setMode(!ADM);if(/dueno/.test(location.search))setTimeout(()=>setMode(true),600);
+document.getElementById('px').onclick=()=>document.getElementById('sp').classList.remove('on');
+document.getElementById('pr').onclick=()=>{PR=DEFP.map(x=>x.slice());hl=[];saveP();showP()};
 document.getElementById('ib').onclick=()=>document.getElementById('sh').classList.add('on');
 document.getElementById('cx').onclick=()=>document.getElementById('sh').classList.remove('on');
 setTimeout(()=>{add(KB.saludo,'b');convo.push({r:'b',t:KB.saludo})},500);
