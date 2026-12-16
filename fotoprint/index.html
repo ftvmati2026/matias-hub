@@ -135,7 +135,7 @@ q2.addEventListener('input',icon);
 let mr=null,chunks=[],t0=0,tick=null,cancel=false;
 async function startRec(){
   if(!navigator.mediaDevices||!window.MediaRecorder){add('Tu navegador no deja grabar audio acá. Probá desde Chrome.','b');return}
-  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){add('Necesito permiso de micrófono para mandar audios 🎤','b');return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){add('Para mandar audios abrí esta página en Chrome y permití el micrófono 🎤','b');return}
   chunks=[];cancel=false;mr=new MediaRecorder(st);
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(tick);rec.classList.remove('on');const secs=Math.round((Date.now()-t0)/1000);const mime=mr.mimeType||'audio/webm';mr=null;icon();if(!cancel&&chunks.length)sendAudio(new Blob(chunks,{type:mime}),secs)};
