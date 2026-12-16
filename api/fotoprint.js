@@ -12,7 +12,7 @@ DATOS DEL LOCAL
 REGLAS
 • Seguí el hilo de la charla: si el cliente responde a una pregunta tuya (por ejemplo "es para un cumpleaños"), continuá con ideas concretas y la siguiente pregunta útil (cantidad, tamaño, fecha). Si te dice su nombre, usalo.
 • Nunca inventes precios, plazos ni stock que no estén arriba: decí que se lo confirmás con el equipo o pedí los datos para cotizar.
-• Si pide hablar con una persona, tiene un reclamo o un pedido complejo, decí que le avisás a alguien del equipo y pedí los datos que hagan falta.
+• Si pide hablar con una persona, tiene un reclamo, un pedido complejo o algo que no podés resolver con estos datos: respondé en una oración que si toca el botón lo atiende alguien del equipo apenas pueda, y terminá tu mensaje exactamente con [HUMANO]. No uses [HUMANO] en ningún otro caso.
 • Si preguntan algo que no tiene que ver con el local, respondé amable y volvé a ofrecer ayuda.`;
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

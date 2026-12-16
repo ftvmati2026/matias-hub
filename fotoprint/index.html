@@ -43,6 +43,10 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
 .rec.on{display:flex}.rec .rh{flex:1}.rec button{border:0;background:none;font-size:18px}
 .dotr{width:10px;height:10px;border-radius:50%;background:#e53935;animation:dot 1s infinite}
 .m audio{display:block;width:220px;max-width:100%;height:36px}
+.rb{display:block;margin:4px 0 2px auto;max-width:82%;width:260px;background:#fff;border:0;border-radius:8px;padding:10px;color:var(--wa2);font-size:14.5px;font-weight:600;box-shadow:0 1px .5px rgba(0,0,0,.13);animation:in .22s}
+.rb:disabled{color:#9aa5ab}
+.pend{margin:10px auto;background:#e7f3ef;border:1px solid #b9dccf;color:#1f4f45;font-size:12.5px;padding:8px 10px;border-radius:8px;max-width:92%;text-align:center}
+.pend b{color:#25d366}
 .m .tr{display:block;font-size:12.5px;color:#54656f;font-style:italic;margin-top:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -70,6 +74,7 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
   <ul><li>Precios, promos y tamaños de fotos</li><li>Horarios, dirección y cómo llegar</li><li>Cómo mandar las fotos y cuándo están listas</li><li>Carnet, revelado de rollos, Instax, sublimación, gráfica</li></ul>
   <h3>Cuándo pasa a una persona</h3>
   <ul><li>Presupuestos especiales o reclamos</li><li>Si el cliente pide hablar con alguien</li></ul>
+  <p>El asistente le ofrece el botón "Hablar con una persona". Cuando lo toca, el chat queda sin leer, con la bolita verde, en el WhatsApp del local, y el asistente no responde más esa charla hasta que la atienda alguien.</p>
   <h3>Cómo se instala</h3>
   <ul><li>Se conecta al mismo número de WhatsApp Business del local</li><li>El equipo ve todas las charlas y puede intervenir cuando quiera</li><li>Precios y horarios se actualizan en un minuto</li></ul>
   <p>WhatsApp del local: +54 9 261 540-1118 · fotoprintmendoza@gmail.com</p>
@@ -89,7 +94,7 @@ const KB={
  regalos:"🎁 Hacemos regalos personalizados: tazas y objetos sublimados, remeras estampadas (DTF), cuadros, portarretratos y álbumes. ¿Para qué ocasión es?",
  pago:"💳 Aceptamos efectivo, transferencia, débito y crédito. Si es un pedido grande se puede señar por transferencia.",
  tiempo:"⏱️ Las fotos comunes suelen estar el mismo día o al día siguiente, según la cantidad. Te confirmamos el horario exacto cuando nos pasás el pedido.",
- humano:"👋 Listo, le aviso a alguien del equipo para que siga con vos por acá. Mientras tanto, contame en qué te ayudamos así lo tienen todo a mano.",
+ humano:"👋 Si tocás el botón, te atiende alguien del equipo apenas pueda. [HUMANO]",
  saludo:"¡Hola! 👋 Soy el asistente de Fotoprint. Te ayudo con precios, horarios, fotos carnet, revelado, Instax, regalos y gráfica. ¿Qué necesitás?",
  gracias:"¡Gracias a vos! 😊 Cualquier cosa, escribinos cuando quieras."
 };
@@ -122,9 +127,12 @@ async function call(extra){
   if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j;
 }
 function rule(text){const n=norm(text);for(const [re,k] of RULES){if(re.test(n))return KB[k]}return null}
-function done(out){document.getElementById('st').textContent='en línea · responde al instante';add(out,'b');convo.push({r:'b',t:out})}
+let paused=false;
+function done(out){document.getElementById('st').textContent='en línea · responde al instante';const h=/\[HUMANO\]/.test(out);out=out.replace(/\s*\[HUMANO\]\s*/g,' ').trim();add(out,'b');convo.push({r:'b',t:out});if(h)humanBtn()}
+function humanBtn(){const b=document.createElement('button');b.className='rb';b.textContent='🙋 Hablar con una persona';b.onclick=()=>{document.querySelectorAll('.rb').forEach(x=>x.disabled=true);add('🙋 Hablar con una persona','u');convo.push({r:'u',t:'Hablar con una persona'});paused=true;const n=document.createElement('div');n.className='pend';n.innerHTML='<b>●</b> Así lo ve el dueño: este chat queda <b>sin leer, con la bolita verde</b>, en su WhatsApp Business. El asistente deja de responder esta charla hasta que la atienda una persona.';chat.appendChild(n);chat.scrollTop=chat.scrollHeight};chat.appendChild(b);chat.scrollTop=chat.scrollHeight}
 async function reply(text){
   convo.push({r:'u',t:text});
+  if(paused)return;
   const t=typing();let out;
   try{out=(await call()).a}catch(e){out=rule(text)||"Dame un segundito que le consulto al equipo y te respondo por acá 🙌"}
   t.remove();done(out);
@@ -146,6 +154,7 @@ document.getElementById('rc').onclick=()=>{cancel=true;mr&&mr.stop()};
 async function sendAudio(blob,secs){
   const d=add('','u');const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(blob);d.insertBefore(au,d.firstChild);
   const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+  if(paused){convo.push({r:'u',t:'[audio]'});return}
   const t=typing();let out;
   try{const j=await call({audio:{mime:blob.type,b64}});out=j.a;const tr=j.tr||'(audio)';const sp=document.createElement('span');sp.className='tr';sp.textContent='🎤 '+tr;d.insertBefore(sp,d.lastChild);convo.push({r:'u',t:'[audio] '+tr})}
   catch(e){out='No pude escuchar bien el audio 🙈 ¿Me lo escribís o lo mandás de nuevo?'}
