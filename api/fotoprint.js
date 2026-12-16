@@ -24,9 +24,15 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   const msgs = Array.isArray(body && body.msgs) ? body.msgs.slice(-14) : [];
-  const contents = msgs.filter(m => m && m.t).map(m => ({ role: m.r === 'u' ? 'user' : 'model', parts: [{ text: String(m.t).slice(0, 700) }] }));
+  const contents0 = msgs.filter(m => m && m.t).map(m => ({ role: m.r === 'u' ? 'user' : 'model', parts: [{ text: String(m.t).slice(0, 700) }] }));
+  const contents = [];
+  contents0.forEach(c => { const l = contents[contents.length - 1]; if (l && l.role === c.role) l.parts[0].text += '\n' + c.parts[0].text; else contents.push(c); });
   while (contents.length && contents[0].role !== 'user') contents.shift();
-  if (!contents.length || contents[contents.length - 1].role !== 'user') { res.status(400).json({ error: 'empty' }); return; }
+  if (!au && (!contents.length || contents[contents.length - 1].role !== 'user')) { res.status(400).json({ error: 'empty' }); return; }
+  const au = body && body.audio && body.audio.b64 ? body.audio : null;
+  if (au) {
+    contents.push({ role: 'user', parts: [{ inlineData: { mimeType: String(au.mime || 'audio/webm').split(';')[0], data: String(au.b64) } }, { text: 'El cliente mandó este audio de WhatsApp. Respondé SOLO JSON: {"tr": transcripción literal del audio, "a": tu respuesta como asistente de Fotoprint}' }] });
+  }
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(503).json({ error: 'nokey' }); return; }
   const models = ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-3.1-flash-lite'];
@@ -36,13 +42,14 @@ module.exports = async (req, res) => {
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 8000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: ac.signal,
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: { temperature: 0.5, maxOutputTokens: 300 } })
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents, generationConfig: au ? { temperature: 0.4, maxOutputTokens: 500, responseMimeType: 'application/json' } : { temperature: 0.5, maxOutputTokens: 300 } })
       });
       clearTimeout(to);
       if (!r.ok) { tried.push(m + ':' + r.status); continue; }
       const j = await r.json();
       const txt = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.text || '').join('').replace(/\*\*?/g, '').trim();
       if (!txt) { tried.push(m + ':empty'); continue; }
+      if (au) { const o = JSON.parse(txt.replace(/^```json|```$/g, '').trim()); res.status(200).json({ a: String(o.a || '').slice(0, 900), tr: String(o.tr || '').slice(0, 600), m }); return; }
       res.status(200).json({ a: txt.slice(0, 900), m }); return;
     } catch (e) { tried.push(m + ':' + (e.name || 'err')); }
   }

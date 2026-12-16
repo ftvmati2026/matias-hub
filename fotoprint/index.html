@@ -38,6 +38,12 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
 .card h2{font-size:18px;margin-bottom:8px;color:var(--wa)}.card h3{font-size:15px;margin:12px 0 4px}
 .card li{margin-left:18px}.card .x{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px}
 .brand{font-size:12px;color:var(--sub);margin-top:14px}
+
+.rec{display:none;align-items:center;gap:10px;padding:8px 16px;background:#fff;margin:0 8px;border-radius:22px;font-size:14px;color:#54656f}
+.rec.on{display:flex}.rec .rh{flex:1}.rec button{border:0;background:none;font-size:18px}
+.dotr{width:10px;height:10px;border-radius:50%;background:#e53935;animation:dot 1s infinite}
+.m audio{display:block;width:220px;max-width:100%;height:36px}
+.m .tr{display:block;font-size:12.5px;color:#54656f;font-style:italic;margin-top:4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -53,7 +59,8 @@ input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outl
   <div class="note">🔒 Demo del asistente automático de WhatsApp de Fotoprint, hecho por MatIAS Soluciones Inteligentes.</div>
 </div>
 <div class="chips" id="chips"></div>
-<form id="f"><input id="q" autocomplete="off" placeholder="Escribí un mensaje"><button class="send" aria-label="Enviar">➤</button></form>
+<div class="rec" id="rec"><span class="dotr"></span><span id="rt">0:00</span><span class="rh">Grabando… tocá ➤ para enviar</span><button type="button" id="rc" aria-label="Cancelar">🗑️</button></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Escribí un mensaje"><button class="send" id="sb" aria-label="Enviar o grabar audio">🎤</button></form>
 
 <div class="sheet" id="sh"><div class="card">
   <button class="x" id="cx">✕</button>
@@ -109,20 +116,42 @@ const now=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-di
 function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const tm=document.createElement('time');tm.textContent=now();d.appendChild(tm);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 function typing(){const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;document.getElementById('st').textContent='escribiendo…';return d}
 const convo=[];
-async function ai(){
-  const ctl=new AbortController();setTimeout(()=>ctl.abort(),15000);
-  const r=await fetch('/api/fotoprint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msgs:convo}),signal:ctl.signal});
-  if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j.a;
+async function call(extra){
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),20000);
+  const r=await fetch('/api/fotoprint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({msgs:convo},extra||{})),signal:ctl.signal});
+  if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j;
 }
 function rule(text){const n=norm(text);for(const [re,k] of RULES){if(re.test(n))return KB[k]}return null}
+function done(out){document.getElementById('st').textContent='en línea · responde al instante';add(out,'b');convo.push({r:'b',t:out})}
 async function reply(text){
   convo.push({r:'u',t:text});
   const t=typing();let out;
-  try{out=await ai()}catch(e){out=rule(text)||"Dame un segundito que le consulto al equipo y te respondo por acá 🙌"}
-  t.remove();document.getElementById('st').textContent='en línea · responde al instante';
-  add(out,'b');convo.push({r:'b',t:out});
+  try{out=(await call()).a}catch(e){out=rule(text)||"Dame un segundito que le consulto al equipo y te respondo por acá 🙌"}
+  t.remove();done(out);
 }
-document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(!v)return;add(v,'u');q.value='';reply(v)};
+const q2=document.getElementById('q'),sb=document.getElementById('sb'),rec=document.getElementById('rec'),rt=document.getElementById('rt');
+function icon(){sb.textContent=(q2.value.trim()||mr)?'➤':'🎤'}
+q2.addEventListener('input',icon);
+let mr=null,chunks=[],t0=0,tick=null,cancel=false;
+async function startRec(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){add('Tu navegador no deja grabar audio acá. Probá desde Chrome.','b');return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){add('Necesito permiso de micrófono para mandar audios 🎤','b');return}
+  chunks=[];cancel=false;mr=new MediaRecorder(st);
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(tick);rec.classList.remove('on');const secs=Math.round((Date.now()-t0)/1000);const mime=mr.mimeType||'audio/webm';mr=null;icon();if(!cancel&&chunks.length)sendAudio(new Blob(chunks,{type:mime}),secs)};
+  mr.start();t0=Date.now();rec.classList.add('on');rt.textContent='0:00';icon();
+  tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);rt.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=60)mr&&mr.stop()},250);
+}
+document.getElementById('rc').onclick=()=>{cancel=true;mr&&mr.stop()};
+async function sendAudio(blob,secs){
+  const d=add('','u');const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(blob);d.insertBefore(au,d.firstChild);
+  const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+  const t=typing();let out;
+  try{const j=await call({audio:{mime:blob.type,b64}});out=j.a;const tr=j.tr||'(audio)';const sp=document.createElement('span');sp.className='tr';sp.textContent='🎤 '+tr;d.insertBefore(sp,d.lastChild);convo.push({r:'u',t:'[audio] '+tr})}
+  catch(e){out='No pude escuchar bien el audio 🙈 ¿Me lo escribís o lo mandás de nuevo?'}
+  t.remove();done(out);
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();if(mr){mr.stop();return}const v=q2.value.trim();if(!v){startRec();return}add(v,'u');q2.value='';icon();reply(v)};
 const CH=["Hola","¿Cuánto salen 10 fotos 10x15?","¿Qué horario tienen?","¿Hacen fotos carnet?","¿Cómo les mando las fotos?","¿Dónde están?","Quiero hablar con una persona"];
 const cbox=document.getElementById('chips');
 CH.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{add(c,'u');reply(c)};cbox.appendChild(b)});
