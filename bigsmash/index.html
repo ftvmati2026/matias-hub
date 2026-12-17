@@ -53,7 +53,9 @@
       .x-js .x-card { opacity: 0; transform: translateY(12px); transition: opacity 320ms var(--x-ease), transform 320ms var(--x-ease); }
       .x-js .x-card.in { opacity: 1; transform: none; }
       .x-card__top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-      .x-ph { display: block; width: calc(100% + 32px); margin: -16px -16px 12px; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--r-m) var(--r-m) 0 0; background: #111; }
+      .x-phw { position: relative; margin: -16px -16px 12px; }
+      .x-wm { position: absolute; top: 8px; left: 8px; height: 34px; width: auto; padding: 5px 7px; background: rgba(0,0,0,.72); border-radius: 8px; }
+      .x-ph { display: block; width: 100%; margin: 0; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--r-m) var(--r-m) 0 0; background: #111; }
       .x-card { overflow: hidden; }
       .x-card h3 { font: 700 19px/1.2 var(--x-serif); }
       .x-tag { font: 600 12px/1 var(--sans); letter-spacing: .03em; text-transform: uppercase; color: var(--x-red); background: #3a2f12; padding: 5px 8px; border-radius: var(--r-pill); }
@@ -138,6 +140,11 @@
       .x-logo { height: 48px; width: auto; display: block; }
       .x-head { display: flex; align-items: center; gap: 12px; padding-top: 0; }
       .x-head p { margin-top: 0; }
+      .mx-cred { margin: 22px auto 0; max-width: 420px; background: #fbf6ec; border-radius: 16px; padding: 16px; text-align: center; color: #2a2a2a; }
+      .mx-cred img { width: 100%; max-width: 260px; height: auto; border-radius: 10px; display: block; margin: 0 auto 10px; }
+      .mx-t { font: 500 15px/1.4 var(--sans); margin: 0; }
+      .mx-c { font: 14px/1.6 var(--sans); margin: 6px 0 0; }
+      .mx-c a { color: #2a2a2a; text-decoration: underline; }
 </style>
   </head>
   <body class="x-body">
@@ -150,8 +157,8 @@
       </header>
       <main class="main">
         <section class="x-hero" aria-label="Portada">
-          <img src="bigsmash-hero.jpg" alt="Burger Crispy Onion con cheddar y panceta" width="922" height="615" fetchpriority="high" />
-          <div class="x-hero__copy"><img src="logo.png" alt="" style="height:78px;width:auto;display:block;margin-bottom:10px" /><h2>Tu smash burger, pedida directo.</h2></div>
+          <img class="x-wm" src="logo.png" alt="" style="z-index:2;top:10px;left:10px" /><img src="bigsmash-hero.jpg" alt="Burger Crispy Onion con cheddar y panceta" width="922" height="615" fetchpriority="high" />
+          <div class="x-hero__copy"><h2>Tu smash burger, pedida directo.</h2></div>
         </section>
         <div class="x-chips">
           <span class="x-chip">Todos los días 20 a 00 · Vie y Sáb también 12 a 15</span>
@@ -164,7 +171,13 @@
       <footer class="x-foot">
         <p>Carta demo hecha por MatIAS Soluciones Inteligentes · Precios tomados de su carta pública</p>
         <span class="x-badge">DEMO – esta muestra no envía pedidos</span>
-      </footer>
+      
+      <section class="mx-cred" aria-label="Hecho por MatIAS">
+        <img src="matias-logo.jpg" alt="MatIAS Soluciones Inteligentes" width="600" height="347" loading="lazy" />
+        <p class="mx-t">Sistema hecho por <b>MatIAS Soluciones Inteligentes</b></p>
+        <p class="mx-c"><a href="https://wa.me/5492615592708">WhatsApp +54 9 261 559-2708</a><br /><a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a></p>
+      </section>
+</footer>
     </div>
 
     <button class="x-bar" id="bar" type="button" aria-haspopup="dialog" aria-controls="sheet">
@@ -279,7 +292,7 @@
           tabsH += '<button class="x-tab" role="tab" aria-selected="' + (ci ? "false" : "true") + '" data-target="' + c.id + '">' + c.t + "</button>";
           var h = '<section class="x-sec" id="' + c.id + '"><h2>' + c.t + "</h2>" + (c.help ? '<p class="x-help">' + c.help + "</p>" : '<p class="x-help"></p>') + '<div class="x-list">';
           c.items.forEach(function (f) {
-            h += '<article class="x-card">' + (f.img ? '<img class="x-ph" src="' + f.img + '" alt="' + esc(f.n) + '" loading="lazy" width="640" height="400" />' : "") + '<div class="x-card__top"><h3>' + f.n + "</h3>" + (f.tag ? '<span class="x-tag">' + f.tag + "</span>" : "") + "</div>" + (f.d ? '<p class="x-desc">' + f.d + "</p>" : "") + '<div class="x-opts">';
+            h += '<article class="x-card">' + (f.img ? '<div class="x-phw"><img class="x-ph" src="' + f.img + '" alt="' + esc(f.n) + '" loading="lazy" width="640" height="400" /><img class="x-wm" src="logo.png" alt="" /></div>' : "") + '<div class="x-card__top"><h3>' + f.n + "</h3>" + (f.tag ? '<span class="x-tag">' + f.tag + "</span>" : "") + "</div>" + (f.d ? '<p class="x-desc">' + f.d + "</p>" : "") + '<div class="x-opts">';
             f.o.forEach(function (op, i) {
               var k = f.id + "-" + i, label = (f.o.length > 1 ? f.n + " " + op[0].toLowerCase() : f.n);
               items[k] = { label: label, price: op[1] }; order.push(k);
