@@ -31,7 +31,9 @@
       .x-head h1 { font: 700 21px/1.1 var(--x-serif); color: var(--x-red); transform-origin: left center; transition: transform 200ms var(--x-ease); }
       .x-head p { font: var(--type-small); color: var(--x-ink-2); margin-top: 3px; transition: opacity 160ms var(--x-ease); }
       .x-head.is-compact { transform: translateY(-22px); }
-      .x-head.is-compact h1 { transform: translateY(15px) scale(.9); }
+      .x-head.is-compact h1 { transform: translateY(20px); }
+      .x-logo { transition: height 200ms var(--x-ease); }
+      .x-head.is-compact .x-logo { height: 30px; }
       .x-head.is-compact p { opacity: 0; }
       .x-hero { position: relative; margin-top: 14px; border-radius: var(--r-l); overflow: hidden; background: #2a1a10; aspect-ratio: 16 / 9; min-height: 190px; }
       .x-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
@@ -194,7 +196,7 @@
         <div id="secs"></div>
       </main>
       <footer class="x-foot">
-        <p>Carta demo hecha por MatIAS Soluciones Inteligentes · Precios tomados de su carta pública</p>
+        <p>Carta demo hecha por MatIAS Soluciones Inteligentes · Productos y precios ilustrativos</p>
         <span class="x-badge">DEMO – esta muestra no envía pedidos</span>
       
       <section class="mx-cred" aria-label="Hecho por MatIAS">
@@ -258,7 +260,7 @@
 <div id="wa-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wa-title">
   <div class="wa-card">
     <h3 id="wa-title">Así te llega el pedido a tu WhatsApp</h3>
-    <p>Esto es lo que vería Francisca en su celular: el pedido completo, con el total, la dirección y cómo paga. Solo queda confirmar y a cocinar.</p>
+    <p>Esto es lo que vería Francisca en su celular: el pedido completo, con el total, los datos de entrega y cómo paga. Solo queda confirmar y a cocinar.</p>
     <div class="wa-phone">
       <div class="wa-top"><div class="wa-av">F</div><div><b>Nuevo cliente</b><small>en línea</small></div></div>
       <div class="wa-chat">
