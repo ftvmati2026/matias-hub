@@ -135,6 +135,9 @@
       .wa-note { font: 13px/1.4 var(--sans); color: var(--x-ink-2); margin-top: 12px; }
       #wa-close { margin-top: 14px; width: 100%; min-height: 48px; border: 0; border-radius: 999px; background: var(--x-red); color: #111; font: 600 16px var(--sans); cursor: pointer; }
       @media (prefers-reduced-motion: reduce) { #wa-modal, .wa-card { transition: none; } }
+      .x-logo { height: 48px; width: auto; display: block; }
+      .x-head { display: flex; align-items: center; gap: 12px; padding-top: 0; }
+      .x-head p { margin-top: 0; }
 </style>
   </head>
   <body class="x-body">
@@ -142,13 +145,13 @@
 <div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:9998;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="transform:rotate(-28deg);font:800 15vw/1 system-ui,sans-serif;color:rgba(245,179,36,.06);white-space:nowrap">MUESTRA</span></div>
     <div class="page" id="top">
       <header class="x-head" id="head">
-        <h1>BIG SMASH BURGERS</h1>
+        <h1><img src="logo.png" alt="Big Smash Burgers" class="x-logo" /></h1>
         <p>Las Cañas · Adolfo Calle 1815</p>
       </header>
       <main class="main">
         <section class="x-hero" aria-label="Portada">
           <img src="bigsmash-hero.jpg" alt="Burger Crispy Onion con cheddar y panceta" width="922" height="615" fetchpriority="high" />
-          <div class="x-hero__copy"><h2>Tu smash burger, pedida directo.</h2></div>
+          <div class="x-hero__copy"><img src="logo.png" alt="" style="height:78px;width:auto;display:block;margin-bottom:10px" /><h2>Tu smash burger, pedida directo.</h2></div>
         </section>
         <div class="x-chips">
           <span class="x-chip">Todos los días 20 a 00 · Vie y Sáb también 12 a 15</span>
