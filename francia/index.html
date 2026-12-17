@@ -234,7 +234,7 @@
         </div>
         <div id="box-retiro" hidden>
           <div class="x-field"><label class="x-lab" for="hora">Horario de retiro</label>
-            <select id="hora"><option>Lo antes posible</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select>
+            <select id="hora"></select>
           </div>
         </div>
         <fieldset class="x-fs" id="f-pago">
@@ -373,6 +373,28 @@
         scrim.addEventListener("click", closeSheet);
         document.getElementById("close").addEventListener("click", closeSheet);
         document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (pm.classList.contains("open")) closeProd(); else if (sheet.classList.contains("open")) closeSheet(); });
+
+
+        // Horarios de retiro según el horario de atención del local
+        (function () {
+          var HOURS = {0:[["11:00","14:30"]],1:[],2:[["11:30","14:30"],["20:00","22:30"]],3:[["11:30","14:30"],["20:00","22:30"]],4:[["11:30","14:30"],["20:00","22:30"]],5:[["11:30","14:30"],["20:00","22:30"]],6:[["11:30","15:00"],["20:00","22:30"]]};
+          var DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+          function mins(t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }
+          function fmt(m) { m = m % 1440; return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2); }
+          var now = new Date(), nowM = now.getHours() * 60 + now.getMinutes(), opts = [], openNow = false;
+          (HOURS[now.getDay()] || []).forEach(function (r) { if (nowM >= mins(r[0]) && nowM < mins(r[1]) - 15) openNow = true; });
+          if (openNow) opts.push("Lo antes posible");
+          for (var d = 0; d < 7 && opts.length < 2; d++) {
+            var day = (now.getDay() + d) % 7, pre = d === 0 ? "Hoy " : d === 1 ? "Mañana " : DIAS[day] + " ";
+            (HOURS[day] || []).forEach(function (r) {
+              for (var m = Math.ceil((mins(r[0]) + 30) / 30) * 30; m <= mins(r[1]) - 15; m += 30) {
+                if (d === 0 && m < nowM + 30) continue;
+                opts.push(pre + fmt(m));
+              }
+            });
+          }
+          document.getElementById("hora").innerHTML = opts.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+        })();
 
         // Form
         var form = document.getElementById("form");
