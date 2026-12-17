@@ -30,7 +30,7 @@
         background: var(--x-cream); border-bottom: 1px solid var(--x-line); transition: transform 200ms var(--x-ease); will-change: transform; }
       .x-head h1 { font: 700 21px/1.1 var(--x-serif); color: var(--x-red); transform-origin: left center; transition: transform 200ms var(--x-ease); }
       .x-head p { font: var(--type-small); color: var(--x-ink-2); margin-top: 3px; transition: opacity 160ms var(--x-ease); }
-      .x-head.is-compact { transform: translateY(-22px); }
+      .x-head.is-compact { transform: translateY(-100%); }
       .x-head.is-compact h1 { transform: translateY(20px); }
       .x-logo { transition: height 200ms var(--x-ease); }
       .x-head.is-compact .x-logo { height: 30px; }
@@ -43,7 +43,7 @@
       .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
       .x-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--x-soft); border: 1px solid var(--x-line); font: var(--type-small); color: var(--x-ink); }
       .x-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--x-red); }
-      .x-tabs { position: sticky; top: 38px; z-index: 15; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 16px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter); background: var(--x-cream); border-bottom: 1px solid var(--x-line); }
+      .x-tabs { position: sticky; top: 0; z-index: 15; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 16px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter); background: var(--x-cream); border-bottom: 1px solid var(--x-line); }
       .x-tab { flex: 1 0 auto; padding: 0 14px; min-height: var(--tap); border-radius: var(--r-pill); border: 1px solid var(--x-line); background: var(--x-card); color: var(--x-ink); font: 600 15px var(--sans); cursor: pointer; transition: transform 140ms var(--x-ease); }
       .x-tab:active { transform: scale(.97); }
       .x-tab[aria-selected="true"] { background: var(--x-red); border-color: var(--x-red); color: #fff; }
