@@ -2,8 +2,8 @@
 <html lang="es-AR">
   <head>
 <meta property="og:title" content="Rotisería Francia · Pedí online">
-<meta property="og:description" content="Empanadas y pasteles de la Francia. Armá tu pedido y envialo por WhatsApp.">
-<meta property="og:image" content="https://matias-hub-one.vercel.app/francia/francia-hero.jpg">
+<meta property="og:description" content="Empanadas y pasteles de Rotisería Francia. Armá tu pedido y envialo por WhatsApp.">
+<meta property="og:image" content="https://matias-hub-one.vercel.app/francia/francia-hero2.jpg">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#FBF4E8" />
@@ -20,7 +20,7 @@
       :root { color-scheme: light; }
       body.x-body {
         --x-cream: #fbf4e8; --x-card: #fffdf8; --x-red: #b0402c; --x-red-d: #8f3020;
-        --x-ink: #3a2418; --x-ink-2: #6b5040; --x-line: #e7d7c0; --x-soft: #f4e7d3;
+        --x-ink: #13294b; --x-ink-2: #5d6578; --x-line: #e7d7c0; --x-soft: #f4e7d3;
         --x-ease: cubic-bezier(.22,1,.36,1); --x-serif: "Fraunces", Georgia, serif;
         background: var(--x-cream); color: var(--x-ink); font-family: var(--sans);
         padding-bottom: 96px;
@@ -33,16 +33,16 @@
       .x-head.is-compact { transform: translateY(-22px); }
       .x-head.is-compact h1 { transform: translateY(15px) scale(.9); }
       .x-head.is-compact p { opacity: 0; }
-      .x-hero { position: relative; margin-top: 14px; border-radius: var(--r-l); overflow: hidden; background: #2a1a10; aspect-ratio: 16 / 11; min-height: 230px; }
+      .x-hero { position: relative; margin-top: 14px; border-radius: var(--r-l); overflow: hidden; background: #2a1a10; aspect-ratio: 16 / 9; min-height: 190px; }
       .x-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
-      .x-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,17,9,.88) 0%, rgba(30,17,9,.55) 45%, rgba(30,17,9,0) 75%); }
-      .x-hero__copy { position: absolute; z-index: 1; left: 18px; bottom: 18px; right: 30%; color: #fff8ee; }
-      .x-hero__copy h2 { font: 700 clamp(24px, 7vw, 34px)/1.08 var(--x-serif); }
+      .x-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19,25,40,.85) 0%, rgba(19,25,40,.5) 45%, rgba(19,25,40,0) 75%); }
+      .x-hero__copy { position: absolute; z-index: 1; left: 16px; bottom: 14px; right: 35%; color: #fff8ee; }
+      .x-hero__copy h2 { font: 700 clamp(20px, 6vw, 30px)/1.1 var(--x-serif); }
       .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
       .x-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--x-soft); border: 1px solid var(--x-line); font: var(--type-small); color: var(--x-ink); }
       .x-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--x-red); }
-      .x-tabs { position: sticky; top: 38px; z-index: 15; display: flex; gap: 8px; margin: 16px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter); background: var(--x-cream); border-bottom: 1px solid var(--x-line); }
-      .x-tab { flex: 1; min-height: var(--tap); border-radius: var(--r-pill); border: 1px solid var(--x-line); background: var(--x-card); color: var(--x-ink); font: 600 15px var(--sans); cursor: pointer; transition: transform 140ms var(--x-ease); }
+      .x-tabs { position: sticky; top: 38px; z-index: 15; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 16px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter); background: var(--x-cream); border-bottom: 1px solid var(--x-line); }
+      .x-tab { flex: 1 0 auto; padding: 0 14px; min-height: var(--tap); border-radius: var(--r-pill); border: 1px solid var(--x-line); background: var(--x-card); color: var(--x-ink); font: 600 15px var(--sans); cursor: pointer; transition: transform 140ms var(--x-ease); }
       .x-tab:active { transform: scale(.97); }
       .x-tab[aria-selected="true"] { background: var(--x-red); border-color: var(--x-red); color: #fff; }
       .x-sec { scroll-margin-top: 104px; padding-top: 22px; }
@@ -53,6 +53,10 @@
       .x-js .x-card { opacity: 0; transform: translateY(12px); transition: opacity 320ms var(--x-ease), transform 320ms var(--x-ease); }
       .x-js .x-card.in { opacity: 1; transform: none; }
       .x-card__top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .x-phw { position: relative; margin: -16px -16px 12px; }
+      .x-wm { position: absolute; top: 8px; left: 8px; height: 34px; width: auto; padding: 5px 7px; background: rgba(19,41,75,.82); border-radius: 8px; }
+      .x-ph { display: block; width: 100%; margin: 0; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--r-m) var(--r-m) 0 0; background: #111; }
+      .x-card { overflow: hidden; }
       .x-card h3 { font: 700 19px/1.2 var(--x-serif); }
       .x-tag { font: 600 12px/1 var(--sans); letter-spacing: .03em; text-transform: uppercase; color: var(--x-red); background: #f7e1d6; padding: 5px 8px; border-radius: var(--r-pill); }
       .x-desc { font: var(--type-small); color: var(--x-ink-2); margin-top: 4px; }
@@ -69,7 +73,7 @@
       .x-step output { min-width: 26px; text-align: center; font: 600 16px var(--sans); }
       .x-bar { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 616px; margin: 0 auto;
         display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: var(--x-red); color: #fff; font: 600 16px var(--sans);
-        box-shadow: 0 8px 24px rgba(90,30,15,.3); cursor: pointer; transform: translateY(140%); transition: transform 300ms var(--x-ease); }
+        box-shadow: 0 8px 24px rgba(0,0,0,.5); cursor: pointer; transform: translateY(140%); transition: transform 300ms var(--x-ease); }
       .x-bar.show { transform: none; }
       .x-bar.bump { animation: x-bump 200ms var(--x-ease); }
       @keyframes x-bump { 50% { transform: scale(1.05); } }
@@ -133,12 +137,39 @@
       .wa-note { font: 13px/1.4 var(--sans); color: var(--x-ink-2); margin-top: 12px; }
       #wa-close { margin-top: 14px; width: 100%; min-height: 48px; border: 0; border-radius: 999px; background: var(--x-red); color: #fff; font: 600 16px var(--sans); cursor: pointer; }
       @media (prefers-reduced-motion: reduce) { #wa-modal, .wa-card { transition: none; } }
+      .x-logo { height: 30px; width: auto; display: block; }
+      .x-head { display: flex; align-items: center; gap: 12px; padding-top: 0; }
+      .x-head p { margin-top: 0; }
       .mx-cred { margin: 20px auto 0; text-align: center; color: var(--x-ink-2); }
       .mx-av { display: block; width: 96px; height: 96px; margin: 0 auto 10px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #00e5ff, #b44cff, #ff3d8b, #ffb300); }
       .mx-av img { width: 100%; height: 100%; border-radius: 50%; background: #0d0d14; object-fit: contain; padding: 10px; box-sizing: border-box; display: block; }
       .mx-t { font: 500 14px/1.4 var(--sans); margin: 0; color: var(--x-ink); }
       .mx-c { font: 13px/1.6 var(--sans); margin: 4px 0 0; }
       .mx-c a { color: inherit; text-decoration: underline; }
+      .x-sec { padding-top: 18px; }
+      .x-sec__hd { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .x-sec__hd h2 { font-size: 22px; }
+      .x-sec__hd .x-help { margin: 0; }
+      .x-rail { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 10px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .x-rail::-webkit-scrollbar { display: none; }
+      .x-tile { flex: 0 0 42%; max-width: 190px; scroll-snap-align: start; text-align: left; background: var(--x-card); border: 1px solid var(--x-line); border-radius: 14px; padding: 0 0 10px; color: var(--x-ink); cursor: pointer; overflow: hidden; transition: transform 140ms var(--x-ease); }
+      .x-tile:active { transform: scale(.97); }
+      .x-tile__ph { position: relative; display: block; aspect-ratio: 4/3; background: #111; }
+      .x-tile__ph > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-tile .x-wm { height: 22px; padding: 3px 5px; top: 6px; left: 6px; border-radius: 6px; }
+      .x-tile__q { position: absolute; right: 6px; bottom: 6px; min-width: 26px; height: 26px; border-radius: 13px; background: var(--x-red); color: #fff; font: 700 14px/26px var(--sans); text-align: center; display: none; }
+      .x-tile__q.on { display: block; }
+      .x-tile__n { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; font: 600 14px/1.25 var(--sans); padding: 8px 10px 0; }
+      .x-tile__p { display: block; font: 600 13px var(--sans); color: var(--x-red); padding: 3px 10px 0; }
+      .x-pm { position: fixed; z-index: 48; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; max-height: 94dvh; overflow-y: auto; background: var(--x-cream); border-radius: 20px 20px 0 0; transform: translateY(105%); visibility: hidden; transition: transform 320ms var(--x-ease); }
+      .x-pm.open { transform: none; visibility: visible; }
+      .x-pm__ph { position: relative; aspect-ratio: 4/3; background: #111; border-radius: 20px 20px 0 0; overflow: hidden; }
+      .x-pm__ph > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-pm .x-wm { height: 34px; top: 12px; left: 12px; }
+      .x-pm__x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; font: 400 24px/1 var(--sans); cursor: pointer; }
+      .x-pm__b { padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); }
+      .x-pm__b h3 { font: 700 22px/1.2 var(--x-serif); }
+      .x-pm__ok { width: 100%; margin-top: 14px; min-height: 50px; border: 0; border-radius: 999px; background: var(--x-red); color: #fff; font: 600 16px var(--sans); cursor: pointer; }
 </style>
   </head>
   <body class="x-body">
@@ -146,35 +177,23 @@
 <div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:9998;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="transform:rotate(-28deg);font:800 15vw/1 system-ui,sans-serif;color:rgba(120,40,20,.07);white-space:nowrap">MUESTRA</span></div>
     <div class="page" id="top">
       <header class="x-head" id="head">
-        <h1>Rotisería Francia</h1>
+        <h1><img src="logo.png" alt="Rotisería Francia" class="x-logo" /></h1>
         <p>Guaymallén · Pedro Vargas 2930</p>
       </header>
       <main class="main">
         <section class="x-hero" aria-label="Portada">
-          <img src="francia-hero.jpg" alt="Una docena de empanadas horneadas sobre una tabla de madera" width="1100" height="614" fetchpriority="high" />
+          <img src="francia-hero2.jpg" alt="Empanadas horneadas de Rotisería Francia sobre una tabla" width="1080" height="850" fetchpriority="high" />
           <div class="x-hero__copy"><h2>Las empanadas de la Francia, ahora pedís directo.</h2></div>
         </section>
         <div class="x-chips">
           <span class="x-chip">Mar a Sáb 11:30–14:30 y 20–22:30 · Dom 11–14:30 · Lunes cerrado</span>
           <span class="x-chip">Delivery y retiro en el local</span>
         </div>
-        <nav class="x-tabs" role="tablist" aria-label="Categorías">
-          <button class="x-tab" role="tab" aria-selected="true" data-target="empanadas">Empanadas</button>
-          <button class="x-tab" role="tab" aria-selected="false" data-target="pasteles">Pasteles</button>
-        </nav>
-        <section class="x-sec" id="empanadas">
-          <h2>Empanadas</h2>
-          <p class="x-help">¿Docena surtida? Elegí por unidad y combiná sabores.</p>
-          <div class="x-list" id="list-emp"></div>
-        </section>
-        <section class="x-sec" id="pasteles">
-          <h2>Pasteles</h2>
-          <p class="x-help">Pasteles de 20 cm · $16.000 cada uno.</p>
-          <div class="x-list" id="list-pas"></div>
-        </section>
+        <nav class="x-tabs" role="tablist" aria-label="Categorías" id="tabs"></nav>
+        <div id="secs"></div>
       </main>
       <footer class="x-foot">
-        <p>Carta demo hecha por MatIAS Soluciones Inteligentes · Precios tomados de su carta pública (dic 2026)</p>
+        <p>Carta demo hecha por MatIAS Soluciones Inteligentes · Precios tomados de su carta pública</p>
         <span class="x-badge">DEMO – esta muestra no envía pedidos</span>
       
       <section class="mx-cred" aria-label="Hecho por MatIAS">
@@ -185,6 +204,12 @@
 </footer>
     </div>
 
+    <div class="x-scrim" id="pm-scrim" style="z-index:44"></div>
+    <div class="x-pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-n">
+      <div class="x-pm__ph"><img id="pm-img" src="" alt="" /><img class="x-wm" src="logo-w.png" alt="" /><button type="button" class="x-pm__x" id="pm-x" aria-label="Cerrar">×</button></div>
+      <div class="x-pm__b"><h3 id="pm-n"></h3><p class="x-desc" id="pm-d"></p><div class="x-opts" id="pm-opts"></div>
+      <button type="button" class="x-pm__ok" id="pm-ok">Listo</button></div>
+    </div>
     <button class="x-bar" id="bar" type="button" aria-haspopup="dialog" aria-controls="sheet">
       <span class="x-bar__count" id="bar-count">0</span><span class="x-bar__label" id="bar-label">Ver pedido · $0</span><span aria-hidden="true">↑</span>
     </button>
@@ -205,7 +230,7 @@
         <div class="x-field" id="f-nombre"><label class="x-lab" for="nombre">Nombre</label><input id="nombre" autocomplete="name" /><p class="x-err">Poné tu nombre.</p></div>
         <div id="box-delivery">
           <div class="x-field" id="f-dir"><label class="x-lab" for="dir">Dirección</label><input id="dir" autocomplete="street-address" placeholder="Calle y número" /><p class="x-err">Poné la dirección de entrega.</p></div>
-          <div class="x-field"><label class="x-lab" for="notas">Entre calles / notas</label><input id="notas" placeholder="Ej: entre Bandera de los Andes y Godoy Cruz" /></div>
+          <div class="x-field"><label class="x-lab" for="notas">Entre calles / notas</label><input id="notas" placeholder="Ej: entre calles, casa con rejas negras" /></div>
         </div>
         <div id="box-retiro" hidden>
           <div class="x-field"><label class="x-lab" for="hora">Horario de retiro</label>
@@ -232,7 +257,7 @@
 <div id="wa-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wa-title">
   <div class="wa-card">
     <h3 id="wa-title">Así te llega el pedido a tu WhatsApp</h3>
-    <p>Esto es lo que vería la Francia en su celular: el pedido completo, con el total, la dirección y cómo paga. Solo queda confirmar y a cocinar.</p>
+    <p>Esto es lo que vería Rotisería Francia en su celular: el pedido completo, con el total, la dirección y cómo paga. Solo queda confirmar y a cocinar.</p>
     <div class="wa-phone">
       <div class="wa-top"><div class="wa-av">F</div><div><b>Nuevo cliente</b><small>en línea</small></div></div>
       <div class="wa-chat">
@@ -247,20 +272,25 @@
 <script>
       (function () {
         document.body.classList.add("x-js");
-        var EMP = [
-          { id: "carne", n: "Carne", tag: "Más vendida", d: "Carne molida, cebolla y especias.", p: [2200, 12000, 24000] },
-          { id: "jyq", n: "Jamón y queso", tag: "Más vendida", d: "Jamón cocido, queso y cebolla.", p: [2200, 12000, 24000] },
-          { id: "verdura", n: "Verdura", d: "Acelga, cebolla y queso cremoso.", p: [1900, 11000, 22000] },
-          { id: "humita", n: "Humita", d: "Choclo fresco desgranado, cebolla salteada, morrón, toque de queso y humita cremosa.", p: [2200, 12000, 24000] },
-          { id: "caprese", n: "Caprese", d: "Tomates frescos, albahaca y mezcla de quesos fundidos.", p: [2200, 11000, 22000] },
-          { id: "cyq", n: "Cebolla y queso", d: "Cebollas salteadas con mezcla de quesos fundidos.", p: [2200, 11000, 22000] }
-        ];
-        var SIZES = ["Unidad", "Media docena", "Docena"];
-        var PAS = [
-          { id: "papa", n: "Pastel de papa", d: "Carne molida, cebolla y especias, cubierto con puré de papas." },
-          { id: "camote", n: "Pastel de camote", d: "Cubierto con puré de camote." },
-          { id: "choclo", n: "Pastel de choclo", d: "Relleno de choclo, cebolla, queso y huevo." },
-          { id: "zapallo", n: "Pastel de zapallo", d: "Cubierto con puré de zapallo." }
+        var B = function (id, n, d, img, sizes, tag) { return { id: id, n: n, d: d, img: img, tag: tag, o: sizes }; };
+        var SD = function (a, b, c) { var o = [["Simple", a], ["Doble", b]]; if (c) o.push(["Triple", c]); return o; };
+        var E = function (a, b, c) { return [["Unidad", a], ["Media docena", b], ["Docena", c]]; };
+        var P = [["20 cm", 16000]];
+        var CATS = [
+          { id: "empanadas", t: "Empanadas", help: "Por unidad, media docena o docena.", items: [
+            B("carne", "Carne", "Carne molida, cebolla y especias.", "carne.jpg", E(2200, 12000, 24000), "Más vendida"),
+            B("jyq", "Jamón y queso", "Jamón cocido, queso y cebolla.", "jyq.jpg", E(2200, 12000, 24000), "Más vendida"),
+            B("verdura", "Verdura", "Acelga, cebolla y queso cremoso.", "verdura.jpg", E(1900, 11000, 22000)),
+            B("humita", "Humita", "Choclo fresco, cebolla salteada, morrón y humita cremosa.", "humita.jpg", E(2200, 12000, 24000), "Nueva"),
+            B("caprese", "Caprese", "Tomates frescos, albahaca y mezcla de quesos fundidos.", "caprese.jpg", E(2200, 11000, 22000)),
+            B("cyq", "Cebolla y queso", "Cebollas salteadas con mezcla de quesos fundidos.", "cyq.jpg", E(2200, 11000, 22000))
+          ] },
+          { id: "pasteles", t: "Pasteles", help: "Pasteles de 20 cm.", items: [
+            B("pas-papa", "Pastel de papa", "Carne molida, cebolla y especias, cubierto con puré de papas.", "pas-papa.jpg", P),
+            B("pas-camote", "Pastel de camote", "Cubierto con puré de camote.", "pas-camote.jpg", P),
+            B("pas-choclo", "Pastel de choclo", "Relleno de choclo, cebolla, queso y huevo.", "pas-choclo.jpg", P),
+            B("pas-zapallo", "Pastel de zapallo", "Cubierto con puré de zapallo.", "pas-zapallo.jpg", P)
+          ] }
         ];
         var items = {}, order = [], cart = {};
         function money(n) { return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
@@ -268,25 +298,41 @@
         function stepper(key, label) {
           return '<span class="x-step"><button type="button" data-k="' + key + '" data-d="-1" aria-label="Quitar ' + esc(label) + '" disabled>−</button><output data-q="' + key + '">0</output><button type="button" class="plus" data-k="' + key + '" data-d="1" aria-label="Agregar ' + esc(label) + '">+</button></span>';
         }
-        var h = "";
-        EMP.forEach(function (f) {
-          h += '<article class="x-card"><div class="x-card__top"><h3>' + f.n + "</h3>" + (f.tag ? '<span class="x-tag">' + f.tag + "</span>" : "") + '</div><p class="x-desc">' + f.d + '</p><div class="x-opts">';
-          SIZES.forEach(function (s, i) {
-            var k = f.id + "-" + i, label = s + " de " + f.n;
-            items[k] = { label: label, size: s, flavor: f.n, price: f.p[i] }; order.push(k);
-            h += '<div class="x-opt"><span class="x-opt__name">' + s + "<b>" + money(f.p[i]) + "</b></span>" + stepper(k, label) + "</div>";
+        var tabsH = "", secsH = "", PROD = {};
+        CATS.forEach(function (c, ci) {
+          tabsH += '<button class="x-tab" role="tab" aria-selected="' + (ci ? "false" : "true") + '" data-target="' + c.id + '">' + c.t + "</button>";
+          var h = '<section class="x-sec" id="' + c.id + '"><div class="x-sec__hd"><h2>' + c.t + "</h2>" + (c.help ? '<p class="x-help">' + c.help + "</p>" : "") + '</div><div class="x-rail">';
+          c.items.forEach(function (f) {
+            PROD[f.id] = f; f.keys = [];
+            f.o.forEach(function (op, i) {
+              var k = f.id + "-" + i, label = (f.o.length > 1 ? f.n + " " + op[0].toLowerCase() : f.n);
+              items[k] = { label: label, price: op[1] }; order.push(k); f.keys.push(k);
+            });
+            var th = f.img.replace(".jpg", "-t.jpg");
+            h += '<button type="button" class="x-tile" data-open="' + f.id + '"><span class="x-tile__ph"><img src="' + th + '" alt="' + esc(f.n) + '" loading="lazy" width="480" height="360" /><img class="x-wm" src="logo-w.png" alt="" /><span class="x-tile__q" data-tq="' + f.id + '"></span></span><span class="x-tile__n">' + f.n + '</span><span class="x-tile__p">' + (f.o.length > 1 ? "desde " : "") + money(f.o[0][1]) + "</span></button>";
           });
-          h += "</div></article>";
+          secsH += h + "</div></section>";
         });
-        document.getElementById("list-emp").innerHTML = h;
-        h = "";
-        PAS.forEach(function (f) {
-          var k = "pas-" + f.id;
-          items[k] = { label: f.n, size: "20 cm", flavor: f.n, price: 16000 }; order.push(k);
-          h += '<article class="x-card"><div class="x-card__top"><h3>' + f.n + '</h3></div><p class="x-desc">' + f.d + '</p><div class="x-opts"><div class="x-opt"><span class="x-opt__name">20 cm<b>' + money(16000) + "</b></span>" + stepper(k, f.n) + "</div></div></article>";
-        });
-        document.getElementById("list-pas").innerHTML = h;
+        document.getElementById("tabs").innerHTML = tabsH;
+        document.getElementById("secs").innerHTML = secsH;
 
+        var pm = document.getElementById("pm"), pmScrim = document.getElementById("pm-scrim");
+        function openProd(id) {
+          var f = PROD[id], h = "";
+          document.getElementById("pm-img").src = f.img; document.getElementById("pm-img").alt = f.n;
+          document.getElementById("pm-n").textContent = f.n;
+          document.getElementById("pm-d").textContent = f.d || "";
+          f.o.forEach(function (op, i) { var k = f.keys[i]; h += '<div class="x-opt"><span class="x-opt__name">' + op[0] + "<b>" + money(op[1]) + "</b></span>" + stepper(k, items[k].label) + "</div>"; });
+          document.getElementById("pm-opts").innerHTML = h;
+          f.keys.forEach(function (k) { var q = cart[k] || 0; pm.querySelector('[data-q="' + k + '"]').textContent = q; pm.querySelector('[data-k="' + k + '"][data-d="-1"]').disabled = !q; });
+          pm.classList.add("open"); pmScrim.classList.add("open"); document.body.style.overflow = "hidden";
+        }
+        function closeProd() { pm.classList.remove("open"); pmScrim.classList.remove("open"); document.body.style.overflow = ""; }
+        document.getElementById("pm-ok").addEventListener("click", closeProd);
+        document.getElementById("pm-x").addEventListener("click", closeProd);
+        pmScrim.addEventListener("click", closeProd);
+        document.addEventListener("click", function (e) { var t = e.target.closest("[data-open]"); if (t) openProd(t.getAttribute("data-open")); });
+        function tileQty() { Object.keys(PROD).forEach(function (id) { var n = 0; PROD[id].keys.forEach(function (k) { n += cart[k] || 0; }); var el = document.querySelector('[data-tq="' + id + '"]'); if (el) { el.textContent = n ? n : ""; el.classList.toggle("on", !!n); } }); }
         var bar = document.getElementById("bar");
         function totals() { var c = 0, t = 0; order.forEach(function (k) { if (cart[k]) { c += cart[k]; t += cart[k] * items[k].price; } }); return { c: c, t: t }; }
         function setQty(k, q) {
@@ -294,13 +340,13 @@
           var up = q > (cart[k] || 0);
           if (q) cart[k] = q; else delete cart[k];
           document.querySelectorAll('[data-q="' + k + '"]').forEach(function (o) { o.textContent = q; });
-          document.querySelectorAll('.x-list [data-k="' + k + '"][data-d="-1"]').forEach(function (b) { b.disabled = !q; });
+          document.querySelectorAll('#pm [data-k="' + k + '"][data-d="-1"]').forEach(function (b) { b.disabled = !q; });
           var T = totals();
           document.getElementById("bar-count").textContent = T.c;
           document.getElementById("bar-label").textContent = "Ver pedido · " + money(T.t);
           bar.classList.toggle("show", T.c > 0);
           if (up) { bar.classList.remove("bump"); void bar.offsetWidth; bar.classList.add("bump"); }
-          renderSheet();
+          renderSheet(); tileQty();
         }
         function renderSheet() {
           var T = totals(), h = "";
@@ -326,7 +372,7 @@
         bar.addEventListener("click", openSheet);
         scrim.addEventListener("click", closeSheet);
         document.getElementById("close").addEventListener("click", closeSheet);
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
+        document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (pm.classList.contains("open")) closeProd(); else if (sheet.classList.contains("open")) closeSheet(); });
 
         // Form
         var form = document.getElementById("form");
@@ -391,14 +437,16 @@
         var tabs = document.querySelectorAll(".x-tab");
         function setTab(id) { tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-target") === id ? "true" : "false"); }); }
         tabs.forEach(function (t) { t.addEventListener("click", function () { var id = t.getAttribute("data-target"); setTab(id); document.getElementById(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }); });
-        var pasSec = document.getElementById("pasteles");
+        var tabsBox = document.getElementById("tabs");
         window.addEventListener("scroll", function () {
-          var top = pasSec.getBoundingClientRect().top;
-          setTab(top < window.innerHeight * 0.45 ? "pasteles" : "empanadas");
+          var cur = CATS[0].id;
+          CATS.forEach(function (c) { if (document.getElementById(c.id).getBoundingClientRect().top < window.innerHeight * 0.4) cur = c.id; });
+          setTab(cur);
+          var t = tabsBox.querySelector('[data-target="' + cur + '"]'); if (t) tabsBox.scrollLeft = t.offsetLeft - 16;
         }, { passive: true });
 
         // Card reveal, once
-        var cards = document.querySelectorAll(".x-card");
+        var cards = document.querySelectorAll(".x-card-none");
         if ("IntersectionObserver" in window) {
           var batch = 0, io = new IntersectionObserver(function (es) {
             batch = 0;
