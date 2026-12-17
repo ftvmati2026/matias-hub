@@ -133,11 +133,12 @@
       .wa-note { font: 13px/1.4 var(--sans); color: var(--x-ink-2); margin-top: 12px; }
       #wa-close { margin-top: 14px; width: 100%; min-height: 48px; border: 0; border-radius: 999px; background: var(--x-red); color: #fff; font: 600 16px var(--sans); cursor: pointer; }
       @media (prefers-reduced-motion: reduce) { #wa-modal, .wa-card { transition: none; } }
-      .mx-cred { margin: 22px auto 0; max-width: 420px; background: #fbf6ec; border-radius: 16px; padding: 16px; text-align: center; color: #2a2a2a; }
-      .mx-cred img { width: 100%; max-width: 260px; height: auto; border-radius: 10px; display: block; margin: 0 auto 10px; }
-      .mx-t { font: 500 15px/1.4 var(--sans); margin: 0; }
-      .mx-c { font: 14px/1.6 var(--sans); margin: 6px 0 0; }
-      .mx-c a { color: #2a2a2a; text-decoration: underline; }
+      .mx-cred { margin: 20px auto 0; text-align: center; color: var(--x-ink-2); }
+      .mx-av { display: block; width: 96px; height: 96px; margin: 0 auto 10px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #00e5ff, #b44cff, #ff3d8b, #ffb300); }
+      .mx-av img { width: 100%; height: 100%; border-radius: 50%; background: #0d0d14; object-fit: contain; padding: 10px; box-sizing: border-box; display: block; }
+      .mx-t { font: 500 14px/1.4 var(--sans); margin: 0; color: var(--x-ink); }
+      .mx-c { font: 13px/1.6 var(--sans); margin: 4px 0 0; }
+      .mx-c a { color: inherit; text-decoration: underline; }
 </style>
   </head>
   <body class="x-body">
@@ -177,9 +178,9 @@
         <span class="x-badge">DEMO – esta muestra no envía pedidos</span>
       
       <section class="mx-cred" aria-label="Hecho por MatIAS">
-        <img src="matias-logo.jpg" alt="MatIAS Soluciones Inteligentes" width="600" height="347" loading="lazy" />
+        <span class="mx-av"><img src="matias-logo.png" alt="MatIAS Soluciones Inteligentes" width="480" height="406" loading="lazy" /></span>
         <p class="mx-t">Sistema hecho por <b>MatIAS Soluciones Inteligentes</b></p>
-        <p class="mx-c"><a href="https://wa.me/5492615592708">WhatsApp +54 9 261 559-2708</a><br /><a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a></p>
+        <p class="mx-c"><a href="https://wa.me/5492615592708">WhatsApp +54 9 261 559-2708</a> · <a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a></p>
       </section>
 </footer>
     </div>

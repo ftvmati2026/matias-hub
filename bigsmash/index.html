@@ -33,11 +33,11 @@
       .x-head.is-compact { transform: translateY(-22px); }
       .x-head.is-compact h1 { transform: translateY(15px) scale(.9); }
       .x-head.is-compact p { opacity: 0; }
-      .x-hero { position: relative; margin-top: 14px; border-radius: var(--r-l); overflow: hidden; background: #2a1a10; aspect-ratio: 16 / 11; min-height: 230px; }
+      .x-hero { position: relative; margin-top: 14px; border-radius: var(--r-l); overflow: hidden; background: #2a1a10; aspect-ratio: 16 / 9; min-height: 190px; }
       .x-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
       .x-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.5) 45%, rgba(0,0,0,0) 75%); }
-      .x-hero__copy { position: absolute; z-index: 1; left: 18px; bottom: 18px; right: 30%; color: #fff8ee; }
-      .x-hero__copy h2 { font: 700 clamp(24px, 7vw, 34px)/1.08 var(--x-serif); }
+      .x-hero__copy { position: absolute; z-index: 1; left: 16px; bottom: 14px; right: 35%; color: #fff8ee; }
+      .x-hero__copy h2 { font: 700 clamp(20px, 6vw, 30px)/1.1 var(--x-serif); }
       .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
       .x-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--x-soft); border: 1px solid var(--x-line); font: var(--type-small); color: var(--x-ink); }
       .x-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--x-red); }
@@ -140,11 +140,36 @@
       .x-logo { height: 48px; width: auto; display: block; }
       .x-head { display: flex; align-items: center; gap: 12px; padding-top: 0; }
       .x-head p { margin-top: 0; }
-      .mx-cred { margin: 22px auto 0; max-width: 420px; background: #fbf6ec; border-radius: 16px; padding: 16px; text-align: center; color: #2a2a2a; }
-      .mx-cred img { width: 100%; max-width: 260px; height: auto; border-radius: 10px; display: block; margin: 0 auto 10px; }
-      .mx-t { font: 500 15px/1.4 var(--sans); margin: 0; }
-      .mx-c { font: 14px/1.6 var(--sans); margin: 6px 0 0; }
-      .mx-c a { color: #2a2a2a; text-decoration: underline; }
+      .mx-cred { margin: 20px auto 0; text-align: center; color: var(--x-ink-2); }
+      .mx-av { display: block; width: 96px; height: 96px; margin: 0 auto 10px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #00e5ff, #b44cff, #ff3d8b, #ffb300); }
+      .mx-av img { width: 100%; height: 100%; border-radius: 50%; background: #0d0d14; object-fit: contain; padding: 10px; box-sizing: border-box; display: block; }
+      .mx-t { font: 500 14px/1.4 var(--sans); margin: 0; color: var(--x-ink); }
+      .mx-c { font: 13px/1.6 var(--sans); margin: 4px 0 0; }
+      .mx-c a { color: inherit; text-decoration: underline; }
+      .x-sec { padding-top: 18px; }
+      .x-sec__hd { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .x-sec__hd h2 { font-size: 22px; }
+      .x-sec__hd .x-help { margin: 0; }
+      .x-rail { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 10px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .x-rail::-webkit-scrollbar { display: none; }
+      .x-tile { flex: 0 0 42%; max-width: 190px; scroll-snap-align: start; text-align: left; background: var(--x-card); border: 1px solid var(--x-line); border-radius: 14px; padding: 0 0 10px; color: var(--x-ink); cursor: pointer; overflow: hidden; transition: transform 140ms var(--x-ease); }
+      .x-tile:active { transform: scale(.97); }
+      .x-tile__ph { position: relative; display: block; aspect-ratio: 4/3; background: #111; }
+      .x-tile__ph > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-tile .x-wm { height: 22px; padding: 3px 5px; top: 6px; left: 6px; border-radius: 6px; }
+      .x-tile__q { position: absolute; right: 6px; bottom: 6px; min-width: 26px; height: 26px; border-radius: 13px; background: var(--x-red); color: #111; font: 700 14px/26px var(--sans); text-align: center; display: none; }
+      .x-tile__q.on { display: block; }
+      .x-tile__n { display: block; font: 600 14px/1.25 var(--sans); padding: 8px 10px 0; }
+      .x-tile__p { display: block; font: 600 13px var(--sans); color: var(--x-red); padding: 3px 10px 0; }
+      .x-pm { position: fixed; z-index: 48; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; max-height: 94dvh; overflow-y: auto; background: var(--x-cream); border-radius: 20px 20px 0 0; transform: translateY(105%); visibility: hidden; transition: transform 320ms var(--x-ease); }
+      .x-pm.open { transform: none; visibility: visible; }
+      .x-pm__ph { position: relative; aspect-ratio: 4/3; background: #111; border-radius: 20px 20px 0 0; overflow: hidden; }
+      .x-pm__ph > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-pm .x-wm { height: 34px; top: 12px; left: 12px; }
+      .x-pm__x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; font: 400 24px/1 var(--sans); cursor: pointer; }
+      .x-pm__b { padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); }
+      .x-pm__b h3 { font: 700 22px/1.2 var(--x-serif); }
+      .x-pm__ok { width: 100%; margin-top: 14px; min-height: 50px; border: 0; border-radius: 999px; background: var(--x-red); color: #111; font: 600 16px var(--sans); cursor: pointer; }
 </style>
   </head>
   <body class="x-body">
@@ -157,7 +182,7 @@
       </header>
       <main class="main">
         <section class="x-hero" aria-label="Portada">
-          <img class="x-wm" src="logo.png" alt="" style="z-index:2;top:10px;left:10px" /><img src="bigsmash-hero.jpg" alt="Burger Crispy Onion con cheddar y panceta" width="922" height="615" fetchpriority="high" />
+          <img src="bigsmash-hero.jpg" alt="Burger Crispy Onion con cheddar y panceta" width="922" height="615" fetchpriority="high" />
           <div class="x-hero__copy"><h2>Tu smash burger, pedida directo.</h2></div>
         </section>
         <div class="x-chips">
@@ -173,13 +198,19 @@
         <span class="x-badge">DEMO – esta muestra no envía pedidos</span>
       
       <section class="mx-cred" aria-label="Hecho por MatIAS">
-        <img src="matias-logo.jpg" alt="MatIAS Soluciones Inteligentes" width="600" height="347" loading="lazy" />
+        <span class="mx-av"><img src="matias-logo.png" alt="MatIAS Soluciones Inteligentes" width="480" height="406" loading="lazy" /></span>
         <p class="mx-t">Sistema hecho por <b>MatIAS Soluciones Inteligentes</b></p>
-        <p class="mx-c"><a href="https://wa.me/5492615592708">WhatsApp +54 9 261 559-2708</a><br /><a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a></p>
+        <p class="mx-c"><a href="https://wa.me/5492615592708">WhatsApp +54 9 261 559-2708</a> · <a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a></p>
       </section>
 </footer>
     </div>
 
+    <div class="x-scrim" id="pm-scrim" style="z-index:44"></div>
+    <div class="x-pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-n">
+      <div class="x-pm__ph"><img id="pm-img" src="" alt="" /><img class="x-wm" src="logo.png" alt="" /><button type="button" class="x-pm__x" id="pm-x" aria-label="Cerrar">×</button></div>
+      <div class="x-pm__b"><h3 id="pm-n"></h3><p class="x-desc" id="pm-d"></p><div class="x-opts" id="pm-opts"></div>
+      <button type="button" class="x-pm__ok" id="pm-ok">Listo</button></div>
+    </div>
     <button class="x-bar" id="bar" type="button" aria-haspopup="dialog" aria-controls="sheet">
       <span class="x-bar__count" id="bar-count">0</span><span class="x-bar__label" id="bar-label">Ver pedido · $0</span><span aria-hidden="true">↑</span>
     </button>
@@ -287,24 +318,41 @@
         function stepper(key, label) {
           return '<span class="x-step"><button type="button" data-k="' + key + '" data-d="-1" aria-label="Quitar ' + esc(label) + '" disabled>−</button><output data-q="' + key + '">0</output><button type="button" class="plus" data-k="' + key + '" data-d="1" aria-label="Agregar ' + esc(label) + '">+</button></span>';
         }
-        var tabsH = "", secsH = "";
+        var tabsH = "", secsH = "", PROD = {};
         CATS.forEach(function (c, ci) {
           tabsH += '<button class="x-tab" role="tab" aria-selected="' + (ci ? "false" : "true") + '" data-target="' + c.id + '">' + c.t + "</button>";
-          var h = '<section class="x-sec" id="' + c.id + '"><h2>' + c.t + "</h2>" + (c.help ? '<p class="x-help">' + c.help + "</p>" : '<p class="x-help"></p>') + '<div class="x-list">';
+          var h = '<section class="x-sec" id="' + c.id + '"><div class="x-sec__hd"><h2>' + c.t + "</h2>" + (c.help ? '<p class="x-help">' + c.help + "</p>" : "") + '</div><div class="x-rail">';
           c.items.forEach(function (f) {
-            h += '<article class="x-card">' + (f.img ? '<div class="x-phw"><img class="x-ph" src="' + f.img + '" alt="' + esc(f.n) + '" loading="lazy" width="640" height="400" /><img class="x-wm" src="logo.png" alt="" /></div>' : "") + '<div class="x-card__top"><h3>' + f.n + "</h3>" + (f.tag ? '<span class="x-tag">' + f.tag + "</span>" : "") + "</div>" + (f.d ? '<p class="x-desc">' + f.d + "</p>" : "") + '<div class="x-opts">';
+            PROD[f.id] = f; f.keys = [];
             f.o.forEach(function (op, i) {
               var k = f.id + "-" + i, label = (f.o.length > 1 ? f.n + " " + op[0].toLowerCase() : f.n);
-              items[k] = { label: label, price: op[1] }; order.push(k);
-              h += '<div class="x-opt"><span class="x-opt__name">' + op[0] + "<b>" + money(op[1]) + "</b></span>" + stepper(k, label) + "</div>";
+              items[k] = { label: label, price: op[1] }; order.push(k); f.keys.push(k);
             });
-            h += "</div></article>";
+            var th = f.img.replace(".jpg", "-t.jpg");
+            h += '<button type="button" class="x-tile" data-open="' + f.id + '"><span class="x-tile__ph"><img src="' + th + '" alt="' + esc(f.n) + '" loading="lazy" width="480" height="360" /><img class="x-wm" src="logo.png" alt="" /><span class="x-tile__q" data-tq="' + f.id + '"></span></span><span class="x-tile__n">' + f.n + '</span><span class="x-tile__p">' + (f.o.length > 1 ? "desde " : "") + money(f.o[0][1]) + "</span></button>";
           });
           secsH += h + "</div></section>";
         });
         document.getElementById("tabs").innerHTML = tabsH;
         document.getElementById("secs").innerHTML = secsH;
 
+        var pm = document.getElementById("pm"), pmScrim = document.getElementById("pm-scrim");
+        function openProd(id) {
+          var f = PROD[id], h = "";
+          document.getElementById("pm-img").src = f.img; document.getElementById("pm-img").alt = f.n;
+          document.getElementById("pm-n").textContent = f.n;
+          document.getElementById("pm-d").textContent = f.d || "";
+          f.o.forEach(function (op, i) { var k = f.keys[i]; h += '<div class="x-opt"><span class="x-opt__name">' + op[0] + "<b>" + money(op[1]) + "</b></span>" + stepper(k, items[k].label) + "</div>"; });
+          document.getElementById("pm-opts").innerHTML = h;
+          f.keys.forEach(function (k) { var q = cart[k] || 0; pm.querySelector('[data-q="' + k + '"]').textContent = q; pm.querySelector('[data-k="' + k + '"][data-d="-1"]').disabled = !q; });
+          pm.classList.add("open"); pmScrim.classList.add("open"); document.body.style.overflow = "hidden";
+        }
+        function closeProd() { pm.classList.remove("open"); pmScrim.classList.remove("open"); document.body.style.overflow = ""; }
+        document.getElementById("pm-ok").addEventListener("click", closeProd);
+        document.getElementById("pm-x").addEventListener("click", closeProd);
+        pmScrim.addEventListener("click", closeProd);
+        document.addEventListener("click", function (e) { var t = e.target.closest("[data-open]"); if (t) openProd(t.getAttribute("data-open")); });
+        function tileQty() { Object.keys(PROD).forEach(function (id) { var n = 0; PROD[id].keys.forEach(function (k) { n += cart[k] || 0; }); var el = document.querySelector('[data-tq="' + id + '"]'); if (el) { el.textContent = n ? n : ""; el.classList.toggle("on", !!n); } }); }
         var bar = document.getElementById("bar");
         function totals() { var c = 0, t = 0; order.forEach(function (k) { if (cart[k]) { c += cart[k]; t += cart[k] * items[k].price; } }); return { c: c, t: t }; }
         function setQty(k, q) {
@@ -312,13 +360,13 @@
           var up = q > (cart[k] || 0);
           if (q) cart[k] = q; else delete cart[k];
           document.querySelectorAll('[data-q="' + k + '"]').forEach(function (o) { o.textContent = q; });
-          document.querySelectorAll('.x-list [data-k="' + k + '"][data-d="-1"]').forEach(function (b) { b.disabled = !q; });
+          document.querySelectorAll('#pm [data-k="' + k + '"][data-d="-1"]').forEach(function (b) { b.disabled = !q; });
           var T = totals();
           document.getElementById("bar-count").textContent = T.c;
           document.getElementById("bar-label").textContent = "Ver pedido · " + money(T.t);
           bar.classList.toggle("show", T.c > 0);
           if (up) { bar.classList.remove("bump"); void bar.offsetWidth; bar.classList.add("bump"); }
-          renderSheet();
+          renderSheet(); tileQty();
         }
         function renderSheet() {
           var T = totals(), h = "";
@@ -344,7 +392,7 @@
         bar.addEventListener("click", openSheet);
         scrim.addEventListener("click", closeSheet);
         document.getElementById("close").addEventListener("click", closeSheet);
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
+        document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (pm.classList.contains("open")) closeProd(); else if (sheet.classList.contains("open")) closeSheet(); });
 
         // Form
         var form = document.getElementById("form");
@@ -418,7 +466,7 @@
         }, { passive: true });
 
         // Card reveal, once
-        var cards = document.querySelectorAll(".x-card");
+        var cards = document.querySelectorAll(".x-card-none");
         if ("IntersectionObserver" in window) {
           var batch = 0, io = new IntersectionObserver(function (es) {
             batch = 0;
