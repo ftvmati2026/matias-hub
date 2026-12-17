@@ -159,7 +159,7 @@
       .x-tile .x-wm { height: 22px; padding: 3px 5px; top: 6px; left: 6px; border-radius: 6px; }
       .x-tile__q { position: absolute; right: 6px; bottom: 6px; min-width: 26px; height: 26px; border-radius: 13px; background: var(--x-red); color: #111; font: 700 14px/26px var(--sans); text-align: center; display: none; }
       .x-tile__q.on { display: block; }
-      .x-tile__n { display: block; font: 600 14px/1.25 var(--sans); padding: 8px 10px 0; }
+      .x-tile__n { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; font: 600 14px/1.25 var(--sans); padding: 8px 10px 0; }
       .x-tile__p { display: block; font: 600 13px var(--sans); color: var(--x-red); padding: 3px 10px 0; }
       .x-pm { position: fixed; z-index: 48; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; max-height: 94dvh; overflow-y: auto; background: var(--x-cream); border-radius: 20px 20px 0 0; transform: translateY(105%); visibility: hidden; transition: transform 320ms var(--x-ease); }
       .x-pm.open { transform: none; visibility: visible; }
