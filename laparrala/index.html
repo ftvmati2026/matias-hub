@@ -263,7 +263,7 @@
     <h3 id="wa-title">Así te llega el pedido a tu WhatsApp</h3>
     <p>Esto es lo que vería La Parrala en su celular: el pedido completo, con el total, los datos de entrega y cómo paga. Solo queda confirmar y a cocinar.</p>
     <div class="wa-phone">
-      <div class="wa-top"><div class="wa-av">E</div><div><b>Nuevo cliente</b><small>en línea</small></div></div>
+      <div class="wa-top"><div class="wa-av">P</div><div><b>Nuevo cliente</b><small>en línea</small></div></div>
       <div class="wa-chat">
         <div class="wa-in" id="wa-msg"></div>
         <div class="wa-out">¡Perfecto! Ya lo preparamos 🍝 Sale en 30 minutos.<span class="wa-time" id="wa-reply-time"></span></div>
@@ -446,7 +446,7 @@
           var pago = form.querySelector('input[name="pago"]:checked');
           document.getElementById("seg-pago").classList.toggle("bad", !pago); document.getElementById("err-pago").classList.toggle("on", !pago); if (!pago) fail(document.getElementById("f-pago"));
           if (!ok) { first.scrollIntoView({ block: "center" }); var inp = first.querySelector && first.querySelector("input"); if (inp) inp.focus({ preventScroll: true }); return; }
-          var L = ["🍽️ *Nuevo pedido – La Parrala*"];
+          var L = ["🍝 *Nuevo pedido – La Parrala*"];
           order.forEach(function (k) { if (cart[k]) L.push("• " + cart[k] + "x " + items[k].label + " – " + money(cart[k] * items[k].price)); });
           L.push("*Total: " + money(T.t) + "*");
           if (isDel) L.push("🛵 Envío en moto (costo de envío a confirmar) – Dirección: " + val("dir") + (val("notas") ? " (Notas: " + val("notas") + ")" : ""));
