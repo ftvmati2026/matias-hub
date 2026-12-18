@@ -226,12 +226,13 @@
         <fieldset class="x-fs">
           <legend>¿Cómo lo querés?</legend>
           <div class="x-seg">
-            <label><input type="radio" name="modo" value="delivery" checked /><span>Delivery</span></label>
+            <label><input type="radio" name="modo" value="delivery" checked /><span>Envío a domicilio</span></label>
             <label><input type="radio" name="modo" value="retiro" /><span>Retiro en el local</span></label>
           </div>
         </fieldset>
         <div class="x-field" id="f-nombre"><label class="x-lab" for="nombre">Nombre</label><input id="nombre" autocomplete="name" /><p class="x-err">Poné tu nombre.</p></div>
         <div id="box-delivery">
+          <p class="x-envio" style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--x-soft);font:500 13.5px/1.4 var(--sans);color:var(--x-ink)">🛵 Te lo llevamos en moto (cadete o Uber Envíos). El costo del envío depende de la distancia, lo paga el cliente y se confirma por WhatsApp.</p>
           <div class="x-field" id="f-dir"><label class="x-lab" for="dir">Dirección</label><input id="dir" autocomplete="street-address" placeholder="Calle y número" /><p class="x-err">Poné la dirección de entrega.</p></div>
           <div class="x-field"><label class="x-lab" for="notas">Entre calles / notas</label><input id="notas" placeholder="Ej: entre calles, casa con rejas negras" /></div>
         </div>
@@ -445,7 +446,7 @@
           var L = ["🥪 *Nuevo pedido – Proal Dorrego*"];
           order.forEach(function (k) { if (cart[k]) L.push("• " + cart[k] + "x " + items[k].label + " – " + money(cart[k] * items[k].price)); });
           L.push("*Total: " + money(T.t) + "*");
-          if (isDel) L.push("📦 Delivery – Dirección: " + val("dir") + (val("notas") ? " (Notas: " + val("notas") + ")" : ""));
+          if (isDel) L.push("🛵 Envío en moto (costo de envío a confirmar) – Dirección: " + val("dir") + (val("notas") ? " (Notas: " + val("notas") + ")" : ""));
           else L.push("🏪 Retiro en el local – Horario: " + document.getElementById("hora").value);
           L.push("👤 Nombre: " + val("nombre"));
           L.push("💳 Pago: " + pago.value);
