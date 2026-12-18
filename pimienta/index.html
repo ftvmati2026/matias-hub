@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+<meta property="og:title" content="Rotisería Pimienta Negra · Pedí online">
+<meta property="og:description" content="Lomos, pizzas, hamburguesas y empanadas de Pimienta Negra. Armá tu pedido y envialo por WhatsApp.">
+<meta property="og:image" content="https://matias-hub-one.vercel.app/pimienta/hero.jpg">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F3EC" />
+    <title>Rotisería Pimienta Negra · Carta digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root { color-scheme: light; }
+      body.x-body {
+        --x-cream: #f7f3ec; --x-card: #fffdf9; --x-red: #c4323b; --x-red-d: #9e2530;
+        --x-ink: #1f1f1f; --x-ink-2: #666059; --x-line: #e7dfd3; --x-soft: #efe8dc;
+        --x-ease: cubic-bezier(.22,1,.36,1); --x-serif: "Fraunces", Georgia, serif;
+        background: var(--x-cream); color: var(--x-ink); font-family: var(--sans);
+        padding-bottom: 130px;
+      }
+      .x-body .page { padding-top: 0; gap: 0; max-width: 640px; }
+      .x-head { position: sticky; top: 0; z-index: 20; height: 60px; margin-inline: calc(-1 * var(--gutter)); padding: 10px var(--gutter) 0;
+        background: var(--x-cream); border-bottom: 1px solid var(--x-line); transition: transform 200ms var(--x-ease); will-change: transform; }
+      .x-head h1 { font: 700 21px/1.1 var(--x-serif); color: var(--x-red); transform-origin: left center; transition: transform 200ms var(--x-ease); }
+      .x-head p { font: var(--type-small); color: var(--x-ink-2); margin-top: 3px; transition: opacity 160ms var(--x-ease); }
+      .x-head.is-compact { transform: translateY(-100%); }
+      .x-head.is-compact h1 { transform: translateY(20px); }
+      .x-logo { transition: height 200ms var(--x-ease); }
+      .x-head.is-compact .x-logo { height: 30px; }
+      .x-head.is-compact p { opacity: 0; }
+      .x-hero { position: relative; margin-top: 14px; border-radius: var(--r-l); overflow: hidden; background: #2a1a10; aspect-ratio: 16 / 9; min-height: 190px; }
+      .x-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+      .x-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19,25,40,.85) 0%, rgba(19,25,40,.5) 45%, rgba(19,25,40,0) 75%); }
+      .x-hero__copy { position: absolute; z-index: 1; left: 16px; bottom: 14px; right: 35%; color: #fff8ee; }
+      .x-hero__copy h2 { font: 700 clamp(20px, 6vw, 30px)/1.1 var(--x-serif); }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .x-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--x-soft); border: 1px solid var(--x-line); font: var(--type-small); color: var(--x-ink); }
+      .x-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--x-red); }
+      .x-tabs { position: sticky; top: 0; z-index: 15; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 16px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter); background: var(--x-cream); border-bottom: 1px solid var(--x-line); }
+      .x-tab { flex: 1 0 auto; padding: 0 14px; min-height: var(--tap); border-radius: var(--r-pill); border: 1px solid var(--x-line); background: var(--x-card); color: var(--x-ink); font: 600 15px var(--sans); cursor: pointer; transition: transform 140ms var(--x-ease); }
+      .x-tab:active { transform: scale(.97); }
+      .x-tab[aria-selected="true"] { background: var(--x-red); border-color: var(--x-red); color: #fff; }
+      .x-sec { scroll-margin-top: 104px; padding-top: 22px; }
+      .x-sec h2 { font: 700 26px/1.15 var(--x-serif); color: var(--x-ink); }
+      .x-help { font: var(--type-small); color: var(--x-ink-2); margin: 6px 0 14px; }
+      .x-list { display: grid; gap: 12px; }
+      .x-card { background: var(--x-card); border: 1px solid var(--x-line); border-radius: var(--r-m); padding: 16px; }
+      .x-js .x-card { opacity: 0; transform: translateY(12px); transition: opacity 320ms var(--x-ease), transform 320ms var(--x-ease); }
+      .x-js .x-card.in { opacity: 1; transform: none; }
+      .x-card__top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .x-phw { position: relative; margin: -16px -16px 12px; }
+      .x-wm { position: absolute; top: 8px; left: 8px; height: 48px; width: 48px; padding: 0; background: none; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+      .x-ph { display: block; width: 100%; margin: 0; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--r-m) var(--r-m) 0 0; background: #111; }
+      .x-card { overflow: hidden; }
+      .x-card h3 { font: 700 19px/1.2 var(--x-serif); }
+      .x-tag { font: 600 12px/1 var(--sans); letter-spacing: .03em; text-transform: uppercase; color: var(--x-red); background: #f7e1d6; padding: 5px 8px; border-radius: var(--r-pill); }
+      .x-desc { font: var(--type-small); color: var(--x-ink-2); margin-top: 4px; }
+      .x-opts { margin-top: 10px; }
+      .x-opt { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--x-line); }
+      .x-opt:first-child { border-top: 0; }
+      .x-opt__name { flex: 1; font: 500 15px var(--sans); }
+      .x-opt__name b { display: block; font: 600 15px var(--sans); color: var(--x-red-d); }
+      .x-step { display: inline-flex; align-items: center; gap: 2px; }
+      .x-step button { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--x-line); background: var(--x-card); color: var(--x-ink); font: 500 22px/1 var(--sans); cursor: pointer; transition: transform 120ms var(--x-ease); touch-action: manipulation; }
+      .x-step button.plus { background: var(--x-red); border-color: var(--x-red); color: #fff; }
+      .x-step button:active { transform: scale(.9); }
+      .x-step button:disabled { opacity: .35; }
+      .x-step output { min-width: 26px; text-align: center; font: 600 16px var(--sans); }
+      .x-bar { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 616px; margin: 0 auto;
+        display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: var(--x-red); color: #fff; font: 600 16px var(--sans);
+        box-shadow: 0 8px 24px rgba(0,0,0,.5); cursor: pointer; transform: translateY(140%); transition: transform 300ms var(--x-ease); }
+      .x-bar.show { transform: none; }
+      .x-bar.bump { animation: x-bump 200ms var(--x-ease); }
+      @keyframes x-bump { 50% { transform: scale(1.05); } }
+      .x-bar__count { background: #fff; color: var(--x-red); min-width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; font-size: 14px; padding: 0 6px; }
+      .x-bar__label { flex: 1; text-align: left; }
+      .x-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(30,17,9,.5); opacity: 0; pointer-events: none; transition: opacity 250ms var(--x-ease); }
+      .x-scrim.open { opacity: 1; pointer-events: auto; }
+      .x-sheet { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
+        background: var(--x-cream); border-radius: var(--r-l) var(--r-l) 0 0; padding: 8px 18px calc(24px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform 320ms var(--x-ease); visibility: hidden; }
+      .x-sheet.open { transform: none; visibility: visible; }
+      .x-sheet__grip { width: 40px; height: 4px; border-radius: 2px; background: var(--x-line); margin: 4px auto 10px; }
+      .x-sheet__top { display: flex; align-items: center; justify-content: space-between; }
+      .x-sheet h2 { font: 700 24px var(--x-serif); }
+      .x-close { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--x-line); background: var(--x-card); font: 400 22px var(--sans); color: var(--x-ink); cursor: pointer; }
+      .x-line { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--x-line); }
+      .x-line__name { flex: 1; font: 500 15px var(--sans); }
+      .x-line__name small { display: block; color: var(--x-ink-2); }
+      .x-rm { border: 0; background: none; color: var(--x-red-d); font: var(--type-small); text-decoration: underline; min-height: var(--tap); padding: 0 4px; cursor: pointer; }
+      .x-total { display: flex; justify-content: space-between; padding: 14px 0 4px; font: 700 20px var(--x-serif); }
+      .x-fs { border: 0; padding: 0; margin: 18px 0 0; }
+      .x-fs legend, .x-lab { font: 600 14px var(--sans); margin-bottom: 8px; padding: 0; display: block; }
+      .x-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-seg label { flex: 1 1 0; min-width: 0; display: flex; }
+      .x-seg input { position: absolute; opacity: 0; pointer-events: none; }
+      .x-seg span { flex: 1; display: grid; place-items: center; text-align: center; min-height: 52px; padding: 6px 4px; overflow-wrap: anywhere; line-height: 1.15; border-radius: var(--r-s); border: 1px solid var(--x-line); background: var(--x-card); font: 500 14px var(--sans); cursor: pointer; transition: transform 120ms var(--x-ease); }
+      .x-seg input:checked + span { background: var(--x-ink); color: var(--x-cream); border-color: var(--x-ink); }
+      .x-seg input:focus-visible + span { outline: 2px solid var(--x-red); outline-offset: 2px; }
+      .x-field { margin-top: 12px; }
+      .x-field input, .x-field select, .x-field textarea { width: 100%; box-sizing: border-box; min-height: var(--tap); padding: 10px 12px; border-radius: var(--r-s); border: 1px solid var(--x-line); background: var(--x-card); color: var(--x-ink); font: 400 16px var(--sans); }
+      .x-field textarea { min-height: 70px; resize: vertical; }
+      .x-field.bad input, .x-seg.bad span { border-color: var(--x-red); }
+      .x-err { color: var(--x-red-d); font: var(--type-small); margin-top: 5px; display: none; }
+      .bad > .x-err, .x-err.on { display: block; }
+      .x-send { width: 100%; margin-top: 20px; min-height: 54px; border: 0; border-radius: var(--r-pill); background: #1f7a45; color: #fff; font: 600 16px var(--sans); cursor: pointer; transition: transform 140ms var(--x-ease); }
+      .x-send:active { transform: scale(.98); }
+      .x-empty { color: var(--x-ink-2); padding: 18px 0; }
+      .x-foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--x-line); text-align: center; font: var(--type-caption); color: var(--x-ink-2); }
+      .x-badge { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: var(--r-pill); border: 1px dashed var(--x-red); color: var(--x-red-d); font: 600 12px var(--sans); }
+      @media (prefers-reduced-motion: reduce) {
+        .x-body *, .x-body *::before, .x-body *::after { transition: none !important; animation: none !important; }
+        .x-js .x-card { opacity: 1; transform: none; }
+      }
+    
+      #wa-modal { position: fixed; inset: 0; z-index: 60; background: rgba(20,12,6,.6); display: flex; align-items: flex-end; justify-content: center; opacity: 0; transition: opacity 250ms var(--x-ease); }
+      #wa-modal.open { opacity: 1; }
+      #wa-modal[hidden] { display: none; }
+      .wa-card { width: 100%; max-width: 640px; max-height: 92dvh; overflow-y: auto; background: var(--x-cream); border-radius: 20px 20px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); transform: translateY(24px); transition: transform 320ms var(--x-ease); }
+      #wa-modal.open .wa-card { transform: none; }
+      .wa-card h3 { font: 700 21px/1.2 var(--x-serif); color: var(--x-ink); }
+      .wa-card > p { font: 15px/1.45 var(--sans); color: var(--x-ink-2); margin: 6px 0 14px; }
+      .wa-phone { border-radius: 16px; overflow: hidden; border: 1px solid #1f2c33; background: #0b141a; }
+      .wa-top { display: flex; align-items: center; gap: 10px; background: #1f2c33; color: #e9edef; padding: 10px 12px; }
+      .wa-av { width: 36px; height: 36px; border-radius: 50%; background: var(--x-red); color: #fff; display: grid; place-items: center; font: 700 15px var(--x-serif); flex: none; }
+      .wa-top b { display: block; font: 600 15px var(--sans); }
+      .wa-top small { font: 12px var(--sans); color: #8696a0; }
+      .wa-chat { padding: 14px 10px 16px; display: flex; flex-direction: column; gap: 8px; background: #0b141a; }
+      .wa-in, .wa-out { max-width: 88%; padding: 8px 10px 18px; border-radius: 10px; font: 15px/1.4 var(--sans); color: #e9edef; position: relative; word-wrap: break-word; }
+      .wa-in { align-self: flex-start; background: #202c33; border-top-left-radius: 2px; }
+      .wa-out { align-self: flex-end; background: #005c4b; border-top-right-radius: 2px; }
+      .wa-time { position: absolute; right: 8px; bottom: 4px; font-size: 11px; color: #8696a0; }
+      .wa-note { font: 13px/1.4 var(--sans); color: var(--x-ink-2); margin-top: 12px; }
+      #wa-close { margin-top: 14px; width: 100%; min-height: 48px; border: 0; border-radius: 999px; background: var(--x-red); color: #fff; font: 600 16px var(--sans); cursor: pointer; }
+      @media (prefers-reduced-motion: reduce) { #wa-modal, .wa-card { transition: none; } }
+      .x-logo { height: 54px; width: auto; display: block; }
+      .x-head { display: flex; align-items: center; gap: 12px; padding-top: 0; }
+      .x-head p { margin-top: 0; }
+      .mx-cred { margin: 20px auto 0; text-align: center; color: var(--x-ink-2); }
+      .mx-av { display: block; width: 96px; height: 96px; margin: 0 auto 10px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #00e5ff, #b44cff, #ff3d8b, #ffb300); }
+      .mx-av img { width: 100%; height: 100%; border-radius: 50%; background: #0d0d14; object-fit: contain; padding: 10px; box-sizing: border-box; display: block; }
+      .mx-t { font: 500 14px/1.4 var(--sans); margin: 0; color: var(--x-ink); }
+      .mx-c { font: 13px/1.6 var(--sans); margin: 4px 0 0; }
+      .mx-c a { color: inherit; text-decoration: underline; }
+      .x-sec { padding-top: 18px; }
+      .x-sec__hd { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .x-sec__hd h2 { font-size: 22px; }
+      .x-sec__hd .x-help { margin: 0; }
+      .x-rail { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 10px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .x-rail::-webkit-scrollbar { display: none; }
+      .x-tile { flex: 0 0 42%; max-width: 190px; scroll-snap-align: start; text-align: left; background: var(--x-card); border: 1px solid var(--x-line); border-radius: 14px; padding: 0 0 10px; color: var(--x-ink); cursor: pointer; overflow: hidden; transition: transform 140ms var(--x-ease); }
+      .x-tile:active { transform: scale(.97); }
+      .x-tile__ph { position: relative; display: block; aspect-ratio: 4/3; background: #111; }
+      .x-tile__ph > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-tile .x-wm { height: 30px; width: 30px; padding: 0; top: 6px; left: 6px; border-radius: 50%; }
+      .x-tile__q { position: absolute; right: 6px; bottom: 6px; min-width: 26px; height: 26px; border-radius: 13px; background: var(--x-red); color: #fff; font: 700 14px/26px var(--sans); text-align: center; display: none; }
+      .x-tile__q.on { display: block; }
+      .x-tile__n { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; font: 600 14px/1.25 var(--sans); padding: 8px 10px 0; }
+      .x-tile__p { display: block; font: 600 13px var(--sans); color: var(--x-red); padding: 3px 10px 0; }
+      .x-pm { position: fixed; z-index: 48; left: 0; right: 0; bottom: 0; max-width: 640px; margin: 0 auto; max-height: 94dvh; overflow-y: auto; background: var(--x-cream); border-radius: 20px 20px 0 0; transform: translateY(105%); visibility: hidden; transition: transform 320ms var(--x-ease); }
+      .x-pm.open { transform: none; visibility: visible; }
+      .x-pm__ph { position: relative; aspect-ratio: 4/3; background: #111; border-radius: 20px 20px 0 0; overflow: hidden; }
+      .x-pm__ph > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-pm .x-wm { height: 52px; width: 52px; top: 12px; left: 12px; }
+      .x-pm__x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; font: 400 24px/1 var(--sans); cursor: pointer; }
+      .x-pm__b { padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); }
+      .x-pm__b h3 { font: 700 22px/1.2 var(--x-serif); }
+      .x-pm__ok { width: 100%; margin-top: 14px; min-height: 50px; border: 0; border-radius: 999px; background: var(--x-red); color: #fff; font: 600 16px var(--sans); cursor: pointer; }
+</style>
+  </head>
+  <body class="x-body">
+<div id="demo-banner" style="position:relative;z-index:25;background:#2b1a12;color:#fff6e9;font:600 13px/1.35 system-ui,sans-serif;text-align:center;padding:8px 12px;letter-spacing:.2px">VERSIÓN DE MUESTRA · Hecha por MatIAS Soluciones Inteligentes · Los pedidos NO llegan al local<br><span style="font-weight:500;opacity:.92">Productos y precios de esta muestra son ilustrativos: se ajustan con los productos y precios reales al contratar el servicio.</span></div>
+<div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:26;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="transform:rotate(-28deg);font:800 15vw/1 system-ui,sans-serif;color:rgba(120,40,20,.07);white-space:nowrap">MUESTRA</span></div>
+    <div class="page" id="top">
+      <header class="x-head" id="head">
+        <h1><img src="logo.png" alt="Rotisería Pimienta Negra" class="x-logo" /></h1>
+        <p>Rotisería · Aristóbulo del Valle 1105, Guaymallén</p>
+      </header>
+      <main class="main">
+        <section class="x-hero" aria-label="Portada">
+          <img src="hero.jpg" alt="Pizza especial de Pimienta Negra" width="1200" height="900" fetchpriority="high" />
+          <div class="x-hero__copy"><h2>Lomos, pizzas y empanadas caseras, pedidos directo.</h2></div>
+        </section>
+        <div class="x-chips">
+          <span class="x-chip">Mar a Dom 12 a 14:30 y 20 a 00 · Lun cerrado</span>
+          <span class="x-chip">Comida casera</span>
+          <span class="x-chip">Delivery propio y retiro en el local</span>
+        </div>
+        <nav class="x-tabs" role="tablist" aria-label="Categorías" id="tabs"></nav>
+        <div id="secs"></div>
+      </main>
+      <footer class="x-foot">
+        <p>Carta demo hecha por MatIAS Soluciones Inteligentes · Productos y precios ilustrativos</p>
+        <span class="x-badge">DEMO – esta muestra no envía pedidos</span>
+      
+      <section class="mx-cred" aria-label="Hecho por MatIAS">
+        <span class="mx-av"><img src="matias-logo.png" alt="MatIAS Soluciones Inteligentes" width="480" height="406" loading="lazy" /></span>
+        <p class="mx-t">Sistema hecho por <b>MatIAS Soluciones Inteligentes</b></p>
+        <p class="mx-c"><a href="https://wa.me/5492615592708">WhatsApp +54 9 261 559-2708</a> · <a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a></p>
+      </section>
+</footer>
+    </div>
+
+    <div class="x-scrim" id="pm-scrim" style="z-index:44"></div>
+    <div class="x-pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-n">
+      <div class="x-pm__ph"><img id="pm-img" src="" alt="" /><img class="x-wm" src="logo-w.png" alt="" /><button type="button" class="x-pm__x" id="pm-x" aria-label="Cerrar">×</button></div>
+      <div class="x-pm__b"><h3 id="pm-n"></h3><p class="x-desc" id="pm-d"></p><div class="x-opts" id="pm-opts"></div>
+      <button type="button" class="x-pm__ok" id="pm-ok">Listo</button></div>
+    </div>
+    <button class="x-bar" id="bar" type="button" aria-haspopup="dialog" aria-controls="sheet">
+      <span class="x-bar__count" id="bar-count">0</span><span class="x-bar__label" id="bar-label">Ver pedido · $0</span><span aria-hidden="true">↑</span>
+    </button>
+    <div class="x-scrim" id="scrim"></div>
+    <div class="x-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="x-sheet__grip"></div>
+      <div class="x-sheet__top"><h2 id="sheet-title">Tu pedido</h2><button class="x-close" id="close" type="button" aria-label="Cerrar">×</button></div>
+      <div id="lines"></div>
+      <div class="x-total"><span>Total</span><span id="total">$0</span></div>
+      <form id="form" novalidate>
+        <fieldset class="x-fs">
+          <legend>¿Cómo lo querés?</legend>
+          <div class="x-seg">
+            <label><input type="radio" name="modo" value="delivery" checked /><span>Envío a domicilio</span></label>
+            <label><input type="radio" name="modo" value="retiro" /><span>Retiro en el local</span></label>
+          </div>
+        </fieldset>
+        <div class="x-field" id="f-nombre"><label class="x-lab" for="nombre">Nombre</label><input id="nombre" autocomplete="name" /><p class="x-err">Poné tu nombre.</p></div>
+        <div id="box-delivery">
+          <p class="x-envio" style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--x-soft);font:500 13.5px/1.4 var(--sans);color:var(--x-ink)">🛵 Te lo lleva el delivery propio de Pimienta Negra. El costo del envío depende de la zona y se confirma por WhatsApp.</p>
+          <div class="x-field" id="f-dir"><label class="x-lab" for="dir">Dirección</label><input id="dir" autocomplete="street-address" placeholder="Calle y número" /><p class="x-err">Poné la dirección de entrega.</p></div>
+          <div class="x-field"><label class="x-lab" for="notas">Entre calles / notas</label><input id="notas" placeholder="Ej: entre calles, casa con rejas negras" /></div>
+        </div>
+        <div id="box-retiro" hidden>
+          <div class="x-field"><label class="x-lab" for="hora">Horario de retiro</label>
+            <select id="hora"></select>
+          </div>
+        </div>
+        <fieldset class="x-fs" id="f-pago">
+          <legend>¿Cómo pagás?</legend>
+          <div class="x-seg" id="seg-pago">
+            <label><input type="radio" name="pago" value="Efectivo" /><span>Efectivo</span></label>
+            <label><input type="radio" name="pago" value="Transferencia" /><span>Transfe&shy;rencia</span></label>
+            <label><input type="radio" name="pago" value="Mercado Pago" /><span>Mercado Pago</span></label>
+          </div>
+          <p class="x-err" id="err-pago">Elegí cómo vas a pagar.</p>
+        </fieldset>
+        <div class="x-field"><label class="x-lab" for="com">Comentarios (opcional)</label><textarea id="com" placeholder="Ej: sin tomate, bien cocida, timbre roto…"></textarea></div>
+        <p class="x-err" id="err-empty">Tu pedido está vacío.</p>
+        <button class="x-send" type="submit">Enviar pedido por WhatsApp</button>
+      </form>
+    </div>
+
+    <script src="hark.js"></script>
+    
+<div id="wa-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wa-title">
+  <div class="wa-card">
+    <h3 id="wa-title">Así te llega el pedido a tu WhatsApp</h3>
+    <p>Esto es lo que verían en Pimienta Negra en su celular: el pedido completo, con el total, los datos de entrega y cómo paga. Solo queda confirmar y a cocinar.</p>
+    <div class="wa-phone">
+      <div class="wa-top"><div class="wa-av">P</div><div><b>Nuevo cliente</b><small>en línea</small></div></div>
+      <div class="wa-chat">
+        <div class="wa-in" id="wa-msg"></div>
+        <div class="wa-out">¡Perfecto! Ya lo estamos preparando 🔥 Sale en 35 minutos.<span class="wa-time" id="wa-reply-time"></span></div>
+      </div>
+    </div>
+    <p class="wa-note">Versión de muestra: este pedido no se envió a ningún lado. Con la carta activada, llega directo al WhatsApp del local.</p>
+    <button type="button" id="wa-close">Entendido</button>
+  </div>
+</div>
+<script>
+      (function () {
+        document.body.classList.add("x-js");
+        var B = function (id, n, d, img, sizes, tag) { return { id: id, n: n, d: d, img: img, tag: tag, o: sizes }; };
+        var SD = function (a, b, c) { var o = [["Simple", a], ["Doble", b]]; if (c) o.push(["Triple", c]); return o; };
+        var U = function (p) { return [["Unidad", p]]; };
+        var E = function (a, b) { return [["Unidad", a], ["Docena", b]]; };
+        var CATS = [
+          { id: "lomos", t: "Lomos", help: "En pan casero, para compartir.", items: [
+            B("lomo", "Lomo completo", "Lomo, jamón, queso, huevo, lechuga y tomate.", "lomo.jpg", U(16900), "De la casa")
+          ] },
+          { id: "pizzas", t: "Pizzas", help: "Masa casera, salen en caja.", items: [
+            B("especial", "Especial", "Muzzarella, jamón, huevo, morrones y aceitunas.", "especial.jpg", U(9900), "Más pedida"),
+            B("mitad-anana", "Mitad especial, mitad ananá", "Una mitad especial y la otra con jamón, ananá, huevo y morrones.", "mitad-anana.jpg", U(10900))
+          ] },
+          { id: "burgers", t: "Hamburguesas", help: "", items: [
+            B("burger", "Hamburguesa completa", "Medallón casero, jamón, queso, huevo y tomate, en pan casero.", "burger.jpg", U(9900))
+          ] },
+          { id: "empanadas", t: "Empanadas", help: "Por unidad o por docena.", items: [
+            B("emp-carne", "Empanada de carne", "Carne, cebolla, huevo y aceituna. Repulgue criollo.", "emp-carne.jpg", E(1300, 14000)),
+            B("emp-jyq", "Empanada de jamón y queso", "Jamón cocido y muzzarella.", "emp-jyq.jpg", E(1300, 14000))
+          ] },
+          { id: "papas", t: "Papas", help: "", items: [
+            B("papas", "Papas fritas", "Porción grande, cortadas a mano.", "papas.jpg", U(6500))
+          ] }
+        ];
+        var items = {}, order = [], cart = {};
+        function money(n) { return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+        function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        function stepper(key, label) {
+          return '<span class="x-step"><button type="button" data-k="' + key + '" data-d="-1" aria-label="Quitar ' + esc(label) + '" disabled>−</button><output data-q="' + key + '">0</output><button type="button" class="plus" data-k="' + key + '" data-d="1" aria-label="Agregar ' + esc(label) + '">+</button></span>';
+        }
+        var tabsH = "", secsH = "", PROD = {};
+        CATS.forEach(function (c, ci) {
+          tabsH += '<button class="x-tab" role="tab" aria-selected="' + (ci ? "false" : "true") + '" data-target="' + c.id + '">' + c.t + "</button>";
+          var h = '<section class="x-sec" id="' + c.id + '"><div class="x-sec__hd"><h2>' + c.t + "</h2>" + (c.help ? '<p class="x-help">' + c.help + "</p>" : "") + '</div><div class="x-rail">';
+          c.items.forEach(function (f) {
+            PROD[f.id] = f; f.keys = [];
+            f.o.forEach(function (op, i) {
+              var k = f.id + "-" + i, label = (f.o.length > 1 ? f.n + " " + op[0].toLowerCase() : f.n);
+              items[k] = { label: label, price: op[1] }; order.push(k); f.keys.push(k);
+            });
+            var th = f.img.replace(".jpg", "-t.jpg");
+            h += '<button type="button" class="x-tile" data-open="' + f.id + '"><span class="x-tile__ph"><img src="' + th + '" alt="' + esc(f.n) + '" loading="lazy" width="480" height="360" /><img class="x-wm" src="logo-w.png" alt="" /><span class="x-tile__q" data-tq="' + f.id + '"></span></span><span class="x-tile__n">' + f.n + '</span><span class="x-tile__p">' + (f.o.length > 1 ? "desde " : "") + money(f.o[0][1]) + "</span></button>";
+          });
+          secsH += h + "</div></section>";
+        });
+        document.getElementById("tabs").innerHTML = tabsH;
+        document.getElementById("secs").innerHTML = secsH;
+
+        var pm = document.getElementById("pm"), pmScrim = document.getElementById("pm-scrim");
+        function openProd(id) {
+          var f = PROD[id], h = "";
+          document.getElementById("pm-img").src = f.img; document.getElementById("pm-img").alt = f.n;
+          document.getElementById("pm-n").textContent = f.n;
+          document.getElementById("pm-d").textContent = f.d || "";
+          f.o.forEach(function (op, i) { var k = f.keys[i]; h += '<div class="x-opt"><span class="x-opt__name">' + op[0] + "<b>" + money(op[1]) + "</b></span>" + stepper(k, items[k].label) + "</div>"; });
+          document.getElementById("pm-opts").innerHTML = h;
+          f.keys.forEach(function (k) { var q = cart[k] || 0; pm.querySelector('[data-q="' + k + '"]').textContent = q; pm.querySelector('[data-k="' + k + '"][data-d="-1"]').disabled = !q; });
+          pm.classList.add("open"); pmScrim.classList.add("open"); document.body.style.overflow = "hidden";
+        }
+        function closeProd() { pm.classList.remove("open"); pmScrim.classList.remove("open"); document.body.style.overflow = ""; }
+        document.getElementById("pm-ok").addEventListener("click", closeProd);
+        document.getElementById("pm-x").addEventListener("click", closeProd);
+        pmScrim.addEventListener("click", closeProd);
+        document.addEventListener("click", function (e) { var t = e.target.closest("[data-open]"); if (t) openProd(t.getAttribute("data-open")); });
+        function tileQty() { Object.keys(PROD).forEach(function (id) { var n = 0; PROD[id].keys.forEach(function (k) { n += cart[k] || 0; }); var el = document.querySelector('[data-tq="' + id + '"]'); if (el) { el.textContent = n ? n : ""; el.classList.toggle("on", !!n); } }); }
+        var bar = document.getElementById("bar");
+        function totals() { var c = 0, t = 0; order.forEach(function (k) { if (cart[k]) { c += cart[k]; t += cart[k] * items[k].price; } }); return { c: c, t: t }; }
+        function setQty(k, q) {
+          q = Math.max(0, Math.min(99, q));
+          var up = q > (cart[k] || 0);
+          if (q) cart[k] = q; else delete cart[k];
+          document.querySelectorAll('[data-q="' + k + '"]').forEach(function (o) { o.textContent = q; });
+          document.querySelectorAll('#pm [data-k="' + k + '"][data-d="-1"]').forEach(function (b) { b.disabled = !q; });
+          var T = totals();
+          document.getElementById("bar-count").textContent = T.c;
+          document.getElementById("bar-label").textContent = "Ver pedido · " + money(T.t);
+          bar.classList.toggle("show", T.c > 0);
+          if (up) { bar.classList.remove("bump"); void bar.offsetWidth; bar.classList.add("bump"); }
+          renderSheet(); tileQty();
+        }
+        function renderSheet() {
+          var T = totals(), h = "";
+          order.forEach(function (k) {
+            if (!cart[k]) return;
+            var it = items[k];
+            h += '<div class="x-line"><span class="x-line__name">' + esc(it.label) + "<small>" + cart[k] + " × " + money(it.price) + " = " + money(cart[k] * it.price) + "</small></span>" + '<span class="x-step"><button type="button" data-k="' + k + '" data-d="-1" aria-label="Quitar uno">−</button><output>' + cart[k] + '</output><button type="button" class="plus" data-k="' + k + '" data-d="1" aria-label="Agregar uno">+</button></span><button type="button" class="x-rm" data-rm="' + k + '">Quitar</button></div>';
+          });
+          document.getElementById("lines").innerHTML = h || '<p class="x-empty">Todavía no agregaste nada.</p>';
+          document.getElementById("total").textContent = money(T.t);
+        }
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-k]");
+          if (b) { var k = b.getAttribute("data-k"); setQty(k, (cart[k] || 0) + +b.getAttribute("data-d")); return; }
+          var r = e.target.closest("[data-rm]");
+          if (r) setQty(r.getAttribute("data-rm"), 0);
+        });
+
+        // Sheet
+        var sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
+        function openSheet() { sheet.classList.add("open"); scrim.classList.add("open"); document.body.style.overflow = "hidden"; setTimeout(function () { document.getElementById("close").focus(); }, 50); }
+        function closeSheet() { sheet.classList.remove("open"); scrim.classList.remove("open"); document.body.style.overflow = ""; bar.focus(); }
+        bar.addEventListener("click", openSheet);
+        scrim.addEventListener("click", closeSheet);
+        document.getElementById("close").addEventListener("click", closeSheet);
+        document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (pm.classList.contains("open")) closeProd(); else if (sheet.classList.contains("open")) closeSheet(); });
+
+
+        // Horarios de retiro según el horario de atención del local
+        (function () {
+          var D = [["12:00","14:30"],["20:00","24:00"]]; var HOURS = {0:D,1:[],2:D,3:D,4:D,5:D,6:D};
+          var DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+          function mins(t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }
+          function fmt(m) { m = m % 1440; return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2); }
+          var now = new Date(), nowM = now.getHours() * 60 + now.getMinutes(), opts = [], openNow = false;
+          (HOURS[now.getDay()] || []).forEach(function (r) { if (nowM >= mins(r[0]) && nowM < mins(r[1]) - 15) openNow = true; });
+          if (openNow) opts.push("Lo antes posible");
+          for (var d = 0; d < 7 && opts.length < 2; d++) {
+            var day = (now.getDay() + d) % 7, pre = d === 0 ? "Hoy " : d === 1 ? "Mañana " : DIAS[day] + " ";
+            (HOURS[day] || []).forEach(function (r) {
+              for (var m = Math.ceil((mins(r[0]) + 30) / 30) * 30; m <= mins(r[1]) - 15; m += 30) {
+                if (d === 0 && m < nowM + 30) continue;
+                opts.push(pre + fmt(m));
+              }
+            });
+          }
+          document.getElementById("hora").innerHTML = opts.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+        })();
+
+        // Form
+        var form = document.getElementById("form");
+        function modo() { return form.querySelector('input[name="modo"]:checked').value; }
+        form.addEventListener("change", function (e) {
+          if (e.target.name === "modo") {
+            var d = modo() === "delivery";
+            document.getElementById("box-delivery").hidden = !d;
+            document.getElementById("box-retiro").hidden = d;
+          }
+          if (e.target.name === "pago") { document.getElementById("seg-pago").classList.remove("bad"); document.getElementById("err-pago").classList.remove("on"); }
+        });
+        form.addEventListener("input", function (e) { var f = e.target.closest(".x-field"); if (f && e.target.value.trim()) f.classList.remove("bad"); });
+        function val(id) { return document.getElementById(id).value.trim(); }
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var ok = true, first = null, T = totals();
+          function fail(el) { ok = false; if (!first) first = el; }
+          var emptyErr = document.getElementById("err-empty");
+          emptyErr.classList.toggle("on", !T.c); if (!T.c) fail(emptyErr);
+          var fn = document.getElementById("f-nombre"); fn.classList.toggle("bad", !val("nombre")); if (!val("nombre")) fail(fn);
+          var isDel = modo() === "delivery";
+          var fd = document.getElementById("f-dir"); var badDir = isDel && !val("dir"); fd.classList.toggle("bad", badDir); if (badDir) fail(fd);
+          var pago = form.querySelector('input[name="pago"]:checked');
+          document.getElementById("seg-pago").classList.toggle("bad", !pago); document.getElementById("err-pago").classList.toggle("on", !pago); if (!pago) fail(document.getElementById("f-pago"));
+          if (!ok) { first.scrollIntoView({ block: "center" }); var inp = first.querySelector && first.querySelector("input"); if (inp) inp.focus({ preventScroll: true }); return; }
+          var L = ["🍕 *Nuevo pedido – Rotisería Pimienta Negra*"];
+          order.forEach(function (k) { if (cart[k]) L.push("• " + cart[k] + "x " + items[k].label + " – " + money(cart[k] * items[k].price)); });
+          L.push("*Total: " + money(T.t) + "*");
+          if (isDel) L.push("🛵 Delivery propio (costo de envío a confirmar) – Dirección: " + val("dir") + (val("notas") ? " (Notas: " + val("notas") + ")" : ""));
+          else L.push("🏪 Retiro en el local – Horario: " + document.getElementById("hora").value);
+          L.push("👤 Nombre: " + val("nombre"));
+          L.push("💳 Pago: " + pago.value);
+          if (val("com")) L.push("📝 Comentarios: " + val("com"));
+          showWa(L);
+        });
+
+
+        // Vista previa del WhatsApp del local (muestra)
+        function fmtWa(line) { return esc(line).replace(/\*([^*]+)\*/g, "<b>$1</b>"); }
+        function showWa(L) {
+          var now = new Date(), hh = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
+          document.getElementById("wa-msg").innerHTML = L.map(fmtWa).join("<br>") + '<span class="wa-time">' + hh + '</span>';
+          document.getElementById("wa-reply-time").textContent = hh;
+          closeSheet();
+          var m = document.getElementById("wa-modal"); m.hidden = false;
+          requestAnimationFrame(function () { m.classList.add("open"); });
+          document.body.style.overflow = "hidden";
+        }
+        function hideWa() { var m = document.getElementById("wa-modal"); m.classList.remove("open"); document.body.style.overflow = ""; setTimeout(function () { m.hidden = true; }, 260); }
+        document.getElementById("wa-close").addEventListener("click", hideWa);
+        document.getElementById("wa-modal").addEventListener("click", function (e) { if (e.target.id === "wa-modal") hideWa(); });
+
+        // Header compact
+        var head = document.getElementById("head"), ticking = false;
+        window.addEventListener("scroll", function () {
+          if (ticking) return; ticking = true;
+          requestAnimationFrame(function () { head.classList.toggle("is-compact", window.scrollY > 40); ticking = false; });
+        }, { passive: true });
+
+        // Tabs
+        var tabs = document.querySelectorAll(".x-tab");
+        function setTab(id) { tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-target") === id ? "true" : "false"); }); }
+        tabs.forEach(function (t) { t.addEventListener("click", function () { var id = t.getAttribute("data-target"); setTab(id); document.getElementById(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }); });
+        var tabsBox = document.getElementById("tabs");
+        window.addEventListener("scroll", function () {
+          var cur = CATS[0].id;
+          CATS.forEach(function (c) { if (document.getElementById(c.id).getBoundingClientRect().top < window.innerHeight * 0.4) cur = c.id; });
+          setTab(cur);
+          var t = tabsBox.querySelector('[data-target="' + cur + '"]'); if (t) tabsBox.scrollLeft = t.offsetLeft - 16;
+        }, { passive: true });
+
+        // Card reveal, once
+        var cards = document.querySelectorAll(".x-card-none");
+        if ("IntersectionObserver" in window) {
+          var batch = 0, io = new IntersectionObserver(function (es) {
+            batch = 0;
+            es.forEach(function (en) { if (en.isIntersecting) { en.target.style.transitionDelay = (batch++ * 50) + "ms"; en.target.classList.add("in"); io.unobserve(en.target); } });
+          }, { rootMargin: "0px 0px -30px 0px" });
+          cards.forEach(function (c) { io.observe(c); });
+        } else cards.forEach(function (c) { c.classList.add("in"); });
+        renderSheet();
+      })();
+    </script>
+  </body>
+</html>
