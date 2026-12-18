@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es-AR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070707" />
+    <title>Action Fé · Formación, solidaridad y oportunidades · Mendoza</title>
+    <meta name="description" content="Action Fé: capacitaciones en ventas, marketing y emociones con fin solidario. Mendoza, Argentina." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700&family=Caveat:wght@700&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <script>document.documentElement.classList.add("x-js");</script>
+    <style>
+      /* Brand look: always dark, black with a red glow, silver and brand red. */
+      :root, :root[data-theme="light"], :root[data-theme="dark"] {
+        color-scheme: dark;
+        --x-red: #d3122e;
+        --x-red-deep: #7a0a1b;
+        --x-silver: #d9dbe0;
+        --x-ease: cubic-bezier(.22, 1, .36, 1);
+        --x-pop: cubic-bezier(.34, 1.56, .64, 1);
+        --x-display: "Anton", Impact, "Arial Narrow", sans-serif;
+        --x-script: "Caveat", "Segoe Script", cursive;
+        --sans: "Outfit", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+        --fill-primary-on: #070707;
+        --fill-tertiary: #141416;
+        --text-primary: #f5f5f7;
+        --text-secondary: #a8a8ad;
+        --stroke-primary: #f5f5f729;
+        --stroke-secondary: #f5f5f714;
+      }
+      body {
+        background:
+          radial-gradient(120% 60% at 50% -10%, rgb(211 18 46 / 0.28), transparent 60%),
+          radial-gradient(80% 40% at 100% 55%, rgb(211 18 46 / 0.10), transparent 70%),
+          var(--fill-primary-on);
+        background-attachment: scroll;
+      }
+      .page { max-width: 980px; padding-top: 0; }
+      :focus-visible { outline-color: var(--x-silver); }
+
+      /* Header */
+      .x-header {
+        position: sticky; top: 0; z-index: 30;
+        margin-inline: calc(var(--gutter) * -1);
+        padding: 10px var(--gutter);
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .x-header::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: rgb(7 7 7 / 0.92);
+        border-bottom: 1px solid var(--stroke-secondary);
+        opacity: 0; transition: opacity 300ms var(--x-ease);
+      }
+      .x-header.is-compact::before { opacity: 1; }
+      .x-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: var(--tap); }
+      .x-brand img {
+        width: 40px; height: 40px; border-radius: 50%;
+        box-shadow: 0 0 0 1px var(--stroke-primary), 0 0 18px rgb(211 18 46 / 0.35);
+        transform-origin: left center; transition: transform 300ms var(--x-ease);
+      }
+      .x-header.is-compact .x-brand img { transform: scale(0.85); }
+      .x-brand span { font: 400 20px/1 var(--x-display); letter-spacing: 0.06em; color: var(--x-silver); }
+      .x-follow {
+        display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap);
+        padding: 0 16px; border-radius: var(--r-pill);
+        background: var(--x-red); color: #fff; text-decoration: none;
+        font: var(--type-label);
+        opacity: 0; transform: translateY(-6px); pointer-events: none;
+        transition: opacity 300ms var(--x-ease), transform 300ms var(--x-ease);
+      }
+      .x-follow svg { width: 18px; height: 18px; }
+      .x-header.is-compact .x-follow { opacity: 1; transform: none; pointer-events: auto; }
+
+      /* Hero */
+      .x-hero { padding-top: 8px; display: grid; gap: 22px; }
+      .x-art { position: relative; isolation: isolate; }
+      .x-art::before {
+        content: ""; position: absolute; inset: -12% 0; z-index: -1; pointer-events: none;
+        background: radial-gradient(50% 55% at 50% 50%, rgb(211 18 46 / 0.55), transparent 72%);
+        opacity: 0.35;
+      }
+      .x-cover {
+        position: relative;
+        margin: 0; border-radius: var(--r-l); overflow: hidden;
+        border: 1px solid var(--stroke-secondary);
+        box-shadow: 0 20px 80px -20px rgb(211 18 46 / 0.45);
+        background: #000;
+      }
+      .x-cover img { width: 100%; height: auto; aspect-ratio: 1400 / 533; }
+      .x-title {
+        font: 400 clamp(48px, 12vw, 80px)/1.02 var(--x-display);
+        text-transform: uppercase; letter-spacing: -0.005em; color: #fff;
+        overflow-wrap: break-word;
+      }
+      .x-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.08em 0 0.02em; margin: -0.08em 0 -0.02em; }
+      .x-w > span { display: inline-block; }
+      .x-acc { position: relative; display: inline-block; }
+      .x-acc .x-w {
+        font: 700 1.14em/0.95 var(--x-script); text-transform: none; letter-spacing: 0; color: var(--x-red);
+        padding: 0.04em 0.08em 0.26em 0.02em; margin: -0.04em -0.08em -0.26em -0.02em;
+      }
+      .x-scribble { position: absolute; left: 0; bottom: -0.02em; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+      .x-scribble path { fill: none; stroke: var(--x-red); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+      .x-sub { font-size: var(--size-prose); color: var(--text-secondary); max-width: 46ch; display: grid; gap: 8px; }
+      .x-sub strong { color: var(--text-primary); font-weight: var(--weight-bold); }
+      .x-hand { font: 700 1.5em/0.8 var(--x-script); color: #ff4a62; letter-spacing: 0; }
+      .x-kicker { font: 600 12px/1.3 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--x-silver); }
+
+      /* Marquee band */
+      .x-marquee {
+        margin-inline: calc(var(--gutter) * -1); overflow: hidden;
+        border-block: 1px solid rgb(211 18 46 / 0.45);
+        padding: 12px 0; margin-block: 18px 0;
+      }
+      .x-marquee__track { display: flex; width: max-content; animation: x-marquee 42s linear infinite; }
+      .x-marquee:hover .x-marquee__track { animation-play-state: paused; }
+      .x-marquee__track span {
+        flex: none; padding-right: 0.35em; white-space: nowrap;
+        font: 400 clamp(34px, 7vw, 56px)/1.15 var(--x-display); letter-spacing: 0.02em;
+      }
+      .x-marquee__track b { font-weight: 400; }
+      .x-marquee__track b::before, .x-num::before {
+        content: attr(data-t); color: transparent; -webkit-text-stroke: 1px var(--x-silver);
+      }
+      .x-marquee__track i { font-style: normal; color: var(--x-red); padding-inline: 0.3em; }
+      @supports not (-webkit-text-stroke: 1px black) { .x-marquee__track b::before, .x-num::before { color: var(--x-silver); } }
+      @keyframes x-marquee { to { transform: translateX(-50%); } }
+
+      /* Social buttons */
+      .x-social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      @media (min-width: 761px) { .x-social { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      .x-social a {
+        position: relative; overflow: hidden; isolation: isolate;
+        display: flex; align-items: center; gap: 12px;
+        min-height: 64px; padding: 12px 14px;
+        border-radius: var(--r-m);
+        background: linear-gradient(180deg, #1b1b1e, #111113);
+        border: 1px solid var(--stroke-primary);
+        color: var(--text-primary); text-decoration: none;
+        transition: transform 150ms var(--x-ease);
+      }
+      .x-social a:active { transform: scale(0.97); }
+      .x-social svg { transition: transform 260ms var(--x-pop); }
+      @media (hover: hover) { .x-social a:hover svg { transform: rotate(-10deg) scale(1.14); } }
+      .x-social a.is-main { background: linear-gradient(180deg, #e0213c, var(--x-red) 60%, #a90d24); border-color: rgb(255 255 255 / 0.18); }
+      .x-social svg { flex: none; width: 26px; height: 26px; }
+      .x-social b { display: block; font: 600 var(--size-body)/1.15 var(--sans); }
+      .x-social small { display: block; font-size: var(--size-caption); color: var(--text-secondary); overflow-wrap: anywhere; }
+      .x-social a.is-main small { color: rgb(255 255 255 / 0.85); }
+      .x-social a::after {
+        content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.16) 50%, transparent 70%);
+        transform: translateX(-110%);
+      }
+      .x-js .x-social a::after { animation: x-sweep 1100ms var(--x-ease) 1 both; animation-delay: calc(900ms + var(--i, 0) * 60ms); }
+      @keyframes x-sweep { to { transform: translateX(110%); } }
+
+      /* Section titles */
+      .section .head h2 {
+        grid-column: 1 / -1; position: relative; width: fit-content; max-width: 100%;
+        padding: 0.1em 0 16px;
+        font: 400 clamp(32px, 8.4vw, 54px)/1.06 var(--x-display);
+        text-transform: uppercase; letter-spacing: 0.005em; color: #fff; overflow-wrap: break-word;
+      }
+      .section .head h2::after {
+        content: ""; position: absolute; left: 0; bottom: 4px; width: 72px; height: 2px;
+        background: var(--x-red); transform-origin: left center;
+      }
+      .head__eyebrow { letter-spacing: 0.2em; text-transform: uppercase; font: 600 12px/1.3 var(--sans); color: #ff4a62; }
+      .head__eyebrow.x-script-kicker { font: 700 30px/1 var(--x-script); letter-spacing: 0; text-transform: none; color: #ff4a62; }
+
+      /* Next training: ticket */
+      .x-ticket {
+        --stub: 150px;
+        display: grid; grid-template-columns: var(--stub) minmax(0, 1fr);
+        border-radius: var(--r-m); border: 1px solid rgb(211 18 46 / 0.5);
+        background: radial-gradient(120% 140% at 0% 0%, rgb(211 18 46 / 0.28), transparent 60%), var(--fill-tertiary);
+        -webkit-mask:
+          radial-gradient(circle 11px at var(--stub) 0, #0000 96%, #000) top / 100% 51% no-repeat,
+          radial-gradient(circle 11px at var(--stub) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+        mask:
+          radial-gradient(circle 11px at var(--stub) 0, #0000 96%, #000) top / 100% 51% no-repeat,
+          radial-gradient(circle 11px at var(--stub) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+      }
+      .x-ticket__stub { padding: 18px 12px 18px 20px; display: grid; align-content: center; gap: 4px; border-right: 2px dashed rgb(245 245 247 / 0.22); }
+      .x-ticket__dow { font: 600 12px/1.2 var(--sans); letter-spacing: 0.24em; color: var(--x-silver); }
+      .x-ticket__day { display: flex; align-items: flex-end; gap: 6px; }
+      .x-ticket__day b { font: 400 68px/0.92 var(--x-display); color: #fff; }
+      .x-ticket__day span { font: 400 26px/1 var(--x-display); letter-spacing: 0.04em; color: var(--x-red); padding-bottom: 0.12em; }
+      .x-ticket__info { padding: 18px 20px; display: grid; align-content: center; justify-items: start; gap: 10px; }
+      .x-ticket__place { color: var(--text-secondary); font-size: var(--size-prose); }
+      .x-ticket__place b { display: block; color: var(--text-primary); font-weight: var(--weight-bold); }
+
+      /* Five pillars */
+      .x-pillars {
+        list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      }
+      .x-pillar {
+        position: relative; height: 100%; display: grid; align-content: start; gap: 6px;
+        padding: 16px 20px 20px; border-radius: var(--r-m);
+        background: var(--fill-tertiary); border: 1px solid var(--stroke-secondary);
+        transition: transform 220ms var(--x-ease);
+      }
+      .x-pillar::after {
+        content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+        border: 1px solid var(--x-red);
+        box-shadow: 0 0 0 1px rgb(211 18 46 / 0.3), 0 14px 36px -14px rgb(211 18 46 / 0.85);
+        opacity: 0; transition: opacity 220ms var(--x-ease);
+      }
+      @media (hover: hover) {
+        .x-pillar:hover { transform: translateY(-4px); }
+        .x-pillar:hover::after { opacity: 1; }
+      }
+      .x-pillar:active { transform: translateY(-4px); }
+      .x-pillar:active::after { opacity: 1; }
+      .x-num { font: 400 58px/1 var(--x-display); letter-spacing: 0.02em; }
+      .x-pillar h3 { font: 600 18px/1.25 var(--sans); }
+      .x-pillar p { color: var(--text-secondary); }
+      .x-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 56px; padding: 0 24px; border-radius: var(--r-pill);
+        background: var(--x-red); color: #fff; text-decoration: none;
+        font: 600 var(--size-prose)/1.2 var(--sans);
+        box-shadow: 0 10px 40px -10px rgb(211 18 46 / 0.7);
+        transition: transform 160ms var(--x-ease);
+      }
+      .x-cta:active { transform: scale(0.97); }
+      .x-cta svg { width: 22px; height: 22px; flex: none; }
+      @media (max-width: 599px) { .x-cta { width: 100%; } }
+
+      /* About */
+      .x-lead { font: 500 clamp(18px, 4.4vw, 24px)/1.35 var(--sans); color: var(--text-primary); max-width: 40ch; }
+      .x-lead em { font-style: normal; color: #ff4a62; }
+      .cards > div { border: 1px solid var(--stroke-secondary); border-top: 2px solid var(--x-red); }
+      .cards h3 { font: 400 26px/1.1 var(--x-display); text-transform: uppercase; letter-spacing: 0.02em; }
+      .cards p { color: var(--text-secondary); }
+
+      /* Team */
+      .x-team { list-style: none; margin: 0; padding: 0; }
+      .x-team li { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--stroke-secondary); }
+      .x-team li:first-child { border-top: 1px solid var(--stroke-secondary); }
+      .x-team h3 { font: 600 var(--size-heading)/1.2 var(--sans); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .x-team p { color: var(--text-secondary); }
+
+      /* Video row */
+      .x-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-row a {
+        display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap);
+        padding: 0 16px; border-radius: var(--r-pill);
+        border: 1px solid var(--stroke-primary); background: var(--fill-tertiary);
+        color: var(--text-primary); text-decoration: none; font: var(--type-label);
+      }
+      .x-row svg { width: 18px; height: 18px; flex: none; }
+
+      /* Footer */
+      .x-foot { display: grid; gap: 14px; justify-items: start; }
+      .x-foot__brand { display: flex; align-items: center; gap: 12px; }
+      .x-foot__brand img { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 1px var(--stroke-primary); }
+      .x-foot__brand p { color: var(--text-primary); }
+      .x-foot__brand strong { font: 400 18px/1 var(--x-display); letter-spacing: 0.06em; }
+      .x-icons { display: flex; gap: 6px; }
+      .x-icons a {
+        width: var(--tap); height: var(--tap); display: grid; place-items: center;
+        border-radius: 50%; border: 1px solid var(--stroke-primary); color: var(--x-silver);
+      }
+      .x-icons svg { width: 20px; height: 20px; }
+      .x-credit { font-size: var(--size-caption); color: var(--text-secondary); }
+
+      /* Motion: hero mask and scroll reveal, transform and opacity only */
+      .x-js .x-w > span { transform: translateY(115%); animation: x-up 650ms var(--x-ease) forwards; animation-delay: calc(120ms + var(--i, 0) * 60ms); }
+      @keyframes x-up { to { transform: none; } }
+      .x-js .x-scribble path { stroke-dashoffset: 100; animation: x-draw 700ms cubic-bezier(.65, 0, .35, 1) 950ms forwards; }
+      @keyframes x-draw { to { stroke-dashoffset: 0; } }
+      .x-js .x-cover img { animation: x-settle 1800ms var(--x-ease) both; }
+      @keyframes x-settle { from { transform: scale(1.04); } to { transform: none; } }
+      .x-js .x-art::before { animation: x-breathe 2800ms ease-in-out 200ms 1 both; }
+      @keyframes x-breathe {
+        0% { opacity: 0; transform: scale(0.92); }
+        45% { opacity: 1; transform: scale(1.03); }
+        100% { opacity: 0.35; transform: none; }
+      }
+      .x-js .x-reveal { opacity: 0; transform: translateY(14px); transition: opacity 350ms var(--x-ease), transform 350ms var(--x-ease); transition-delay: calc(var(--i, 0) * 50ms); }
+      .x-js .x-reveal.is-in { opacity: 1; transform: none; }
+      .x-js .head h2 { clip-path: inset(0 100% 0 0); transition: clip-path 800ms var(--x-ease) 80ms; }
+      .x-js .head.is-in h2 { clip-path: inset(0 0 0 0); }
+      .x-js .head h2::after { transform: scaleX(0); transition: transform 600ms var(--x-ease) 700ms; }
+      .x-js .head.is-in h2::after { transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .x-js .x-w > span, .x-js .x-cover img, .x-js .x-art::before { animation: none; transform: none; }
+        .x-js .x-scribble path { animation: none; stroke-dashoffset: 0; }
+        .x-js .x-reveal { opacity: 1; transform: none; transition: none; }
+        .x-js .head h2 { clip-path: none; transition: none; }
+        .x-js .head h2::after { transform: none; transition: none; }
+        .x-js .x-social a::after { animation: none; display: none; }
+        .x-marquee__track { animation: none; }
+        .x-header::before, .x-brand img, .x-follow, .x-social a, .x-social svg, .x-pillar, .x-pillar::after { transition: none; }
+        .x-social a:active, .x-pillar:hover, .x-pillar:active { transform: none; }
+        .x-social a:hover svg { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+      <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></symbol>
+      <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.23 2.68.23v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></symbol>
+    </svg>
+
+    <div class="page" id="top">
+      <header class="x-header" id="x-header">
+        <a class="x-brand" href="#top" aria-label="Action Fé, inicio">
+          <img src="avatar.jpg" alt="" width="40" height="40" />
+          <span>ACTION FÉ</span>
+        </a>
+        <a class="x-follow" href="https://www.instagram.com/actionfemdz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <svg aria-hidden="true"><use href="#i-ig"/></svg>Seguinos
+        </a>
+      </header>
+
+      <main class="main">
+        <section class="x-hero" aria-labelledby="x-h1">
+          <div class="x-art">
+            <figure class="x-cover">
+              <img src="fb_cover.jpg" alt="Logo de Action Fé: Formación • Solidaridad • Oportunidades" width="1400" height="533" fetchpriority="high" />
+            </figure>
+          </div>
+          <h1 class="x-title" id="x-h1">
+            <span class="x-w"><span style="--i:0">Formamos</span></span>
+            <span class="x-w"><span style="--i:1">e</span></span>
+            <span class="x-w"><span style="--i:2">inspiramos</span></span>
+            <span class="x-acc"><span class="x-w"><span style="--i:3">personas.</span></span><svg class="x-scribble" viewBox="0 0 300 26" aria-hidden="true" focusable="false"><path pathLength="100" d="M5 18 C 60 9, 140 5, 205 9 S 280 20, 295 11" /></svg></span>
+          </h1>
+          <div class="x-sub">
+            <p class="x-kicker">Ventas • Marketing • Emociones</p>
+            <p><strong>Capacitar para <span class="x-hand">crecer</span>. Crecer para ayudar.</strong> 📍 Mendoza</p>
+          </div>
+          <nav class="x-social" aria-label="Seguinos en redes">
+            <a class="is-main" style="--i:0" href="https://www.instagram.com/actionfemdz/" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-ig"/></svg><span><b>Instagram</b><small>@actionfemdz</small></span>
+            </a>
+            <a style="--i:1" href="https://www.tiktok.com/@actionfemdz" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-tt"/></svg><span><b>TikTok</b><small>@actionfemdz</small></span>
+            </a>
+            <a style="--i:2" href="https://www.youtube.com/@actionfemdz" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-yt"/></svg><span><b>YouTube</b><small>@actionfemdz</small></span>
+            </a>
+            <a style="--i:3" href="https://www.facebook.com/profile.php?id=61597934601721" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-fb"/></svg><span><b>Facebook</b><small>Action Fe</small></span>
+            </a>
+          </nav>
+        </section>
+
+        <div class="x-marquee" aria-hidden="true">
+          <div class="x-marquee__track">
+            <span><b data-t="FORMACIÓN"></b><i>•</i><b data-t="SOLIDARIDAD"></b><i>•</i><b data-t="OPORTUNIDADES"></b><i>•</i><b data-t="VENTAS"></b><i>•</i><b data-t="MARKETING"></b><i>•</i><b data-t="EMOCIONES"></b><i>•</i></span>
+            <span><b data-t="FORMACIÓN"></b><i>•</i><b data-t="SOLIDARIDAD"></b><i>•</i><b data-t="OPORTUNIDADES"></b><i>•</i><b data-t="VENTAS"></b><i>•</i><b data-t="MARKETING"></b><i>•</i><b data-t="EMOCIONES"></b><i>•</i></span>
+          </div>
+        </div>
+
+        <section class="section" id="capacitacion">
+          <div class="head x-reveal">
+            <p class="head__eyebrow x-script-kicker">Próxima capacitación presencial</p>
+            <h2>Cinco pilares para crecer en ventas y en la vida.</h2>
+          </div>
+          <div class="x-ticket x-reveal">
+            <div class="x-ticket__stub" role="img" aria-label="Lunes 21 de diciembre">
+              <span class="x-ticket__dow" aria-hidden="true">LUNES</span>
+              <span class="x-ticket__day" aria-hidden="true"><b>21</b><span>DIC</span></span>
+            </div>
+            <div class="x-ticket__info">
+              <span class="chip chip--solid">Presencial</span>
+              <p class="x-ticket__place"><b>Torres Emilia</b>Emilio Civit 484, Mendoza</p>
+            </div>
+          </div>
+          <ul class="x-pillars">
+            <li class="x-reveal"><div class="x-pillar"><span class="x-num" aria-hidden="true" data-t="01"></span><h3><span aria-hidden="true">🧠</span> Manejo de emociones</h3><p>Gestionar emociones y una mentalidad preparada para los desafíos.</p></div></li>
+            <li class="x-reveal"><div class="x-pillar"><span class="x-num" aria-hidden="true" data-t="02"></span><h3><span aria-hidden="true">🎯</span> Psicología en ventas</h3><p>Comprender al cliente y mejorar la persuasión.</p></div></li>
+            <li class="x-reveal"><div class="x-pillar"><span class="x-num" aria-hidden="true" data-t="03"></span><h3><span aria-hidden="true">🚀</span> Emprendimiento y marca desde cero</h3><p>Transformar una idea en proyecto con identidad y propósito.</p></div></li>
+            <li class="x-reveal"><div class="x-pillar"><span class="x-num" aria-hidden="true" data-t="04"></span><h3><span aria-hidden="true">🤝</span> Seguimiento de clientes</h3><p>Generar relaciones y convertir oportunidades en resultados.</p></div></li>
+            <li class="x-reveal"><div class="x-pillar"><span class="x-num" aria-hidden="true" data-t="05"></span><h3><span aria-hidden="true">🤖</span> Inteligencia artificial aplicada a las ventas</h3><p>Nuevas herramientas para vender mejor.</p></div></li>
+          </ul>
+          <div class="x-reveal">
+            <a class="x-cta" href="https://www.instagram.com/actionfemdz/" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-ig"/></svg>Seguinos en Instagram para inscribirte
+            </a>
+          </div>
+        </section>
+
+        <section class="section" id="nosotros">
+          <div class="head x-reveal">
+            <p class="head__eyebrow">Quiénes somos</p>
+            <h2>La capacitación como herramienta de transformación.</h2>
+          </div>
+          <div class="prose x-reveal">
+            <p>En Action Fé creemos en espacios donde el conocimiento se convierte en acción, las ideas en proyectos y las oportunidades en crecimiento.</p>
+            <p class="x-lead">Todo nuestro esfuerzo tiene un <em>fin solidario</em>: colaborar y ayudar a quienes más lo necesitan.</p>
+          </div>
+          <div class="cards">
+            <div class="x-reveal"><h3>Formación</h3><p>Conocimiento práctico que se convierte en acción.</p></div>
+            <div class="x-reveal"><h3>Solidaridad</h3><p>Lo que hacemos busca ayudar a quienes más lo necesitan.</p></div>
+            <div class="x-reveal"><h3>Oportunidades</h3><p>Ideas que se vuelven proyectos, y proyectos que crecen.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="equipo">
+          <div class="head x-reveal">
+            <p class="head__eyebrow">Nuestro equipo</p>
+            <h2>Quiénes te capacitan.</h2>
+          </div>
+          <ul class="x-team">
+            <li class="x-reveal"><h3>Fernando Becerra</h3><p>Técnicas de venta y trato con el cliente.</p></li>
+            <li class="x-reveal"><h3>Maximiliano Herrera</h3><p>El poder del seguimiento en las ventas.</p></li>
+            <li class="x-reveal"><h3>MatIAS <span class="pill">Marca asociada</span></h3><p>Inteligencia artificial aplicada.</p></li>
+          </ul>
+        </section>
+
+        <section class="section" id="videos">
+          <div class="head x-reveal">
+            <p class="head__eyebrow">Mirá nuestros videos</p>
+            <h2>Charlas, jornadas y consejos en video, en todas nuestras redes.</h2>
+          </div>
+          <nav class="x-row x-reveal" aria-label="Videos en redes">
+            <a href="https://www.instagram.com/actionfemdz/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+            <a href="https://www.tiktok.com/@actionfemdz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a>
+            <a href="https://www.youtube.com/@actionfemdz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>
+            <a href="https://www.facebook.com/profile.php?id=61597934601721" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+          </nav>
+        </section>
+      </main>
+
+      <footer class="foot x-foot">
+        <div class="x-foot__brand">
+          <img src="avatar.jpg" alt="Logo de Action Fé" width="48" height="48" loading="lazy" />
+          <p><strong>ACTION FÉ</strong> | Conocimiento, compromiso y acción. ❤️</p>
+        </div>
+        <nav class="x-icons" aria-label="Redes de Action Fé">
+          <a href="https://www.instagram.com/actionfemdz/" target="_blank" rel="noopener" aria-label="Instagram @actionfemdz"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://www.tiktok.com/@actionfemdz" target="_blank" rel="noopener" aria-label="TikTok @actionfemdz"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+          <a href="https://www.youtube.com/@actionfemdz" target="_blank" rel="noopener" aria-label="YouTube @actionfemdz"><svg aria-hidden="true"><use href="#i-yt"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61597934601721" target="_blank" rel="noopener" aria-label="Facebook Action Fe"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+        </nav>
+        <p>© 2026 Action Fé</p>
+        <p class="x-credit">Página creada por MatIAS Soluciones Inteligentes</p>
+      </footer>
+    </div>
+
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var header = document.getElementById("x-header");
+        var follow = header.querySelector(".x-follow");
+        var compact = false;
+        function onScroll() {
+          var c = window.scrollY > 40;
+          if (c === compact) return;
+          compact = c;
+          header.classList.toggle("is-compact", c);
+          follow.setAttribute("aria-hidden", c ? "false" : "true");
+          follow.tabIndex = c ? 0 : -1;
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        document.addEventListener("touchstart", function () {}, { passive: true });
+        onScroll();
+
+        var items = Array.prototype.slice.call(document.querySelectorAll(".x-reveal"));
+        if (!("IntersectionObserver" in window)) {
+          items.forEach(function (el) { el.classList.add("is-in"); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          var batch = entries.filter(function (e) { return e.isIntersecting; });
+          batch.forEach(function (e, n) {
+            e.target.style.setProperty("--i", Math.min(n, 6));
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        items.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>
