@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Asistente Acción Creativa · demo</title>
+<title>MatIAs Asistente · demo para Acción Creativa</title>
 <meta name="theme-color" content="#075e54">
 <style>
 :root{--wa:#075e54;--wa2:#128c7e;--me:#d9fdd3;--bg:#efeae2;--txt:#111b21;--sub:#667781}
@@ -12,7 +12,7 @@ html,body{height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#d1d7db;color:var(--txt);display:flex;justify-content:center}
 .app{width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
 header{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
-.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#7b2cff 50%,#ff2bd6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.av{width:40px;height:40px;border-radius:50%;background:#f6efe2 url(matias-logo.png) center/88% auto no-repeat;flex:none}
 .hd{flex:1;min-width:0}.hd b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd small{font-size:12.5px;opacity:.85}
 .hb{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:7px 9px;font-size:13px;font-weight:600}
 #chat{flex:1;overflow-y:auto;padding:12px 10px 6px;background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px}
@@ -71,8 +71,8 @@ table.pl tr.hl td{background:#fff3b0}
 <body>
 <div class="app">
 <header>
-  <div class="av">AC</div>
-  <div class="hd"><b>Asistente Acción Creativa</b><small id="st">en línea</small></div>
+  <div class="av" role="img" aria-label="MatIAs"></div>
+  <div class="hd"><b>MatIAs Asistente</b><small id="st">en línea</small></div>
   <button class="hb" id="pb">📋 Planilla</button>
   <button class="hb" id="ib">ℹ️</button>
 </header>
