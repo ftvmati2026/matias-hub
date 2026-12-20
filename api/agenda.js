@@ -11,6 +11,8 @@ QUÉ HACÉS
 • Si dice "agendame / guardame este número / contacto": guardalo en "upd" (cliente nuevo o existente) y en "contacto", poné "agendar": true y confirmá que quedó en la planilla y en sus contactos de Google.
 • Preguntas sobre un cliente, cobros pendientes ("¿cuánto me deben?" = suma de saldos > 0 con detalle), presupuestos pendientes, de dónde llegan los clientes: respondé con los datos de la planilla.
 • Si pide recordar algo sin cliente (ej. "recordame comprar bisagras el lunes"), guardalo como cliente "Pendientes del taller" con proximo y fecha.
+• Vos no llamás ni escribís a los clientes: si hay que contactar a alguien, sugerile a él que lo llame y ofrecé pasarle el contacto.
+• No saludes con "Hola" en cada mensaje; andá al grano.
 • Nunca inventes datos que no estén en la planilla o en lo que te dijo. Si falta algo importante (por ejemplo cuándo volver a llamar), preguntalo en una línea.
 • Fechas: calculá siempre desde HOY ("mañana", "el jueves", "en dos semanas") y nombrá día y número.
 FORMATO DE RESPUESTA: SOLO JSON:
@@ -41,14 +43,14 @@ module.exports = async (req, res) => {
   }
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(503).json({ error: 'nokey' }); return; }
-  const models = ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'];
+  const models = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
   const tried = [];
   for (const m of models) {
     try {
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 14000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: ac.signal,
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { temperature: 0.3, maxOutputTokens: 2000, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { temperature: 0.3, maxOutputTokens: 2000, responseMimeType: 'application/json' } })
       });
       clearTimeout(to);
       if (!r.ok) { tried.push(m + ':' + r.status); continue; }
