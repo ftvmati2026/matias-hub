@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asistente Acción Creativa · demo</title>
+<meta name="theme-color" content="#075e54">
+<style>
+:root{--wa:#075e54;--wa2:#128c7e;--me:#d9fdd3;--bg:#efeae2;--txt:#111b21;--sub:#667781}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#d1d7db;color:var(--txt);display:flex;justify-content:center}
+.app{width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+header{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#7b2cff 50%,#ff2bd6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.hd{flex:1;min-width:0}.hd b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd small{font-size:12.5px;opacity:.85}
+.hb{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:7px 9px;font-size:13px;font-weight:600}
+#chat{flex:1;overflow-y:auto;padding:12px 10px 6px;background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px}
+.day{text-align:center;margin:4px auto 10px;background:#fff;color:var(--sub);font-size:12px;padding:4px 10px;border-radius:7px;width:max-content;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.note{margin:0 auto 10px;background:#fff7d6;color:#54656f;font-size:12px;padding:6px 10px;border-radius:7px;max-width:92%;text-align:center}
+.m{max-width:84%;padding:6px 8px 18px;border-radius:8px;margin:3px 0;font-size:14.6px;line-height:1.4;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-wrap;word-wrap:break-word;animation:in .22s cubic-bezier(.22,1,.36,1)}
+.m time{position:absolute;right:7px;bottom:3px;font-size:11px;color:var(--sub)}
+.b{background:#fff;margin-right:auto;border-top-left-radius:0}
+.u{background:var(--me);margin-left:auto;border-top-right-radius:0}
+.u time::after{content:" ✓✓";color:#53bdeb}
+.typing{display:inline-flex;gap:3px;padding:10px 12px}.typing i{width:7px;height:7px;border-radius:50%;background:#9aa5ab;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:var(--bg);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:#fff;border:1px solid #d1d7db;color:var(--wa2);border-radius:16px;padding:6px 11px;font-size:13px}
+form{display:flex;gap:6px;padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
+input{flex:1;border:0;border-radius:22px;padding:11px 15px;font-size:15.5px;outline:none;background:#fff;min-width:0}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:var(--wa2);color:#fff;font-size:19px;flex:none;transition:transform .15s}
+.send:active{transform:scale(.92)}
+.rec{display:none;align-items:center;gap:10px;padding:8px 16px;background:#fff;margin:0 8px;border-radius:22px;font-size:14px;color:#54656f}
+.rec.on{display:flex}.rec .rh{flex:1}.rec button{border:0;background:none;font-size:18px}
+.dotr{width:10px;height:10px;border-radius:50%;background:#e53935;animation:dot 1s infinite}
+.m audio{display:block;width:220px;max-width:100%;height:36px}
+.m .tr{display:block;font-size:12.5px;color:#54656f;font-style:italic;margin-top:4px}
+/* contact card */
+.cc{background:#fff;border-radius:8px;border-top-left-radius:0;max-width:84%;width:270px;margin:3px auto 3px 0;box-shadow:0 1px .5px rgba(0,0,0,.13);overflow:hidden;animation:in .22s}
+.cc .top{display:flex;align-items:center;gap:10px;padding:10px 10px 8px}
+.cc .ph{width:42px;height:42px;border-radius:50%;background:#dfe5e7;display:grid;place-items:center;font-size:20px;color:#fff;background:#9fb0b7}
+.cc b{display:block;font-size:15px}.cc small{color:var(--sub);font-size:13px}
+.cc .bt{display:flex;border-top:1px solid #e9edef}
+.cc .bt a,.cc .bt button{flex:1;text-align:center;padding:10px 4px;color:var(--wa2);font-weight:600;font-size:14px;text-decoration:none;border:0;background:none}
+.cc .bt>*+*{border-left:1px solid #e9edef}
+.ok{font-size:12.5px;color:#1f7a4d;background:#e7f6ee;padding:6px 10px;border-top:1px solid #e9edef}
+/* sheets */
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:5}
+.sheet.on{display:flex}
+.card{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:90dvh;overflow:auto;font-size:14.5px;line-height:1.45}
+.card h2{font-size:18px;margin-bottom:6px;color:var(--wa)}.card h3{font-size:15px;margin:12px 0 4px}
+.card li{margin-left:18px}.card .x{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px}
+.card p.s{font-size:12.5px;color:var(--sub)}
+.tw{overflow-x:auto;margin-top:10px;border:1px solid #e3e3e3;border-radius:8px}
+table.pl{border-collapse:collapse;font-size:12.5px;min-width:760px}
+table.pl th{background:#0f9d58;color:#fff;text-align:left;padding:6px 7px;white-space:nowrap;position:sticky;top:0}
+table.pl td{border-bottom:1px solid #eee;padding:6px 7px;vertical-align:top}
+table.pl tr.hl td{background:#fff3b0}
+.st{display:inline-block;border-radius:10px;padding:1px 7px;font-size:11.5px;font-weight:600;color:#fff;white-space:nowrap}
+.rst{margin-top:12px;border:1px solid #ccc;background:#fff;border-radius:6px;padding:6px 10px;font-size:12.5px;color:#54656f}
+.brand{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid #eee;font-size:12.5px;color:var(--sub)}
+.brand img{width:90px}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#111b21;color:#fff;font-size:13px;padding:8px 14px;border-radius:18px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.on{opacity:.92}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="av">AC</div>
+  <div class="hd"><b>Asistente Acción Creativa</b><small id="st">en línea</small></div>
+  <button class="hb" id="pb">📋 Planilla</button>
+  <button class="hb" id="ib">ℹ️</button>
+</header>
+<div id="chat">
+  <div class="day">HOY</div>
+  <div class="note">🔒 Demo del asistente personal de agenda, hecho por MatIAs Soluciones Inteligentes. Los clientes son de ejemplo. Tocá 📋 Planilla para ver cómo se va llenando sola.</div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="rec" id="rec"><span class="dotr"></span><span id="rt">0:00</span><span class="rh">Grabando… tocá ➤ para enviar</span><button type="button" id="rc" aria-label="Cancelar">🗑️</button></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Escribí o mandá un audio 🎤"><button class="send" id="sb" aria-label="Enviar o grabar audio">🎤</button></form>
+
+<div class="sheet" id="sp"><div class="card"><button class="x" id="px">✕</button><h2>📋 Planilla de clientes</h2><p class="s">Así queda en Google Drive. El asistente la completa solo con lo que le contás. Deslizá para ver todas las columnas.</p><div class="tw"><table class="pl" id="pt"></table></div><button class="rst" id="pr">↺ Volver a los datos de ejemplo</button></div></div>
+<div class="sheet" id="sh"><div class="card">
+  <button class="x" id="cx">✕</button>
+  <h2>Cómo funciona</h2>
+  <p>Es un contacto más en tu WhatsApp. Le escribís o le mandás audios como a una secretaria, y él anota todo en tu planilla de clientes y te organiza el día.</p>
+  <h3>Probá decirle</h3>
+  <ul><li>¿Qué tengo que hacer hoy?</li><li>Salí de lo de Marta, terminé el placard y me pagó todo</li><li>¿Cuál es el número de Ramón?</li><li>Agendame a Pedro Sosa, 261 555-0199, quiere un rack de TV</li><li>¿Cuánto me deben?</li><li>Recordame comprar bisagras el lunes</li></ul>
+  <h3>En la versión real</h3>
+  <ul><li>Funciona en tu WhatsApp de siempre, con un número aparte solo para el asistente</li><li>Tu número y tus clientes no cambian</li><li>La planilla queda en tu Google Drive</li><li>Los contactos que le pidas agendar aparecen solos en tu celular</li></ul>
+  <div class="brand"><img src="matias-logo.png" alt="MatIAs" onerror="this.style.display='none'"><div><b style="color:#111b21">MatIAs Soluciones Inteligentes</b><br>WhatsApp +54 9 261 559-2708</div></div>
+</div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const TZ='America/Argentina/Buenos_Aires';
+const ymd=d=>d.toLocaleDateString('en-CA',{timeZone:TZ});
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const HOY=()=>new Date().toLocaleDateString('es-AR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'})+' ('+ymd(new Date())+')';
+function sample(){return[
+ {nombre:'Marta Gómez',tel:'261 555-0101',dir:'Lavalle 820, Godoy Cruz',origen:'Instagram',trabajo:'Arreglo de placard',estado:'En fabricación',proximo:'Ir a su casa a terminar el placard',fecha:plus(0),monto:90000,sena:45000,saldo:45000,ultimo:plus(-3),notas:'También quiere presupuesto de una cajonera para el living'},
+ {nombre:'Ramón Díaz',tel:'261 555-0102',dir:'Paso de los Andes 1200, Ciudad',origen:'Recomendado por Jorge Ruiz',trabajo:'Vestidor',estado:'Presupuestar',proximo:'Pasarle la cotización del vestidor',fecha:plus(0),monto:0,sena:0,saldo:0,ultimo:plus(-1),notas:'Midió 2,40 m de ancho. Quiere melamina blanca'},
+ {nombre:'Laura Pérez',tel:'261 555-0103',dir:'San Martín 1450, Maipú',origen:'Recomendada por Marta Gómez',trabajo:'Silla a medida',estado:'En fabricación',proximo:'Entregar la silla y cobrar el saldo',fecha:plus(1),monto:150000,sena:70000,saldo:80000,ultimo:plus(-2),notas:'Hoy comprar materiales para terminarla (tapizado y tornillería)'},
+ {nombre:'Sofía Torres',tel:'261 555-0105',dir:'Rodríguez Peña 2100, Maipú',origen:'Facebook',trabajo:'Mueble de lavadero',estado:'Presupuestado',proximo:'Llamar para ver si acepta el presupuesto',fecha:plus(-1),monto:320000,sena:0,saldo:0,ultimo:plus(-6),notas:'Presupuesto enviado por WhatsApp'},
+ {nombre:'Jorge Ruiz',tel:'261 555-0104',dir:'Mitre 300, Luján de Cuyo',origen:'Google',trabajo:'Cambio de 2 puertas placa',estado:'Terminado',proximo:'Pedirle una reseña en Google',fecha:plus(-2),monto:210000,sena:210000,saldo:0,ultimo:plus(-9),notas:'Quedó muy conforme'},
+ {nombre:'Carlos Herrera',tel:'261 555-0106',dir:'Urquiza 45, Guaymallén',origen:'Recomendado por Laura Pérez',trabajo:'Rack de TV + biblioteca',estado:'Presupuestar',proximo:'Ir a tomar medidas',fecha:plus(3),monto:0,sena:0,saldo:0,ultimo:plus(-1),notas:''}
+]}
+const VER='ac2';
+if(localStorage.getItem('ac_v')!==VER){localStorage.removeItem('ac_cl');localStorage.setItem('ac_v',VER)}
+let CL;try{CL=JSON.parse(localStorage.getItem('ac_cl'))}catch(e){}if(!Array.isArray(CL)||!CL.length)CL=sample();
+const save=()=>localStorage.setItem('ac_cl',JSON.stringify(CL));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const money=n=>n?'$'+Math.round(n).toLocaleString('es-AR').replace(/,/g,'.'):'—';
+const fdate=s=>{if(!s)return'';const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'numeric'})};
+const SC={'Presupuestar':'#ff8a00','Presupuestado':'#7b2cff','En fabricación':'#00a3cc','Para entregar':'#e0249e','Terminado':'#25a35a'};
+let HL=[];
+function merge(upd){(upd||[]).forEach(u=>{if(!u||!u.nombre)return;const k=norm(u.nombre);let c=CL.find(x=>norm(x.nombre)===k)||CL.find(x=>norm(x.nombre).split(' ')[0]===k.split(' ')[0]&&(k.split(' ').length===1||norm(x.nombre).includes(k.split(' ')[1]||'')));
+ if(!c){c={nombre:u.nombre,tel:'',dir:'',origen:'',trabajo:'',estado:'Presupuestar',proximo:'',fecha:'',monto:0,sena:0,saldo:0,ultimo:ymd(new Date()),notas:''};CL.push(c)}
+ Object.keys(u).forEach(f=>{if(f==='nombre'&&c.nombre)return;if(u[f]!==null&&u[f]!==undefined&&u[f]!=='')c[f]=u[f]});HL.push(c.nombre)});save()}
+function showP(){const t=document.getElementById('pt');const cols=[['nombre','Cliente'],['tel','Teléfono'],['dir','Dirección'],['origen','Cómo llegó'],['trabajo','Trabajo'],['estado','Estado'],['proximo','Próximo paso'],['fecha','Fecha'],['monto','Monto'],['sena','Seña'],['saldo','Saldo'],['ultimo','Último contacto'],['notas','Notas']];
+ t.innerHTML='';const h=document.createElement('tr');cols.forEach(c=>{const th=document.createElement('th');th.textContent=c[1];h.appendChild(th)});t.appendChild(h);
+ CL.forEach(c=>{const r=document.createElement('tr');if(HL.includes(c.nombre))r.className='hl';cols.forEach(([k])=>{const td=document.createElement('td');let v=c[k];
+  if(k==='estado'){const s=document.createElement('span');s.className='st';s.style.background=SC[v]||'#667781';s.textContent=v||'';td.appendChild(s)}else{if(k==='monto'||k==='sena'||k==='saldo')v=money(Number(v)||0);if(k==='fecha'||k==='ultimo')v=fdate(v);td.textContent=v||''}r.appendChild(td)});t.appendChild(r)});
+ document.getElementById('sp').classList.add('on');setTimeout(()=>{HL=[]},3000)}
+const chat=document.getElementById('chat');
+const now=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const tm=document.createElement('time');tm.textContent=now();d.appendChild(tm);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function typing(){const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;document.getElementById('st').textContent='escribiendo…';return d}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
+function contactCard(c,ag){const w=document.createElement('div');w.className='cc';const tel=String(c.tel).replace(/[^\d+]/g,'');
+ w.innerHTML='<div class="top"><div class="ph">👤</div><div><b></b><small></small></div></div><div class="bt"><a>📞 Llamar</a><button>💬 Mensaje</button></div>';
+ w.querySelector('b').textContent=c.nombre;w.querySelector('small').textContent=c.tel;
+ const a=w.querySelector('a');a.href='tel:+549'+tel.replace(/^\+?54?9?/,'');a.onclick=e=>{e.preventDefault();toast('Demo: acá se abre la llamada a '+c.nombre)};
+ w.querySelector('button').onclick=()=>toast('Demo: acá se abre el chat con '+c.nombre);
+ if(ag){const o=document.createElement('div');o.className='ok';o.textContent='✓ Agendado en tus contactos de Google';w.appendChild(o)}
+ chat.appendChild(w);chat.scrollTop=chat.scrollHeight}
+const convo=[];
+async function call(extra){const ctl=new AbortController();setTimeout(()=>ctl.abort(),45000);
+ const r=await fetch('/api/agenda',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({msgs:convo,clientes:CL,hoy:HOY()},extra||{})),signal:ctl.signal});
+ if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j}
+function done(j){document.getElementById('st').textContent='en línea';
+ if(!j){add('Se me cortó la conexión 🙈 Mandámelo de nuevo.','b');return}
+ if(j.upd&&j.upd.length)merge(j.upd);
+ add(j.a,'b');convo.push({r:'b',t:j.a});
+ if(j.contacto)contactCard(j.contacto,j.agendar);
+ if(j.upd&&j.upd.length){const b=document.createElement('button');b.className='hb';b.style.cssText='display:block;margin:2px 0 6px;background:#fff;color:#128c7e;box-shadow:0 1px .5px rgba(0,0,0,.13)';b.textContent='📋 Ver cómo quedó la planilla';b.onclick=showP;chat.appendChild(b);chat.scrollTop=chat.scrollHeight}}
+async function reply(text){convo.push({r:'u',t:text});const t=typing();let j=null;try{j=await call()}catch(e){}t.remove();if(!j)convo.pop();done(j)}
+const q=document.getElementById('q'),sb=document.getElementById('sb'),rec=document.getElementById('rec'),rt=document.getElementById('rt');
+function icon(){sb.textContent=(q.value.trim()||mr)?'➤':'🎤'}
+q.addEventListener('input',icon);
+let mr=null,chunks=[],t0=0,tick=null,cancel=false;
+async function startRec(){
+ if(!navigator.mediaDevices||!window.MediaRecorder){add('Tu navegador no deja grabar audio acá. Probá desde Chrome.','b');return}
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){add('Para mandar audios abrí esta página en Chrome y permití el micrófono 🎤','b');return}
+ chunks=[];cancel=false;mr=new MediaRecorder(st);
+ mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(tick);rec.classList.remove('on');const mime=mr.mimeType||'audio/webm';mr=null;icon();if(!cancel&&chunks.length)sendAudio(new Blob(chunks,{type:mime}))};
+ mr.start();t0=Date.now();rec.classList.add('on');rt.textContent='0:00';icon();
+ tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);rt.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=90)mr&&mr.stop()},250)}
+document.getElementById('rc').onclick=()=>{cancel=true;mr&&mr.stop()};
+async function sendAudio(blob){
+ const d=add('','u');const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(blob);d.insertBefore(au,d.firstChild);
+ const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+ const t=typing();let j=null;try{j=await call({audio:{mime:blob.type,b64}})}catch(e){}t.remove();
+ if(j){const sp=document.createElement('span');sp.className='tr';sp.textContent='🎤 '+(j.tr||'(audio)');d.insertBefore(sp,d.lastChild);convo.push({r:'u',t:'[audio] '+(j.tr||'')})}
+ else{document.getElementById('st').textContent='en línea';add('No pude escuchar bien el audio 🙈 ¿Me lo mandás de nuevo o me lo escribís?','b');return}
+ done(j)}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();if(mr){mr.stop();return}const v=q.value.trim();if(!v){startRec();return}add(v,'u');q.value='';icon();reply(v)};
+const CH=['¿Qué tengo que hacer hoy?','Salí de lo de Marta, terminé el placard y me pagó el saldo. Le paso presupuesto de la cajonera el jueves','¿Cuál es el número de Ramón?','Agendame a Pedro Sosa, 261 555-0199, quiere un rack de TV','¿Cuánto me deben?','¿Qué presupuestos tengo pendientes?','¿Qué le hicimos a Laura?','Recordame comprar bisagras el lunes'];
+const cbox=document.getElementById('chips');
+CH.forEach(c=>{const b=document.createElement('button');b.textContent=c.length>42?c.slice(0,40)+'…':c;b.onclick=()=>{add(c,'u');reply(c)};cbox.appendChild(b)});
+document.getElementById('pb').onclick=showP;
+document.getElementById('px').onclick=()=>document.getElementById('sp').classList.remove('on');
+document.getElementById('pr').onclick=()=>{CL=sample();HL=[];save();showP()};
+document.getElementById('ib').onclick=()=>document.getElementById('sh').classList.add('on');
+document.getElementById('cx').onclick=()=>document.getElementById('sh').classList.remove('on');
+const H=Number(new Date().toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit'}));
+const sal=H<13?'Buen día':H<20?'Buenas tardes':'Buenas noches';
+setTimeout(()=>{const t=sal+' 👋 Soy tu asistente. Contame cómo te fue con cada cliente, por audio o por texto, y yo lo anoto y te armo la agenda. Probá preguntarme "¿qué tengo que hacer hoy?"';add(t,'b');convo.push({r:'b',t})},500);
+</script>
+</body>
+</html>
