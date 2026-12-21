@@ -64,7 +64,7 @@ module.exports = async (req, res) => {
   if (!contents.length || contents[contents.length - 1].role !== 'user') { res.status(400).json({ error: 'empty' }); return; }
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(503).json({ error: 'nokey' }); return; }
-  const models = ['gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'];
+  const models = ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
   const tried = [];
   for (const m of models) {
     try {
