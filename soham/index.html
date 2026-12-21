@@ -39,6 +39,7 @@ header{background:var(--sg);color:#fff;display:flex;align-items:center;gap:10px;
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:var(--bg);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.chips{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}
 .chips button{flex:none;background:#fff;border:1px solid #d6d9cf;color:var(--sg);border-radius:16px;padding:6px 11px;font-size:13px;transition:transform .15s var(--ease)}
 .chips button:active{transform:scale(.96)}
 form{display:flex;gap:6px;padding:6px 8px 8px;background:var(--bg)}
@@ -173,27 +174,26 @@ function add(t,who){const d=document.createElement('div');d.className='m '+who;d
 function typing(){const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);scroll();st.textContent='escribiendo…';return d}
 function note(h){const n=document.createElement('div');n.className='pend';n.innerHTML=h;chat.appendChild(n);scroll()}
 async function call(extra){
-  const ctl=new AbortController();setTimeout(()=>ctl.abort(),22000);
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),38000);
   const r=await fetch('/api/soham',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({msgs:convo},extra||{})),signal:ctl.signal});
   if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j;
 }
-function rule(t){const n=norm(t);for(const [re,k] of RULES){if(re.test(n))return {a:KB[k],lead:{estado:k==='humano'?'humano':'consulta',resumen:'Consulta: "'+t.slice(0,120)+'"'}}}return {a:"Dame un segundito que lo consulto con el equipo y te respondo por acá 🙌",lead:{estado:'consulta',resumen:'Consulta sin responder: "'+t.slice(0,120)+'"'}}}
+function rule(t){const n=norm(t);for(const [re,k] of RULES){if(re.test(n))return {fb:1,a:KB[k],lead:{estado:k==='humano'?'humano':'consulta',resumen:'Consulta: "'+t.slice(0,120)+'"'}}}return {fb:1,a:"Dame un segundito que lo consulto con el equipo y te respondo por acá 🙌",lead:{estado:'consulta',resumen:'Consulta sin responder: "'+t.slice(0,120)+'"'}}}
 
 /* ficha para la dueña */
-const LEAD={nombre:'',tratamiento:'',sede:'',dia:'',franja:'',estado:'',resumen:''};let shownHum=false,shownTurno=false;
+const LEAD={nombre:'',tratamiento:'',sede:'',dia:'',franja:'',estado:'',resumen:''};let shownHum=false,shownTurno=false,hasTurno=false,hasHum=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderLead(changed){
-  const E={turno:['turno','✅ Turno pre-reservado · confirmar horario'],humano:['humano','🙋 Pide hablar con una persona'],consulta:['','💬 Consultando']};
-  const e=E[LEAD.estado]||E.consulta;
-  const rows=[['Clienta',LEAD.nombre||'—','nombre'],['Le interesa',LEAD.tratamiento||'—','tratamiento'],['Sede',LEAD.sede||'—','sede'],['Día',LEAD.dia||'—','dia'],['Franja',LEAD.franja||'—','franja'],['Estado','<span class="st '+e[0]+'">'+e[1]+'</span>','estado'],['Resumen',LEAD.resumen||'—','resumen']];
+  let est='';if(hasTurno)est+='<span class="st turno">✅ Turno pre-reservado · confirmar horario</span> ';if(hasHum)est+='<span class="st humano">🙋 Pide hablar con una persona</span>';if(!est)est='<span class="st">💬 Consultando</span>';
+  const rows=[['Clienta',LEAD.nombre||'—','nombre'],['Le interesa',LEAD.tratamiento||'—','tratamiento'],['Sede',LEAD.sede||'—','sede'],['Día',LEAD.dia||'—','dia'],['Franja',LEAD.franja||'—','franja'],['Estado',est,'estado'],['Resumen',LEAD.resumen||'—','resumen']];
   document.getElementById('lead').innerHTML='<div class="rows">'+rows.map(r=>'<div class="row'+(changed.includes(r[2])?' fl':'')+'"><span>'+r[0]+'</span><div>'+(r[2]==='estado'?r[1]:esc(r[1]))+'</div></div>').join('')+'</div>';
   const ph=document.getElementById('ph');ph.classList.add('live');document.getElementById('pht').textContent='actualizado '+now();
 }
-function merge(L){if(!L)return;const ch=[];['nombre','tratamiento','sede','dia','franja','estado','resumen'].forEach(k=>{const v=String(L[k]||'').trim();if(!v)return;if(k==='estado'&&LEAD.estado==='turno'&&v==='consulta')return;if(v!==LEAD[k]){LEAD[k]=v;ch.push(k)}});renderLead(ch);
-  if(LEAD.estado==='humano'&&!shownHum){shownHum=true;note('🙋 <b>Derivado:</b> a la dueña le llega un aviso y el chat queda marcado para que lo atienda una persona.')}
-  if(LEAD.estado==='turno'&&!shownTurno){shownTurno=true;note('🗓️ <b>Turno pre-reservado.</b> Mirá abajo la ficha que le llega a Soham para confirmar.')}}
+function merge(L,fb){if(!L)return;const ch=[];['nombre','tratamiento','sede','dia','franja','resumen'].forEach(k=>{let v=String(L[k]||'').trim();if(!v)return;if(k==='resumen'&&fb&&LEAD.resumen)v=LEAD.resumen+' · '+v;if(v!==LEAD[k]){LEAD[k]=v;ch.push(k)}});const es=String(L.estado||'');if(es==='turno'&&!hasTurno){hasTurno=true;ch.push('estado')}if(es==='humano'&&!hasHum){hasHum=true;ch.push('estado')}LEAD.estado=hasTurno?'turno':(hasHum?'humano':'consulta');renderLead(ch);
+  if(hasHum&&!shownHum){shownHum=true;note('🙋 <b>Derivado:</b> a la dueña le llega un aviso y el chat queda marcado para que lo atienda una persona.')}
+  if(hasTurno&&!shownTurno){shownTurno=true;note('🗓️ <b>Turno pre-reservado.</b> Mirá abajo la ficha que le llega a Soham para confirmar.')}}
 
-function done(j){st.textContent='en línea';const out=j.a;add(out,'b');convo.push({r:'b',t:out});merge(j.lead)}
+function done(j){st.textContent='en línea';const out=j.a;add(out,'b');convo.push({r:'b',t:out});merge(j.lead,j.fb)}
 async function reply(text){
   convo.push({r:'u',t:text});
   busy=true;const t=typing();let j;

@@ -64,17 +64,17 @@ module.exports = async (req, res) => {
   if (!contents.length || contents[contents.length - 1].role !== 'user') { res.status(400).json({ error: 'empty' }); return; }
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(503).json({ error: 'nokey' }); return; }
-  const models = ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite'];
+  const models = ['gemini-flash-latest', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'];
   const tried = [];
   for (const m of models) {
     try {
-      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 9000);
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 7000);
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: ac.signal,
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { temperature: 0.5, maxOutputTokens: 700, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } } })
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { temperature: 0.5, maxOutputTokens: 700, responseMimeType: 'application/json' } })
       });
       clearTimeout(to);
-      if (!r.ok) { tried.push(m + ':' + r.status); continue; }
+      if (!r.ok) { let et = ''; try { et = ((await r.json()).error || {}).message || ''; } catch (e) {} tried.push(m + ':' + r.status + ' ' + String(et).slice(0, 80)); continue; }
       const j = await r.json();
       const txt = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.text || '').join('').trim();
       if (!txt) { tried.push(m + ':empty'); continue; }
