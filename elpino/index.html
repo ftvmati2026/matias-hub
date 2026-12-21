@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Pino Hotel · Asistente de WhatsApp (demo)</title>
+<meta name="description" content="Demo del asistente de WhatsApp con IA para El Pino Hotel, Mar de Ajó.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a8171a">
+<link rel="icon" href="avatar.jpg">
+<link rel="preload" as="image" href="habitacion.webp">
+<style>
+:root{--rd:#a8171a;--rd2:#c01a1d;--me:#dcf8c6;--bg:#efeae2;--cr:#faf6f0;--txt:#161616;--sub:#555;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cr);color:var(--txt);line-height:1.45;font-size:17px}
+.wrap{max-width:500px;margin:0 auto;padding:0 0 30px}
+.brand{display:flex;align-items:center;gap:12px;padding:14px 16px 12px}
+.brand img{height:54px;width:auto;display:block}
+.brand .bt{flex:1;min-width:0}
+.brand .bt b{display:block;font-size:20px;color:var(--rd)}
+.brand .bt small{display:block;font-size:15px;color:var(--sub)}
+.tag{font-size:12px;font-weight:700;letter-spacing:.12em;color:#8a6b6b;border:1px solid #d9c3c3;border-radius:4px;padding:2px 6px;align-self:flex-start;margin-top:4px}
+.help{display:block;width:calc(100% - 32px);margin:0 16px 12px;background:#fff;border:1.5px solid #e2cfcf;color:var(--rd);font-size:16px;font-weight:600;border-radius:10px;padding:11px;text-align:center}
+.app{height:min(80dvh,720px);min-height:480px;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden;border-top:1px solid #ddd2c4;border-bottom:1px solid #ddd2c4}
+@media(min-width:520px){.app{border:1px solid #ddd2c4;border-radius:14px}}
+header{background:var(--rd);color:#fff;display:flex;align-items:center;gap:11px;padding:10px 12px}
+.av{width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;background:#fff}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.hd{flex:1;min-width:0}.hd b{display:block;font-size:18px}.hd small{font-size:14px;opacity:.92}
+.wm{position:absolute;right:10px;top:70px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:rgba(168,23,26,.5);border:1px solid rgba(168,23,26,.3);border-radius:4px;padding:1px 6px;background:rgba(250,246,240,.75);pointer-events:none}
+#chat{flex:1;overflow-y:auto;padding:12px 10px 6px;display:flex;flex-direction:column;background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px;overscroll-behavior:contain}
+.day{align-self:center;margin:4px auto 10px;background:#fff;color:var(--sub);font-size:13px;padding:4px 10px;border-radius:7px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.note{align-self:center;margin:0 auto 10px;background:#fbf0c9;color:#4a4636;font-size:15px;padding:8px 12px;border-radius:8px;max-width:94%;text-align:center}
+.m{max-width:88%;padding:8px 10px 21px;border-radius:9px;margin:4px 0;font-size:17.5px;line-height:1.45;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-wrap;word-wrap:break-word;animation:in .26s var(--ease)}
+.m time{position:absolute;right:8px;bottom:3px;font-size:12px;color:#667}
+.b{background:#fff;align-self:flex-start;border-top-left-radius:0}
+.u{background:var(--me);align-self:flex-end;border-top-right-radius:0;min-width:76px}
+.u time::after{content:" ✓✓";color:#34b7f1}
+.m .tr{display:block;font-size:14px;color:#4b5a45;font-style:italic;margin-top:4px}
+.m audio{display:block;width:230px;max-width:100%;height:38px}
+.ph1{padding:4px 4px 21px;max-width:78%}
+.ph1 img{display:block;width:100%;height:auto;border-radius:6px;aspect-ratio:3/2;object-fit:cover;background:#ddd;cursor:zoom-in}
+.ph1.fly img{aspect-ratio:auto}
+.ph1 span{display:block;font-size:14px;color:#555;padding:4px 4px 0}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}.typing i{width:8px;height:8px;border-radius:50%;background:#9aa5ab;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:7px 10px;background:var(--bg);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:#fff;border:1.5px solid #e0cccc;color:var(--rd);border-radius:18px;padding:8px 13px;font-size:15.5px;font-weight:600;transition:transform .15s var(--ease)}
+.chips button:active{transform:scale(.96)}
+form{display:flex;gap:7px;padding:6px 8px 9px;background:var(--bg)}
+input{flex:1;min-width:0;border:0;border-radius:24px;padding:12px 16px;font-size:17.5px;outline:none;background:#fff}
+.send{width:50px;height:50px;flex:none;border-radius:50%;border:0;background:var(--rd);color:#fff;font-size:21px;transition:transform .15s var(--ease)}
+.send:active{transform:scale(.92)}
+.rec{display:none;align-items:center;gap:10px;padding:9px 16px;background:#fff;margin:0 8px;border-radius:22px;font-size:15px;color:#54656f}
+.rec.on{display:flex}.rec .rh{flex:1}.rec button{border:0;background:none;font-size:20px}
+.dotr{width:10px;height:10px;border-radius:50%;background:#e53935;animation:dot 1s infinite}
+.pend{align-self:center;margin:8px auto;background:#fdecec;border:1px solid #efc5c5;color:#5e1a1a;font-size:15px;padding:9px 12px;border-radius:9px;max-width:94%;text-align:center;animation:in .26s var(--ease)}
+
+.own{margin:26px 14px 0}
+.own h2{font-size:21px;color:var(--rd);margin-bottom:4px}
+.own p.s{font-size:16px;color:var(--sub);margin-bottom:12px}
+.phone{background:#fff;border:1px solid #e3d8cc;border-radius:12px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fbf8f3;border-bottom:1px solid #ece4d8;font-size:14px;color:var(--sub)}
+.ph i{width:9px;height:9px;border-radius:50%;background:#b8bfb2;flex:none}.ph.live i{background:#25d366}
+.ph b{color:var(--txt);font-weight:600;flex:1}
+.rows{padding:4px 14px 10px}
+.row{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #e8dfd2;font-size:17px}
+.row:last-child{border-bottom:0}
+.row span{flex:0 0 118px;color:var(--sub);font-size:15px;padding-top:2px}
+.row div{flex:1;min-width:0;word-wrap:break-word}
+.row.big div{font-weight:700}
+.row.fl div{animation:fl 1.4s var(--ease)}
+@keyframes fl{from{background:#f6e9b8}to{background:transparent}}
+.st{display:inline-block;font-size:15px;font-weight:600;padding:3px 9px;border-radius:10px;background:#eef0ea;color:#444}
+.st.cot{background:#e3effc;color:#1b4f8a}.st.due{background:#dff3e4;color:#1d6b38}
+.empty{padding:18px 14px;font-size:16px;color:var(--sub)}
+.how{margin:26px 14px 0;font-size:17px;color:#2c2c2c}
+.how h2{font-size:21px;color:var(--rd);margin-bottom:8px}
+.how li{margin:0 0 8px 20px}
+.data{margin:16px 14px 0;font-size:14px;color:var(--sub)}
+footer{margin:28px 14px 0;padding-top:18px;border-top:1px solid #e3d8cc;display:flex;gap:14px;align-items:center}
+footer .lg{width:84px;height:72px;flex:none;border-radius:10px;background:#f6efe2 url(matias-logo.webp) center/92% auto no-repeat}
+footer .tx{font-size:15px;color:#333;line-height:1.5}
+footer .tx b.n{font-size:18px;color:var(--txt)}
+footer a{color:var(--rd);text-decoration:none;font-weight:600}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.card{background:#fff;width:100%;max-width:500px;border-radius:16px 16px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;font-size:17px;line-height:1.5;animation:up .3s var(--ease)}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.card h2{font-size:21px;margin-bottom:8px;color:var(--rd)}.card h3{font-size:17px;margin:14px 0 4px}
+.card li{margin-left:20px}.card .x{float:right;border:0;background:#eee;border-radius:50%;width:38px;height:38px;font-size:17px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:10;padding:14px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:90dvh;border-radius:6px}
+.end{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px;gap:14px}
+.end h1{font-size:24px;color:var(--rd)}
+.end p{color:var(--sub);font-size:17px;max-width:330px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<div class="brand"><img src="logo.png" alt="El Pino Hotel" width="97" height="54"><div class="bt"><b>Asistente de WhatsApp</b><small>Belgrano 1260 · Mar de Ajó</small></div><span class="tag">DEMO</span></div>
+<button class="help" id="ib" type="button">ℹ️ Cómo probar esta demo</button>
+<div class="app">
+<header>
+  <div class="av"><img src="avatar.jpg" alt="El Pino Hotel" width="46" height="46"></div>
+  <div class="hd"><b>El Pino Hotel</b><small id="st">en línea</small></div>
+</header>
+<div class="wm">DEMO</div>
+<div id="chat">
+  <div class="day">HOY</div>
+  <div class="note">Escriba como si fuera un huésped. Le responde una inteligencia artificial con la información del hotel. También puede mandar audios 🎤</div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="rec" id="rec"><span class="dotr"></span><span id="rt">0:00</span><span class="rh">Grabando… toque ➤ para enviar</span><button type="button" id="rc" aria-label="Cancelar">🗑️</button></div>
+<form id="f"><input id="q" autocomplete="off" enterkeyhint="send" placeholder="Escriba un mensaje"><button class="send" id="sb" aria-label="Enviar o grabar audio">🎤</button></form>
+</div>
+
+<section class="own">
+  <h2>📲 Lo que le llega al dueño</h2>
+  <p class="s">Mientras el huésped chatea, a su celular le llega este resumen con la cotización. Se completa solo.</p>
+  <div class="phone">
+    <div class="ph" id="ph"><i></i><b>Asistente El Pino</b><span id="pht">esperando consulta</span></div>
+    <div id="lead"><div class="empty">Todavía no hay consultas. Escriba arriba, por ejemplo "somos 2 adultos y un nene del 10 al 14 de enero", y mire cómo se arma la ficha acá.</div></div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>Cómo trabajaría en El Pino</h2>
+  <ul>
+    <li>Contesta al instante, de día y de noche, en un WhatsApp del hotel.</li>
+    <li>Cotiza solo: noches, tarifa, total y la seña del 20%, con el resto en efectivo.</li>
+    <li>Manda fotos del hotel y los folletos de Fin de Año, Cena Show y actividades.</li>
+    <li>Cuando el huésped quiere reservar o hablar con alguien, se lo pasa a usted con todos los datos.</li>
+    <li>Entiende audios y los responde por escrito.</li>
+  </ul>
+</section>
+<p class="data">Datos usados: tarifas, servicios, horarios y forma de pago informados por el hotel (diciembre 2026). Tarifas vigentes al día de hoy, pueden cambiar. Fotos de pinohotel.com.ar y folletos del hotel.</p>
+
+<footer>
+  <div class="lg" role="img" aria-label="Logo MatIAs"></div>
+  <div class="tx"><b class="n">MatIAs</b><br><b>Soluciones Inteligentes</b><br>
+  <a href="https://wa.me/5492615592708">WhatsApp +54 9 261 559-2708</a><br>
+  <a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a></div>
+</footer>
+</div>
+
+<div class="sheet" id="sh"><div class="card">
+  <button class="x" id="cx" aria-label="Cerrar">✕</button>
+  <h2>Cómo probar esta demo</h2>
+  <p>Arriba está el chat como lo vería un huésped en WhatsApp. Escríbale o mándele un audio: responde una inteligencia artificial real, con la información de El Pino.</p>
+  <h3>Pruebe por ejemplo</h3>
+  <ul><li>"Somos 2 adultos y un nene, del 10 al 14 de enero"</li><li>"¿Tienen aire acondicionado?"</li><li>"¿Puedo pagar con tarjeta?"</li><li>"Mándeme fotos"</li><li>"Quiero hablar con el dueño"</li></ul>
+  <h3>Qué ve usted</h3>
+  <p>Debajo del chat, en "Lo que le llega al dueño", aparece la ficha de cada huésped: nombre, fechas, noches, personas, habitación, total, seña del 20% y lo que paga en efectivo.</p>
+  <p style="margin-top:12px;font-size:15px;color:#666">Es una demo: no se reserva nada ni se envían mensajes. Disponible hasta el 4 de enero de 2027.</p>
+</div></div>
+<div class="lb" id="lb"><img id="lbi" alt=""></div>
+
+<script>
+(function(){
+const END=Date.parse('2027-01-05T00:00:00-03:00');
+const SIGN='<footer style="border:0;margin:10px 0 0;padding:0;text-align:left"><div class="lg"></div><div class="tx"><b class="n">MatIAs</b><br><b>Soluciones Inteligentes</b><br><a href="https://wa.me/5492615592708">WhatsApp +54 9 261 559-2708</a><br><a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a></div></footer>';
+if(Date.now()>=END){document.body.innerHTML='<div class="end"><img src="logo.png" alt="El Pino Hotel" style="height:70px"><h1>Demo finalizada</h1><p>Esta demo del asistente de WhatsApp para El Pino Hotel ya terminó. Para activarlo, escríbanos.</p>'+SIGN+'</div>';return}
+
+const HAB={sup_doble:['Superior Doble',2,130000],sup_triple:['Superior Triple',3,150000],sup_cuad:['Superior Cuádruple',4,170000],dlx_triple:['De Luxe Triple',3,150000],dlx_cuad:['De Luxe Cuádruple',4,180000]};
+const FOTO={habitacion:['habitacion.webp','Habitación'],pileta:['pileta.webp','Pileta y parque'],parque:['parque.webp','Parque con juegos'],comedor:['comedor.webp','Comedor'],'fin-de-ano':['fin-de-ano.webp','Cena de Fin de Año'],'cena-show':['cena-show.webp','Cena Show de los sábados'],actividades:['actividades.webp','Actividades Verano 2027'],brunch:['brunch.webp','Tardes de Brunch']};
+const money=n=>'$'+Math.round(n).toLocaleString('es-AR').replace(/,/g,'.');
+const fdate=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'})};
+
+/* respuestas guionadas (si la IA no responde) */
+const KB={
+ saludo:"¡Buenas! 👋 Bienvenido a El Pino Hotel, en Mar de Ajó, a una cuadra de la playa. Con gusto le paso tarifas, le muestro fotos o le armo una cotización. ¿Para qué fechas y cuántas personas serían?",
+ tarifas:"Estas son las tarifas por noche y por habitación, con desayuno, cochera y wifi incluidos (tarifa vigente al día de hoy):\n• Superior Doble: $130.000\n• Superior Triple: $150.000\n• Superior Cuádruple: $170.000\n• De Luxe Triple: $150.000\n• De Luxe Cuádruple: $180.000\n¿Para qué fechas y cuántas personas le cotizo?",
+ aire:"El hotel no tiene aire acondicionado, pero es de doble pared y doble vidrio, así que no es caluroso 😊 Además la playa está a una cuadra y tiene la pileta en el parque.",
+ tarjeta:"No trabajamos con tarjeta de crédito ni cuotas. Para reservar se deja una seña del 20% del total y el resto se abona en efectivo en el hotel.",
+ incluye:"La tarifa incluye desayuno, cochera y wifi. Además tiene pileta en el parque, juegos para los chicos y parrilla para usar 🌳",
+ horario:"El check-in es desde las 14 h (si llega antes y la habitación está libre, se la damos antes) y el check-out hasta las 10 h.",
+ fin:"La Cena de Fin de Año del 31/12 es de $48.000 por persona: arrollado, pollo al champagne, frutillas con crema o flan mixto, pan dulce y brindis. Hay menú infantil, show de magia, música y baile 🥂",
+ show:"Todos los sábados a las 21 h hay Cena Show con el Mago Baiuka: magia, baile, música de los 80 y karaoke. Las reservas se hacen al 11 5459 8436.",
+ activ:"En el verano hay actividades: caminatas en la playa, tai chi y estiramientos, búsqueda del tesoro, torneos de tejo, truco y pool, y los sábados Cena Show 🎉",
+ brunch:"Todos los días de 18 a 21 h están las Tardes de Brunch \"El Pino\": preparaciones caseras, tortas y dulces, opciones saladas y café ☕",
+ donde:"Estamos en Belgrano 1260, Mar de Ajó, a una cuadra de la playa 🌊",
+ fotos:"Le comparto unas fotos del hotel 😊",
+ dueno:"Perfecto. Le paso todos sus datos al dueño del hotel, que lo contacta por este mismo WhatsApp para confirmar la reserva y pasarle los datos de la seña 🙌",
+ gracias:"¡Gracias a usted! Cualquier consulta, escríbanos cuando quiera 😊"
+};
+const RULES=[[/(dueno|duenio|persona|humano|alguien|encargad|reclamo|queja|confirm|reservar|reserva|sena)/,'dueno'],[/(foto|imagen|ver el hotel|como es|como son)/,'fotos'],[/(aire|calor|caluros|ventilad)/,'aire'],[/(tarjeta|cuota|credito|debito)/,'tarjeta'],[/(fin de ano|ano nuevo|31|reveillon)/,'fin'],[/(show|baiuka|sabado)/,'show'],[/(actividad|chicos|ninos hacer|animaci)/,'activ'],[/(brunch|merienda)/,'brunch'],[/(check|entrada|salida|hora)/,'horario'],[/(incluye|desayuno|cochera|wifi|estacionamiento|pileta)/,'incluye'],[/(precio|tarifa|cuanto|sale|cuesta|valor)/,'tarifas'],[/(donde|direcci|ubica|playa)/,'donde'],[/(gracias|genial|perfecto)/,'gracias'],[/(hola|buen)/,'saludo']];
+const FBF={fotos:['habitacion','pileta','parque'],fin:['fin-de-ano'],show:['cena-show'],activ:['actividades'],brunch:['brunch']};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ñ/g,'n');
+const MES={enero:1,febrero:2,marzo:3,abril:4,mayo:5,junio:6,julio:7,agosto:8,septiembre:9,setiembre:9,octubre:10,noviembre:11,diciembre:12};
+const NUM={un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6};
+const FS={};
+function parseFb(n){
+  const m=n.match(/(\d{1,2})\s*(?:de\s+\w+\s*)?(?:al|-|a|hasta el|hasta)\s*(?:el\s*)?(\d{1,2})\s*(?:de\s*)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)/);
+  if(m){const mo=MES[m[3]],t=new Date();let y=t.getFullYear();if(new Date(y,mo-1,+m[2])<t)y++;let d1=+m[1],d2=+m[2];const p=x=>String(x).padStart(2,'0');let mo1=mo;if(d1>d2)mo1=mo-1;FS.in=y+'-'+p(mo1)+'-'+p(d1);FS.out=y+'-'+p(mo)+'-'+p(d2)}
+  const a=n.match(/(\d|un|uno|una|dos|tres|cuatro|cinco|seis)\s+(adult|mayor|grande|personas)/);if(a)FS.ad=+a[1]||NUM[a[1]];
+  if(/somos dos|mi (esposa|esposo|senora|marido|pareja)|matrimonio/.test(n)&&!FS.ad)FS.ad=2;
+  const c=n.match(/(\d|un|uno|una|dos|tres|cuatro)\s+(nin|nen|chic|hij|menor|bebe)/);if(c)FS.ni=+c[1]||NUM[c[1]];
+  if(/de ?lux/.test(n))FS.dlx=1;
+}
+function fbQuote(){
+  if(!FS.in||!FS.out||!FS.ad)return null;const pers=FS.ad+(FS.ni||0);if(pers>4)return null;
+  const k=(FS.dlx&&pers>=3?'dlx_':'sup_')+(pers<=2?'doble':pers==3?'triple':'cuad');const h=HAB[k];
+  const n=Math.round((Date.parse(FS.out)-Date.parse(FS.in))/864e5);if(n<1||n>60)return null;const total=n*h[2],sena=Math.round(total*.2);
+  return {hab:h[0],entrada:FS.in,salida:FS.out,noches:n,tarifa:h[2],total,sena,resto:total-sena};
+}
+function rule(t){
+  const n=norm(t);parseFb(n);
+  const pers=(FS.ad||0)+(FS.ni||0);
+  if(/(\d{1,2}).*(enero|febrero|marzo|diciembre)|adult|personas|somos/.test(n)&&!/dueno|hablar/.test(n)){
+    const q=fbQuote();
+    if(q){return {fb:1,a:'Para '+q.noches+' noches en la '+q.hab+': '+money(q.tarifa)+' por noche, total '+money(q.total)+' con desayuno, cochera y wifi incluidos (tarifa vigente al día de hoy). Para reservar se deja una seña del 20%: '+money(q.sena)+', y el resto, '+money(q.resto)+', se abona en efectivo en el hotel. ¿Le gustaría reservar?',cot:q,lead:{adultos:String(FS.ad||''),ninos:FS.ni?String(FS.ni):'',estado:'cotizado',resumen:'Pidió cotización: '+q.hab+', '+q.noches+' noches.'}}}
+    if(pers>4)return {fb:1,a:'Para '+pers+' personas lo arma el dueño (por ejemplo con dos habitaciones). Ya le paso su consulta para que lo contacte por acá 🙌',lead:{estado:'dueno',resumen:'Grupo de '+pers+' personas: armar opción.'}};
+    if(!FS.in)return {fb:1,a:'¡Con gusto le cotizo! ¿Qué día llegarían y qué día se irían?',lead:{estado:'consulta'}};
+    if(!FS.ad)return {fb:1,a:'¿Cuántas personas serían, adultos y chicos?',lead:{estado:'consulta'}};
+  }
+  for(const [re,k] of RULES){if(re.test(n))return {fb:1,a:KB[k],fotos:FBF[k]||[],cot:k==='dueno'?fbQuote():null,lead:{estado:k==='dueno'?'dueno':'consulta',resumen:k==='dueno'?'Quiere reservar / hablar con usted.':'Consulta: "'+t.slice(0,100)+'"'}}}
+  return {fb:1,a:'Déjeme consultarlo con el dueño y le respondo por acá 🙌',lead:{estado:'consulta',resumen:'Consulta para responder: "'+t.slice(0,100)+'"'}};
+}
+
+const chat=document.getElementById('chat'),q=document.getElementById('q'),sb=document.getElementById('sb'),st=document.getElementById('st');
+const now=()=>new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+const convo=[];let busy=false;
+function scroll(){chat.scrollTop=chat.scrollHeight}
+function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;const tm=document.createElement('time');tm.textContent=now();d.appendChild(tm);chat.appendChild(d);scroll();return d}
+function photo(k){const f=FOTO[k];if(!f)return;const d=document.createElement('div');d.className='m b ph1'+(['fin-de-ano','cena-show','actividades','brunch'].includes(k)?' fly':'');const im=new Image();im.src=f[0];im.alt=f[1];im.loading='eager';im.onload=scroll;im.onclick=()=>{document.getElementById('lbi').src=f[0];document.getElementById('lb').classList.add('on')};const sp=document.createElement('span');sp.textContent=f[1];const tm=document.createElement('time');tm.textContent=now();d.append(im,sp,tm);chat.appendChild(d);scroll()}
+function typing(){const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);scroll();st.textContent='escribiendo…';return d}
+function note(h){const n=document.createElement('div');n.className='pend';n.innerHTML=h;chat.appendChild(n);scroll()}
+async function call(extra){
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),40000);
+  const r=await fetch('/api/elpino',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({msgs:convo},extra||{})),signal:ctl.signal});
+  if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j;
+}
+
+/* ficha para el dueño */
+const LEAD={nombre:'',adultos:'',ninos:'',resumen:''};let COT=null,hasCot=false,hasDue=false,shownDue=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderLead(ch){
+  let est='<span class="st">💬 Consultando</span>';if(hasCot)est='<span class="st cot">🧾 Cotizado</span>';if(hasDue)est='<span class="st due">📞 Listo para que usted lo contacte</span>';
+  const pers=[LEAD.adultos?LEAD.adultos+' adulto'+(LEAD.adultos=='1'?'':'s'):'',LEAD.ninos?(/^\d+$/.test(LEAD.ninos)?LEAD.ninos+' niño'+(LEAD.ninos=='1'?'':'s'):LEAD.ninos):''].filter(Boolean).join(' + ');
+  const c=COT;
+  const rows=[['Huésped',LEAD.nombre||'—','nombre'],['Teléfono','Su número de WhatsApp (llega solo)','tel'],['Fechas',c?fdate(c.entrada)+' al '+fdate(c.salida):'—','cot'],['Noches',c?String(c.noches):'—','cot'],['Personas',pers||'—','pers'],['Habitación',c?c.hab:'—','cot'],['Tarifa',c?money(c.tarifa)+' por noche':'—','cot'],['Total',c?money(c.total):'—','cot',1],['Seña 20%',c?money(c.sena):'—','cot',1],['Resto efectivo',c?money(c.resto)+' (al llegar)':'—','cot'],['Estado',est,'estado'],['Resumen',LEAD.resumen||'—','resumen']];
+  document.getElementById('lead').innerHTML='<div class="rows">'+rows.map(r=>'<div class="row'+(r[3]?' big':'')+(ch.includes(r[2])?' fl':'')+'"><span>'+r[0]+'</span><div>'+(r[2]==='estado'?r[1]:esc(r[1]))+'</div></div>').join('')+'</div>';
+  document.getElementById('ph').classList.add('live');document.getElementById('pht').textContent='actualizado '+now();
+}
+function merge(j){
+  const L=j.lead||{},ch=[];
+  ['nombre','adultos','ninos','resumen'].forEach(k=>{let v=String(L[k]||'').trim();if(!v)return;if(k==='resumen'&&j.fb&&LEAD.resumen&&!LEAD.resumen.includes(v))v=LEAD.resumen+' · '+v;if(v!==LEAD[k]){LEAD[k]=v;ch.push(k==='nombre'?'nombre':k==='resumen'?'resumen':'pers')}});
+  if(j.cot&&j.cot.total){if(!COT||COT.total!==j.cot.total||COT.entrada!==j.cot.entrada)ch.push('cot');COT=j.cot;if(!hasCot){hasCot=true;ch.push('estado')}}
+  const es=String(L.estado||'');if(es==='cotizado'&&!hasCot&&COT){hasCot=true;ch.push('estado')}
+  if(/^due/.test(es)&&!hasDue){hasDue=true;ch.push('estado')}
+  if(!ch.length&&!document.querySelector('.rows')&&!es)return;
+  renderLead(ch);
+  if(hasDue&&!shownDue){shownDue=true;note('📞 <b>Pasado al dueño:</b> le llega un aviso con la ficha de abajo para llamar o escribir al huésped y cerrar la reserva.')}
+}
+function done(j){st.textContent='en línea';const out=j.a;add(out,'b');convo.push({r:'b',t:out+((j.fotos||[]).length?' [envió fotos: '+j.fotos.join(', ')+']':'')});(j.fotos||[]).forEach((k,i)=>setTimeout(()=>photo(k),250*(i+1)));merge(j)}
+async function reply(text){
+  convo.push({r:'u',t:text});
+  busy=true;const t=typing();let j;
+  try{j=await call();parseFb(norm(text))}catch(e){j=rule(text)}
+  t.remove();done(j);busy=false;
+}
+function icon(){sb.textContent=(q.value.trim()||mr)?'➤':'🎤'}
+q.addEventListener('input',icon);
+let mr=null,chunks=[],t0=0,tick=null,cancel=false;const rec=document.getElementById('rec'),rt=document.getElementById('rt');
+async function startRec(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){add('Desde este navegador no se pueden grabar audios acá. Pruebe con Chrome, o escríbame 🙂','b');return}
+  let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){add('Para mandar un audio, permita el micrófono 🎤 (o escríbame, como prefiera).','b');return}
+  chunks=[];cancel=false;mr=new MediaRecorder(s);
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{s.getTracks().forEach(x=>x.stop());clearInterval(tick);rec.classList.remove('on');const mime=mr.mimeType||'audio/webm';mr=null;icon();if(!cancel&&chunks.length)sendAudio(new Blob(chunks,{type:mime}))};
+  mr.start();t0=Date.now();rec.classList.add('on');rt.textContent='0:00';icon();
+  tick=setInterval(()=>{const s2=Math.floor((Date.now()-t0)/1000);rt.textContent=Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0');if(s2>=60)mr&&mr.stop()},250);
+}
+document.getElementById('rc').onclick=()=>{cancel=true;mr&&mr.stop()};
+async function sendAudio(blob){
+  const d=add('','u');const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(blob);d.insertBefore(au,d.firstChild);
+  const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+  busy=true;const t=typing();let j;
+  try{j=await call({audio:{mime:blob.type,b64}});const sp=document.createElement('span');sp.className='tr';sp.textContent='🎤 '+(j.tr||'(audio)');d.insertBefore(sp,d.lastChild);convo.push({r:'u',t:'[audio] '+(j.tr||'')})}
+  catch(e){j={a:'No pude escuchar bien el audio 🙈 ¿Me lo escribe o lo manda de nuevo?'}}
+  t.remove();done(j);busy=false;
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();if(mr){mr.stop();return}const v=q.value.trim();if(!v){startRec();return}if(busy)return;add(v,'u');q.value='';icon();reply(v)};
+const CH=["Somos 2 adultos y un nene, del 10 al 14 de enero","¿Tienen aire acondicionado?","¿Puedo pagar con tarjeta?","Mándeme fotos","¿Qué incluye?","Cena de Fin de Año","Quiero hablar con el dueño"];
+const cbox=document.getElementById('chips');
+CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{if(busy)return;add(c,'u');reply(c)};cbox.appendChild(b)});
+const sh=document.getElementById('sh');
+document.getElementById('ib').onclick=()=>sh.classList.add('on');
+document.getElementById('cx').onclick=()=>sh.classList.remove('on');
+sh.onclick=e=>{if(e.target===sh)sh.classList.remove('on')};
+document.getElementById('lb').onclick=e=>e.currentTarget.classList.remove('on');
+setTimeout(()=>{add(KB.saludo,'b');convo.push({r:'b',t:KB.saludo})},450);
+})();
+</script>
+</body>
+</html>
