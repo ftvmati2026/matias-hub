@@ -101,13 +101,13 @@ module.exports = async (req, res) => {
   if (!contents.length || contents[contents.length - 1].role !== 'user') { res.status(400).json({ error: 'empty' }); return; }
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(503).json({ error: 'nokey' }); return; }
-  const models = ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
+  const models = ['gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
   const tried = [], t0 = Date.now();
   for (const m of models) {
     const left = 22000 - (Date.now() - t0);
     if (left < 2500) { tried.push(m + ':skip'); continue; }
     try {
-      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), Math.min(9000, left));
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), Math.min(8000, left));
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: ac.signal,
         body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 900, responseMimeType: 'application/json' } })
