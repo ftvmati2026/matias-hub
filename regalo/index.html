@@ -82,25 +82,10 @@ footer .marca{font-size:14px;margin-top:2px}
 
   <section class="paso off" id="p2">
     <span class="num">PASO 2</span>
-    <h2>Subí esta imagen a tu historia y etiquetá a @soluciones.matias</h2>
-    <img class="prev" src="historia-preview.jpg" width="540" height="960" alt="Imagen para tu historia: Yo fui parte de la capacitación de MatIAs Soluciones Inteligentes" loading="lazy">
-    <a class="btn btn-dl" id="bajar" href="historia-matias.jpg" download="historia-matias.jpg">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-      Descargar imagen
-    </a>
-    <ol>
-      <li><b>Descargá</b> la imagen con el botón de arriba.</li>
-      <li>En Instagram, <b>subila a tu historia</b> (tocá tu foto de perfil o deslizá a la derecha desde el inicio).</li>
-      <li>Tocá el ícono de stickers, elegí <b>“Mención”</b> y escribí <span class="mencion">@soluciones.matias</span>. Ubicalo en el espacio libre y publicá.</li>
-    </ol>
-    <p class="nota">Tiene que ser el sticker de <b>Mención</b> (con @), no texto escrito. Y tu cuenta tiene que estar <b>pública</b> para que me llegue.</p>
-  </section>
-
-  <section class="paso off" id="p3">
-    <span class="num">PASO 3</span>
-    <h2>Pedí tu regalo 🎄</h2>
-    <p>Cuando la publiques, mandá un mensaje a <b>@soluciones.matias</b> por Instagram con la palabra <b>REGALO</b> y te llega el link al instante.</p>
+    <h2>Escribime REGALO por mensaje 🎄</h2>
+    <p>Mandá un mensaje a <b>@soluciones.matias</b> con la palabra <b>REGALO</b> y te llega el link al instante.</p>
     <a class="btn btn-dl" href="https://ig.me/m/soluciones.matias" target="_blank" rel="noopener">Escribir REGALO</a>
+    <p class="nota">Solo les llega a quienes me siguen. Si todavía no me seguís, primero hacé el paso 1.</p>
   </section>
 
   <footer>
@@ -114,13 +99,12 @@ footer .marca{font-size:14px;margin-top:2px}
 </main>
 <script>
 (function(){
-  var K='matias-regalo-v1', p1=document.getElementById('p1'), p2=document.getElementById('p2'), p3=document.getElementById('p3');
+  var K='matias-regalo-v1', p1=document.getElementById('p1'), p2=document.getElementById('p2');
   function st(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
   function save(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
   function paint(scroll){
     var s=st();
     if(s.f){p1.classList.add('seguido');p2.classList.remove('off');p2.classList.add('on');}
-    if(s.d){p3.classList.remove('off');p3.classList.add('on');}
     if(scroll&&s.f){setTimeout(function(){p2.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},250)}
   }
   paint(false);
@@ -138,23 +122,6 @@ footer .marca{font-size:14px;margin-top:2px}
   });
   document.addEventListener('visibilitychange',function(){if(!document.hidden)paint(true)});
 
-  // Descarga: compartir archivo (Android/iOS) o link de descarga
-  var file=null;
-  function prep(){
-    if(file||!window.fetch||!window.File)return;
-    fetch('historia-matias.jpg').then(function(r){return r.blob()}).then(function(b){file=new File([b],'historia-matias.jpg',{type:'image/jpeg'})}).catch(function(){});
-  }
-  if('requestIdleCallback' in window){requestIdleCallback(prep)}else{setTimeout(prep,1200)}
-  document.getElementById('bajar').addEventListener('click',function(e){
-    var s=st(); s.f=1; s.d=1; save(s); paint(false);
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-      e.preventDefault();
-      navigator.share({files:[file],title:'Mi historia MatIAs'}).catch(function(err){
-        if(err&&err.name==='AbortError')return;
-        var a=document.createElement('a');a.href='historia-matias.jpg';a.download='historia-matias.jpg';document.body.appendChild(a);a.click();a.remove();
-      });
-    }
-  });
 })();
 </script>
 </body>
