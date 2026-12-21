@@ -28,7 +28,7 @@ header{background:var(--rd);color:#fff;display:flex;align-items:center;gap:11px;
 .av{width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;background:#fff}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
 .hd{flex:1;min-width:0}.hd b{display:block;font-size:18px}.hd small{font-size:14px;opacity:.92}
-.wm{position:absolute;right:10px;top:70px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:rgba(168,23,26,.5);border:1px solid rgba(168,23,26,.3);border-radius:4px;padding:1px 6px;background:rgba(250,246,240,.75);pointer-events:none}
+.wm{flex:none;font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:2px 6px}
 #chat{flex:1;overflow-y:auto;padding:12px 10px 6px;display:flex;flex-direction:column;background-color:var(--bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px;overscroll-behavior:contain}
 .day{align-self:center;margin:4px auto 10px;background:#fff;color:var(--sub);font-size:13px;padding:4px 10px;border-radius:7px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .note{align-self:center;margin:0 auto 10px;background:#fbf0c9;color:#4a4636;font-size:15px;padding:8px 12px;border-radius:8px;max-width:94%;text-align:center}
@@ -46,9 +46,9 @@ header{background:var(--rd);color:#fff;display:flex;align-items:center;gap:11px;
 .typing{display:inline-flex;gap:4px;padding:12px 14px}.typing i{width:8px;height:8px;border-radius:50%;background:#9aa5ab;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:7px 10px;background:var(--bg);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:7px 10px 2px;background:var(--bg)}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;background:#fff;border:1.5px solid #e0cccc;color:var(--rd);border-radius:18px;padding:8px 13px;font-size:15.5px;font-weight:600;transition:transform .15s var(--ease)}
+.chips button{flex:none;background:#fff;border:1.5px solid #e0cccc;color:var(--rd);border-radius:18px;padding:7px 12px;font-size:15px;font-weight:600;transition:transform .15s var(--ease)}
 .chips button:active{transform:scale(.96)}
 form{display:flex;gap:7px;padding:6px 8px 9px;background:var(--bg)}
 input{flex:1;min-width:0;border:0;border-radius:24px;padding:12px 16px;font-size:17.5px;outline:none;background:#fff}
@@ -93,7 +93,7 @@ footer a{color:var(--rd);text-decoration:none;font-weight:600}
 .card h2{font-size:21px;margin-bottom:8px;color:var(--rd)}.card h3{font-size:17px;margin:14px 0 4px}
 .card li{margin-left:20px}.card .x{float:right;border:0;background:#eee;border-radius:50%;width:38px;height:38px;font-size:17px}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:10;padding:14px}
-.lb.on{display:flex}.lb img{max-width:100%;max-height:90dvh;border-radius:6px}
+.lb.on{display:flex}.lx{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:20px}.lb img{max-width:100%;max-height:90dvh;border-radius:6px}
 .end{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px;gap:14px}
 .end h1{font-size:24px;color:var(--rd)}
 .end p{color:var(--sub);font-size:17px;max-width:330px}
@@ -108,8 +108,8 @@ footer a{color:var(--rd);text-decoration:none;font-weight:600}
 <header>
   <div class="av"><img src="avatar.jpg" alt="El Pino Hotel" width="46" height="46"></div>
   <div class="hd"><b>El Pino Hotel</b><small id="st">en línea</small></div>
+  <span class="wm">DEMO</span>
 </header>
-<div class="wm">DEMO</div>
 <div id="chat">
   <div class="day">HOY</div>
   <div class="note">Escriba como si fuera un huésped. Le responde una inteligencia artificial con la información del hotel. También puede mandar audios 🎤</div>
@@ -158,7 +158,7 @@ footer a{color:var(--rd);text-decoration:none;font-weight:600}
   <p>Debajo del chat, en "Lo que le llega al dueño", aparece la ficha de cada huésped: nombre, fechas, noches, personas, habitación, total, seña del 20% y lo que paga en efectivo.</p>
   <p style="margin-top:12px;font-size:15px;color:#666">Es una demo: no se reserva nada ni se envían mensajes. Disponible hasta el 4 de enero de 2027.</p>
 </div></div>
-<div class="lb" id="lb"><img id="lbi" alt=""></div>
+<div class="lb" id="lb"><button type="button" class="lx" aria-label="Cerrar">✕</button><img id="lbi" alt=""></div>
 
 <script>
 (function(){
@@ -202,6 +202,7 @@ function parseFb(n){
   const c=n.match(/(\d|un|uno|una|dos|tres|cuatro)\s+(nin|nen|chic|hij|menor|bebe)/);if(c)FS.ni=+c[1]||NUM[c[1]];
   if(/de ?lux/.test(n))FS.dlx=1;
 }
+function nameFb(t){let m=t.match(/(?:[Mm]e llamo|[Mm]i nombre es|[Ss]oy)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/);if(m)return m[1];m=t.match(/(?:me llamo|mi nombre es)\s+([a-záéíóúñ]{3,})/i);return m?m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase():''}
 function fbQuote(){
   if(!FS.in||!FS.out||!FS.ad)return null;const pers=FS.ad+(FS.ni||0);if(pers>4)return null;
   const k=(FS.dlx&&pers>=3?'dlx_':'sup_')+(pers<=2?'doble':pers==3?'triple':'cuad');const h=HAB[k];
@@ -209,7 +210,8 @@ function fbQuote(){
   return {hab:h[0],entrada:FS.in,salida:FS.out,noches:n,tarifa:h[2],total,sena,resto:total-sena};
 }
 function rule(t){
-  const n=norm(t);parseFb(n);
+  const n=norm(t);parseFb(n);const nm=nameFb(t);const r0=rule0(t,n);if(nm){r0.lead=r0.lead||{};r0.lead.nombre=nm;if(r0.lead.estado==='dueno'&&!/^Perfecto, /.test(r0.a))r0.a=r0.a.replace(/^Perfecto\./,'Perfecto, '+nm.split(' ')[0]+'.')}return r0}
+function rule0(t,n){
   const pers=(FS.ad||0)+(FS.ni||0);
   if(/(\d{1,2}).*(enero|febrero|marzo|diciembre)|adult|personas|somos/.test(n)&&!/dueno|hablar/.test(n)){
     const q=fbQuote();
@@ -231,7 +233,7 @@ function photo(k){const f=FOTO[k];if(!f)return;const d=document.createElement('d
 function typing(){const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);scroll();st.textContent='escribiendo…';return d}
 function note(h){const n=document.createElement('div');n.className='pend';n.innerHTML=h;chat.appendChild(n);scroll()}
 async function call(extra){
-  const ctl=new AbortController();setTimeout(()=>ctl.abort(),40000);
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),26000);
   const r=await fetch('/api/elpino',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({msgs:convo},extra||{})),signal:ctl.signal});
   if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return j;
 }
@@ -241,7 +243,7 @@ const LEAD={nombre:'',adultos:'',ninos:'',resumen:''};let COT=null,hasCot=false,
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderLead(ch){
   let est='<span class="st">💬 Consultando</span>';if(hasCot)est='<span class="st cot">🧾 Cotizado</span>';if(hasDue)est='<span class="st due">📞 Listo para que usted lo contacte</span>';
-  const pers=[LEAD.adultos?LEAD.adultos+' adulto'+(LEAD.adultos=='1'?'':'s'):'',LEAD.ninos?(/^\d+$/.test(LEAD.ninos)?LEAD.ninos+' niño'+(LEAD.ninos=='1'?'':'s'):LEAD.ninos):''].filter(Boolean).join(' + ');
+  const nm=LEAD.ninos.match(/^(\d+)\s*(.*)$/);const pers=[LEAD.adultos?(parseInt(LEAD.adultos)||LEAD.adultos)+' adulto'+(parseInt(LEAD.adultos)===1?'':'s'):'',LEAD.ninos&&LEAD.ninos!=='0'?(nm?nm[1]+' niño'+(nm[1]==='1'?'':'s')+(nm[2]?' '+nm[2]:''):LEAD.ninos):''].filter(Boolean).join(' + ');
   const c=COT;
   const rows=[['Huésped',LEAD.nombre||'—','nombre'],['Teléfono','Su número de WhatsApp (llega solo)','tel'],['Fechas',c?fdate(c.entrada)+' al '+fdate(c.salida):'—','cot'],['Noches',c?String(c.noches):'—','cot'],['Personas',pers||'—','pers'],['Habitación',c?c.hab:'—','cot'],['Tarifa',c?money(c.tarifa)+' por noche':'—','cot'],['Total',c?money(c.total):'—','cot',1],['Seña 20%',c?money(c.sena):'—','cot',1],['Resto efectivo',c?money(c.resto)+' (al llegar)':'—','cot'],['Estado',est,'estado'],['Resumen',LEAD.resumen||'—','resumen']];
   document.getElementById('lead').innerHTML='<div class="rows">'+rows.map(r=>'<div class="row'+(r[3]?' big':'')+(ch.includes(r[2])?' fl':'')+'"><span>'+r[0]+'</span><div>'+(r[2]==='estado'?r[1]:esc(r[1]))+'</div></div>').join('')+'</div>';
@@ -286,7 +288,7 @@ async function sendAudio(blob){
   t.remove();done(j);busy=false;
 }
 document.getElementById('f').onsubmit=e=>{e.preventDefault();if(mr){mr.stop();return}const v=q.value.trim();if(!v){startRec();return}if(busy)return;add(v,'u');q.value='';icon();reply(v)};
-const CH=["Somos 2 adultos y un nene, del 10 al 14 de enero","¿Tienen aire acondicionado?","¿Puedo pagar con tarjeta?","Mándeme fotos","¿Qué incluye?","Cena de Fin de Año","Quiero hablar con el dueño"];
+const CH=["Somos 2 adultos y un nene, del 10 al 14 de enero","¿Tienen aire acondicionado?","¿Aceptan tarjeta?","Mándeme fotos","¿Qué incluye?","Quiero hablar con el dueño"];
 const cbox=document.getElementById('chips');
 CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{if(busy)return;add(c,'u');reply(c)};cbox.appendChild(b)});
 const sh=document.getElementById('sh');

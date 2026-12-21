@@ -60,7 +60,7 @@ FORMATO: respondé SOLO JSON:
 "a":"tu respuesta de WhatsApp (con los marcadores si cotizás)",
 "fotos":[],
 "cot":{"entrada":"AAAA-MM-DD o vacío","salida":"AAAA-MM-DD o vacío","hab":"sup_doble | sup_triple | sup_cuad | dlx_triple | dlx_cuad | vacío"},
-"lead":{"nombre":"","adultos":"","ninos":"cantidad y edades si las dijo","estado":"consulta | cotizado | dueno","resumen":"una línea para el dueño: quién es, qué quiere y qué falta o qué hay que hacer"}}
+"lead":{"nombre":"nombre y apellido si lo dijo","adultos":"número","ninos":"número, y edades entre paréntesis si las dijo, ej: 1 (8 años); vacío si no hay chicos","estado":"consulta | cotizado | dueno","resumen":"una o dos líneas para el dueño que resuman TODA la charla hasta ahora: quién es, qué cotizó, qué preguntó y qué hay que hacer"}}
 Mantené en "cot" y "lead" los datos ya conocidos de la charla (no los borres en cada mensaje). Estado "cotizado" cuando ya diste un total; "dueno" cuando derivás.`;
 
 const money = n => '$' + Math.round(n).toLocaleString('es-AR').replace(/,/g, '.');
@@ -101,10 +101,12 @@ module.exports = async (req, res) => {
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(503).json({ error: 'nokey' }); return; }
   const models = ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
-  const tried = [];
+  const tried = [], t0 = Date.now();
   for (const m of models) {
+    const left = 22000 - (Date.now() - t0);
+    if (left < 2500) { tried.push(m + ':skip'); continue; }
     try {
-      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 8000);
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), Math.min(9000, left));
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, signal: ac.signal,
         body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 900, responseMimeType: 'application/json' } })
@@ -126,7 +128,7 @@ module.exports = async (req, res) => {
       const fotos = (Array.isArray(o.fotos) ? o.fotos : []).map(String).filter(f => FOTOS.includes(f)).filter((f, i, s) => s.indexOf(f) === i).slice(0, 3);
       const L = o.lead && typeof o.lead === 'object' ? o.lead : {};
       const s = k => String(L[k] || '').slice(0, 200);
-      res.status(200).json({ a: a.slice(0, 1000), tr: String(o.tr || '').slice(0, 600), fotos, cot: q, lead: { nombre: s('nombre'), adultos: s('adultos'), ninos: s('ninos'), estado: s('estado'), resumen: String(L.resumen || '').slice(0, 300) }, m });
+      res.status(200).json({ a: a.slice(0, 1000), tr: String(o.tr || '').slice(0, 600), fotos, cot: q, lead: { nombre: s('nombre'), adultos: s('adultos'), ninos: s('ninos'), estado: s('estado'), resumen: String(L.resumen || '').slice(0, 300) }, m, tried });
       return;
     } catch (e) { tried.push(m + ':' + (e.name || 'err')); }
   }
