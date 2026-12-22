@@ -372,13 +372,13 @@
             <h2>Cinco pilares para crecer en ventas y en la vida.</h2>
           </div>
           <div class="x-ticket x-reveal">
-            <div class="x-ticket__stub" role="img" aria-label="Lunes 21 de diciembre">
-              <span class="x-ticket__dow" aria-hidden="true">LUNES</span>
-              <span class="x-ticket__day" aria-hidden="true"><b>21</b><span>DIC</span></span>
+            <div class="x-ticket__stub" role="img" aria-label="Fecha a confirmar">
+              <span class="x-ticket__dow" aria-hidden="true">FECHA</span>
+              <span class="x-ticket__day" aria-hidden="true"><b style="font-size:40px">PRONTO</b></span>
             </div>
             <div class="x-ticket__info">
               <span class="chip chip--solid">Presencial</span>
-              <p class="x-ticket__place"><b>Torres Emilia</b>Emilio Civit 484, Mendoza</p>
+              <p class="x-ticket__place"><b>Mendoza</b>Fecha y lugar a confirmar. Sacá tu ticket y te avisamos.</p>
             </div>
           </div>
           <ul class="x-pillars">
@@ -389,9 +389,7 @@
             <li class="x-reveal"><div class="x-pillar"><span class="x-num" aria-hidden="true" data-t="05"></span><h3><span aria-hidden="true">🤖</span> Inteligencia artificial aplicada a las ventas</h3><p>Nuevas herramientas para vender mejor.</p></div></li>
           </ul>
           <div class="x-reveal">
-            <a class="x-cta" href="https://www.instagram.com/actionfemdz/" target="_blank" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-ig"/></svg>Seguinos en Instagram para inscribirte
-            </a>
+            <button type="button" class="x-cta" id="tk-open">🎟️ Sacar mi ticket</button>
           </div>
         </section>
 
@@ -420,7 +418,6 @@
             <li class="x-reveal"><h3>Fernando Becerra</h3><p>CEO AutoRed</p></li>
             <li class="x-reveal"><h3>Gastón Conte</h3><p>CEO Velox Motors</p></li>
             <li class="x-reveal"><h3>Samir Ortiz</h3><p>CEO Novora</p></li>
-            <li class="x-reveal"><h3>Maxi Herrera</h3><p>Natania</p></li>
             <li class="x-reveal"><h3>Matías Gómez</h3><p>CEO MatIAs Soluciones Inteligentes</p></li>
           </ul>
         </section>
@@ -488,6 +485,80 @@
         }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
         items.forEach(function (el) { io.observe(el); });
       })();
+    </script>
+
+    <div class="tk" id="tk" hidden>
+      <div class="tk__box" role="dialog" aria-modal="true" aria-labelledby="tk-h">
+        <button type="button" class="tk__x" id="tk-x" aria-label="Cerrar">×</button>
+        <div id="tk-s1">
+          <h3 id="tk-h">Antes de sacar tu ticket</h3>
+          <p class="tk__aviso">⚠️ Si no podés asistir a la capacitación de Action Fé, avisá con <b>3 días de anticipación</b>. Si no avisás, vas a perder la <b>prioridad en la fila</b> para las próximas capacitaciones.</p>
+          <button type="button" class="x-cta" id="tk-ok">Acepto</button>
+        </div>
+        <form id="tk-s2" hidden>
+          <h3>Tus datos</h3>
+          <label>Nombre completo<input name="n" required autocomplete="name" maxlength="80"></label>
+          <label>Correo electrónico<input name="e" type="email" required autocomplete="email" maxlength="100"></label>
+          <label>Teléfono<input name="t" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{8,20}" maxlength="20"></label>
+          <button type="submit" class="x-cta" id="tk-go">Sacar ticket</button>
+          <p class="tk__err" id="tk-err" hidden>No se pudo enviar. Revisá tu conexión y probá de nuevo.</p>
+        </form>
+        <div id="tk-s3" hidden>
+          <p class="tk__lbl">TU TICKET · ACTION FÉ</p>
+          <p class="tk__num" id="tk-num"></p>
+          <p class="tk__name" id="tk-name"></p>
+          <p class="tk__small">Capacitación presencial · Mendoza · fecha a confirmar. Sacale una captura a esta pantalla. Te vamos a escribir para recordarte la fecha.</p>
+        </div>
+      </div>
+    </div>
+    <style>
+      .tk{position:fixed;inset:0;z-index:99;background:rgb(0 0 0/.72);display:grid;place-items:center;padding:16px}
+      .tk[hidden]{display:none}
+      .tk__box{position:relative;width:min(420px,100%);background:#141416;border:1px solid rgb(255 255 255/.12);border-top:3px solid var(--x-red);border-radius:18px;padding:24px 20px;color:#f5f5f7;animation:tkIn .25s ease-out}
+      @keyframes tkIn{from{opacity:0;transform:translateY(14px)}}
+      .tk__x{position:absolute;top:8px;right:10px;background:none;border:0;color:#aaa;font-size:28px;line-height:1;padding:6px;cursor:pointer}
+      .tk h3{font:400 26px/1.1 var(--x-display);margin:0 0 12px;letter-spacing:.02em}
+      .tk__aviso{font-size:16px;line-height:1.5;margin:0 0 18px;color:#ddd}
+      .tk form{display:grid;gap:12px}
+      .tk label{display:grid;gap:6px;font-size:14px;color:#bbb}
+      .tk input{font:inherit;font-size:16px;color:#fff;background:#0b0b0c;border:1px solid rgb(255 255 255/.18);border-radius:10px;padding:12px}
+      .tk input:focus{outline:2px solid var(--x-red);border-color:transparent}
+      .tk .x-cta{width:100%;justify-content:center;border:0;cursor:pointer;font-size:17px}
+      .tk__err{color:#ff6b7f;font-size:14px;margin:0}
+      #tk-s3{text-align:center}
+      .tk__lbl{font:600 12px/1 var(--sans);letter-spacing:.24em;color:#aaa;margin:6px 0 10px}
+      .tk__num{font:400 54px/1 var(--x-display);color:#fff;margin:0;letter-spacing:.04em;border:2px dashed var(--x-red);border-radius:12px;padding:14px 6px}
+      .tk__name{font-size:18px;font-weight:700;margin:14px 0 6px}
+      .tk__small{font-size:14px;color:#bbb;line-height:1.45;margin:0}
+    </style>
+    <script>
+    (function(){
+      var F="https://docs.google.com/forms/d/e/1FAIpQLSdXQ4QS2_OHnZlsJTvVNu9x0DbiTcxXAUkQTIP2HFuRXa78CA/formResponse";
+      var $=function(i){return document.getElementById(i)};
+      var tk=$("tk"),s1=$("tk-s1"),s2=$("tk-s2"),s3=$("tk-s3");
+      function open(){tk.hidden=false;document.body.style.overflow="hidden";
+        var saved=localStorage.getItem("af_ticket");
+        if(saved){try{var o=JSON.parse(saved);show(o.num,o.n);return}catch(e){}}
+        s1.hidden=false;s2.hidden=true;s3.hidden=true}
+      function close(){tk.hidden=true;document.body.style.overflow=""}
+      function show(num,n){s1.hidden=true;s2.hidden=true;s3.hidden=false;$("tk-num").textContent=num;$("tk-name").textContent=n}
+      $("tk-open").onclick=open;$("tk-x").onclick=close;
+      tk.addEventListener("click",function(e){if(e.target===tk)close()});
+      $("tk-ok").onclick=function(){s1.hidden=true;s2.hidden=false;s2.querySelector("input").focus()};
+      s2.addEventListener("submit",function(e){e.preventDefault();
+        var b=$("tk-go");b.disabled=true;b.textContent="Enviando…";$("tk-err").hidden=true;
+        var a=new Uint32Array(1);crypto.getRandomValues(a);
+        var num="AF-"+String(100000+a[0]%900000);
+        var n=s2.n.value.trim(),d=new URLSearchParams();
+        d.append("entry.1443648541",num);d.append("entry.339573286",n);
+        d.append("entry.1343603080",s2.e.value.trim());d.append("entry.924652297",s2.t.value.trim());
+        d.append("entry.1748013151","Próxima capacitación (fecha a confirmar)");d.append("entry.1390405296","Sí, aceptó el aviso de 3 días");
+        fetch(F,{method:"POST",mode:"no-cors",body:d}).then(function(){
+          localStorage.setItem("af_ticket",JSON.stringify({num:num,n:n}));show(num,n);
+        }).catch(function(){$("tk-err").hidden=false}).finally(function(){b.disabled=false;b.textContent="Sacar ticket"});
+      });
+      if(location.hash==="#ticket")open();
+    })();
     </script>
   </body>
 </html>
