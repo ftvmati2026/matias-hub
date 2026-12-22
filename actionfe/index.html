@@ -500,6 +500,7 @@
           <label>Nombre completo<input name="n" required autocomplete="name" maxlength="80"></label>
           <label>Correo electrónico<input name="e" type="email" required autocomplete="email" maxlength="100"></label>
           <label>Teléfono<input name="t" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{8,20}" maxlength="20"></label>
+          <label>¿A qué te dedicás?<input name="p" required maxlength="120" placeholder="Ej: plomero, emprendedor con un pet shop, vendedor"></label>
           <button type="submit" class="x-cta" id="tk-go">Sacar ticket</button>
           <p class="tk__err" id="tk-err" hidden>No se pudo enviar. Revisá tu conexión y probá de nuevo.</p>
         </form>
@@ -521,7 +522,7 @@
       .tk__aviso{font-size:16px;line-height:1.5;margin:0 0 18px;color:#ddd}
       .tk form{display:grid;gap:12px}
       .tk label{display:grid;gap:6px;font-size:14px;color:#bbb}
-      .tk input{font:inherit;font-size:16px;color:#fff;background:#0b0b0c;border:1px solid rgb(255 255 255/.18);border-radius:10px;padding:12px}
+      .tk input::placeholder{color:#777}.tk input{font:inherit;font-size:16px;color:#fff;background:#0b0b0c;border:1px solid rgb(255 255 255/.18);border-radius:10px;padding:12px}
       .tk input:focus{outline:2px solid var(--x-red);border-color:transparent}
       .tk .x-cta{width:100%;justify-content:center;border:0;cursor:pointer;font-size:17px}
       .tk__err{color:#ff6b7f;font-size:14px;margin:0}
@@ -545,12 +546,12 @@
       $("tk-open").onclick=open;$("tk-x").onclick=close;
       tk.addEventListener("click",function(e){if(e.target===tk)close()});
       $("tk-ok").onclick=function(){s1.hidden=true;s2.hidden=false;s2.querySelector("input").focus()};
-      var MSG={nombre:"Ya hay un ticket sacado con ese nombre y apellido.",correo:"Ya hay un ticket sacado con ese correo.",telefono:"Ya hay un ticket sacado con ese teléfono.",datos:"Revisá los datos: nombre y apellido, un correo válido y tu celular.",server:"No se pudo enviar. Probá de nuevo en un rato."};
+      var MSG={nombre:"Ya hay un ticket sacado con ese nombre y apellido.",correo:"Ya hay un ticket sacado con ese correo.",telefono:"Ya hay un ticket sacado con ese teléfono.",datos:"Revisá los datos: nombre y apellido, un correo válido, tu celular y a qué te dedicás.",server:"No se pudo enviar. Probá de nuevo en un rato."};
       function err(t){var x=$("tk-err");x.textContent=t;x.hidden=false}
       s2.addEventListener("submit",function(e){e.preventDefault();
         var b=$("tk-go");b.disabled=true;b.textContent="Enviando…";$("tk-err").hidden=true;
         var n=s2.n.value.trim();
-        fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({n:n,e:s2.e.value.trim(),t:s2.t.value.trim(),c:"Próxima capacitación (fecha a confirmar)"})})
+        fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({n:n,e:s2.e.value.trim(),t:s2.t.value.trim(),p:s2.p.value.trim(),c:"Próxima capacitación (fecha a confirmar)"})})
         .then(function(r){return r.json()}).then(function(j){
           if(j.ok){localStorage.setItem("af_ticket2",JSON.stringify({num:j.num,n:j.n}));show(j.num,j.n)}
           else err(MSG[j.err]||MSG.server)
