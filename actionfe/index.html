@@ -533,11 +533,11 @@
     </style>
     <script>
     (function(){
-      var F="https://docs.google.com/forms/d/e/1FAIpQLSdXQ4QS2_OHnZlsJTvVNu9x0DbiTcxXAUkQTIP2HFuRXa78CA/formResponse";
+      var API="https://script.google.com/macros/s/AKfycbzlGJiemX4V3B7VWtFvlaOLeHMGLz7RNKbGf_eyid3pCos8SQPyR_SWmVstnKuPTmBYNw/exec";
       var $=function(i){return document.getElementById(i)};
       var tk=$("tk"),s1=$("tk-s1"),s2=$("tk-s2"),s3=$("tk-s3");
       function open(){tk.hidden=false;document.body.style.overflow="hidden";
-        var saved=localStorage.getItem("af_ticket");
+        var saved=localStorage.getItem("af_ticket2");
         if(saved){try{var o=JSON.parse(saved);show(o.num,o.n);return}catch(e){}}
         s1.hidden=false;s2.hidden=true;s3.hidden=true}
       function close(){tk.hidden=true;document.body.style.overflow=""}
@@ -545,17 +545,17 @@
       $("tk-open").onclick=open;$("tk-x").onclick=close;
       tk.addEventListener("click",function(e){if(e.target===tk)close()});
       $("tk-ok").onclick=function(){s1.hidden=true;s2.hidden=false;s2.querySelector("input").focus()};
+      var MSG={nombre:"Ya hay un ticket sacado con ese nombre y apellido.",correo:"Ya hay un ticket sacado con ese correo.",telefono:"Ya hay un ticket sacado con ese teléfono.",datos:"Revisá los datos: nombre y apellido, un correo válido y tu celular.",server:"No se pudo enviar. Probá de nuevo en un rato."};
+      function err(t){var x=$("tk-err");x.textContent=t;x.hidden=false}
       s2.addEventListener("submit",function(e){e.preventDefault();
         var b=$("tk-go");b.disabled=true;b.textContent="Enviando…";$("tk-err").hidden=true;
-        var a=new Uint32Array(1);crypto.getRandomValues(a);
-        var num="AF-"+String(100000+a[0]%900000);
-        var n=s2.n.value.trim(),d=new URLSearchParams();
-        d.append("entry.1443648541",num);d.append("entry.339573286",n);
-        d.append("entry.1343603080",s2.e.value.trim());d.append("entry.924652297",s2.t.value.trim());
-        d.append("entry.1748013151","Próxima capacitación (fecha a confirmar)");d.append("entry.1390405296","Sí, aceptó el aviso de 3 días");
-        fetch(F,{method:"POST",mode:"no-cors",body:d}).then(function(){
-          localStorage.setItem("af_ticket",JSON.stringify({num:num,n:n}));show(num,n);
-        }).catch(function(){$("tk-err").hidden=false}).finally(function(){b.disabled=false;b.textContent="Sacar ticket"});
+        var n=s2.n.value.trim();
+        fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({n:n,e:s2.e.value.trim(),t:s2.t.value.trim(),c:"Próxima capacitación (fecha a confirmar)"})})
+        .then(function(r){return r.json()}).then(function(j){
+          if(j.ok){localStorage.setItem("af_ticket2",JSON.stringify({num:j.num,n:j.n}));show(j.num,j.n)}
+          else err(MSG[j.err]||MSG.server)
+        }).catch(function(){err("No se pudo enviar. Revisá tu conexión y probá de nuevo.")})
+        .finally(function(){b.disabled=false;b.textContent="Sacar ticket"});
       });
       if(location.hash==="#ticket")open();
     })();
