@@ -230,6 +230,7 @@ function loadMV(){
 (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => loadMV());
 
 const ui = document.getElementById('ui'), mv = document.getElementById('mv');
+const HAS_GL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch(e) { return false; } })();
 function openItem(id){
   const it = ALL.find(x => x.id === id); if (!it) return;
   document.getElementById('s-name').textContent = it.name + ' · ' + fmt(it.price);
@@ -242,6 +243,7 @@ function openItem(id){
   ui.classList.add('open');
   document.body.style.overflow = 'hidden';
   history.pushState({sheet:id}, '', '#' + id);
+  if (!HAS_GL) { ui.classList.add('no-ar'); document.getElementById('load').textContent = 'Este navegador no muestra 3D. Abrí la carta en Chrome (Android) o Safari (iPhone).'; return; }
   loadMV().then(() => customElements.whenDefined('model-viewer')).then(() => {
     setTimeout(() => ui.classList.toggle('no-ar', !mv.canActivateAR), 400);
   });
