@@ -79,7 +79,7 @@ h1 .ln:nth-child(2)>span{animation-delay:.09s;font-style:italic;color:var(--acce
 
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(8,5,4,.6);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:40}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg2);border-radius:18px 18px 0 0;transform:translateY(102%);transition:transform .42s var(--ease);max-width:620px;margin:0 auto;padding-bottom:calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:94vh;overflow-y:auto;-webkit-user-select:none;user-select:none;background:var(--bg2);border-radius:18px 18px 0 0;transform:translateY(102%);transition:transform .42s var(--ease);max-width:620px;margin:0 auto;padding-bottom:calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35)}
 .open .scrim{opacity:1;pointer-events:auto}
 .open .sheet{transform:none}
 .grab{width:42px;height:4px;border-radius:2px;background:rgba(243,234,219,.25);margin:10px auto 0}
@@ -87,10 +87,12 @@ h1 .ln:nth-child(2)>span{animation-delay:.09s;font-style:italic;color:var(--acce
 .sheet-head h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.35rem;line-height:1.15}
 .sheet-head .sz{color:var(--muted);font-size:.82rem}
 .close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
-model-viewer{width:100%;height:min(52vh,420px);background:radial-gradient(ellipse at 50% 60%,#3a2a22 0%,#211713 70%);--poster-color:transparent;--progress-bar-color:var(--accent)}
+model-viewer{display:block;width:100%;height:min(52vh,420px);background:radial-gradient(ellipse at 50% 60%,#3a2a22 0%,#211713 70%);--poster-color:transparent;--progress-bar-color:var(--accent)}
 .ar-go{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px 20px 0;width:calc(100% - 40px);background:var(--accent);color:#1b120c;font-weight:700;font-size:1.05rem;padding:15px;border-radius:10px;transition:transform .15s var(--ease)}
 .ar-go:active{transform:scale(.97)}
 .ar-go svg{width:22px;height:22px}
+.hint#load{color:var(--accent2)}
+.loaded .hint#load{display:none}
 .hint{color:var(--muted);font-size:.84rem;text-align:center;padding:10px 24px 0}
 .noar{display:none;margin:14px 20px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;font-size:.86rem;color:var(--muted);text-align:center}
 .no-ar .noar{display:block}
@@ -168,6 +170,7 @@ model-viewer{width:100%;height:min(52vh,420px);background:radial-gradient(ellips
       </button>
     </model-viewer>
     <div class="noar">Para verlo sobre tu mesa abrí esta carta desde el celular (Android con Google Play Services para AR, o iPhone). Acá podés girarlo con el dedo o el mouse.</div>
+    <p class="hint" id="load">Cargando el 3D…</p>
     <p class="hint" id="hint">Apuntá la cámara a la mesa y mové el celu despacio hasta que aparezca.</p>
   </div>
 </div>
@@ -217,7 +220,7 @@ function loadMV(){
     mvLoaded = new Promise(res => {
       const s = document.createElement('script');
       s.type = 'module';
-      s.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+      s.src = 'vendor/model-viewer.min.js';
       s.onload = res; s.onerror = res;
       document.head.appendChild(s);
     });
@@ -235,6 +238,7 @@ function openItem(id){
   mv.setAttribute('poster', 'img/' + it.id + '.webp');
   mv.setAttribute('ios-src', 'models/' + it.id + '.usdz');
   mv.setAttribute('src', 'models/' + it.id + '.glb');
+  ui.classList.remove('loaded');
   ui.classList.add('open');
   document.body.style.overflow = 'hidden';
   history.pushState({sheet:id}, '', '#' + id);
@@ -254,7 +258,8 @@ document.getElementById('close').onclick = () => closeSheet();
 document.getElementById('scrim').onclick = () => closeSheet();
 addEventListener('popstate', () => { if (ui.classList.contains('open')) closeSheet(true); });
 mv.addEventListener('ar-status', e => { if (e.detail.status === 'failed') document.getElementById('hint').textContent = 'No se pudo abrir la cámara en este celu. Probá desde Chrome (Android) o Safari (iPhone).'; });
-mv.addEventListener('load', () => { mv.cameraOrbit = '25deg 68deg auto'; });
+mv.addEventListener('load', () => { ui.classList.add('loaded'); });
+mv.addEventListener('error', () => { document.getElementById('load').textContent = 'No se pudo cargar el 3D en este navegador.'; });
 if (location.hash.length > 1) { const id = location.hash.slice(1); if (ALL.some(x => x.id === id)) { history.replaceState(null, '', location.pathname); openItem(id); } }
 </script>
 </body>
