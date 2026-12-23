@@ -204,8 +204,8 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.
   if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
 }), {rootMargin:'0px 0px -8% 0px'}) : null;
 document.querySelectorAll('.item').forEach((el,i) => { el.style.transitionDelay = (i%4)*50+'ms'; io ? io.observe(el) : el.classList.add('in'); });
-const top = document.getElementById('top');
-addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), {passive:true});
+const topBar = document.getElementById('top');
+addEventListener('scroll', () => topBar.classList.toggle('scrolled', scrollY > 8), {passive:true});
 
 // WhatsApp with message
 document.getElementById('wa').href = 'https://wa.me/5492615592708?text=' + encodeURIComponent('¡Hola Mati! Vi la demo de la carta 3D con realidad aumentada y quiero una para mi local.');
