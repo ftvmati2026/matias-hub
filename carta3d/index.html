@@ -159,12 +159,12 @@ model-viewer{display:block;width:100%;height:min(52vh,420px);background:radial-g
       <button class="close" id="close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <model-viewer id="mv" alt="Postre en 3D"
-      ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+      ar ar-modes="scene-viewer quick-look webxr" ar-scale="fixed" ar-placement="floor"
       camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="22deg"
       interaction-prompt="none" shadow-intensity="1.1" shadow-softness="0.9" exposure="1.05"
       environment-image="neutral" camera-orbit="25deg 68deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 88deg auto"
       loading="eager" reveal="auto">
-      <button slot="ar-button" class="ar-go" id="ar-go">
+      <button slot="ar-button" class="ar-go" id="ar-go" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
         Ponerlo en mi mesa
       </button>
@@ -233,6 +233,7 @@ const ui = document.getElementById('ui'), mv = document.getElementById('mv');
 const HAS_GL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch(e) { return false; } })();
 function openItem(id){
   const it = ALL.find(x => x.id === id); if (!it) return;
+  curId = id;
   document.getElementById('s-name').textContent = it.name + ' · ' + fmt(it.price);
   document.getElementById('s-size').textContent = it.size;
   mv.setAttribute('alt', it.name + ' en 3D');
@@ -243,9 +244,9 @@ function openItem(id){
   ui.classList.add('open');
   document.body.style.overflow = 'hidden';
   history.pushState({sheet:id}, '', '#' + id);
-  if (!HAS_GL) { ui.classList.add('no-ar'); document.getElementById('load').textContent = 'Este navegador no muestra 3D. Abrí la carta en Chrome (Android) o Safari (iPhone).'; return; }
+  if (!HAS_GL) { ui.classList.toggle('no-ar', !(IS_ANDROID || IS_IOS)); document.getElementById('load').textContent = 'Este navegador no muestra 3D. Abrí la carta en Chrome (Android) o Safari (iPhone).'; return; }
   loadMV().then(() => customElements.whenDefined('model-viewer')).then(() => {
-    setTimeout(() => ui.classList.toggle('no-ar', !mv.canActivateAR), 400);
+    setTimeout(() => ui.classList.toggle('no-ar', !(mv.canActivateAR || IS_ANDROID || IS_IOS)), 400);
   });
 }
 function closeSheet(fromPop){
@@ -259,6 +260,27 @@ document.addEventListener('click', e => {
 document.getElementById('close').onclick = () => closeSheet();
 document.getElementById('scrim').onclick = () => closeSheet();
 addEventListener('popstate', () => { if (ui.classList.contains('open')) closeSheet(true); });
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+let curId = null;
+function sceneViewerIntent(id){
+  const it = ALL.find(x => x.id === id) || {name:'Postre'};
+  const file = new URL('models/' + id + '.glb', location.href).href;
+  const fallback = location.href.split('#')[0];
+  return 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(file) +
+    '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent(it.name) +
+    '#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=' +
+    encodeURIComponent('https://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(file) + '&mode=3d_only') + ';end;';
+}
+document.getElementById('ar-go').addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  if (IS_ANDROID) { location.href = sceneViewerIntent(curId); return; }
+  if (IS_IOS) {
+    const a = document.createElement('a'); a.rel = 'ar'; a.href = 'models/' + curId + '.usdz';
+    a.appendChild(document.createElement('img')); document.body.appendChild(a); a.click(); a.remove(); return;
+  }
+  if (mv.canActivateAR) mv.activateAR();
+}, true);
 mv.addEventListener('ar-status', e => { if (e.detail.status === 'failed') document.getElementById('hint').textContent = 'No se pudo abrir la cámara en este celu. Probá desde Chrome (Android) o Safari (iPhone).'; });
 mv.addEventListener('load', () => { ui.classList.add('loaded'); });
 mv.addEventListener('error', () => { document.getElementById('load').textContent = 'No se pudo cargar el 3D en este navegador.'; });
