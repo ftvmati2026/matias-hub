@@ -12,9 +12,9 @@ button{display:block;width:100%;margin-top:10px;background:#000;color:#fff;borde
 button.ok{background:#1e8e3e;border-color:#1e8e3e}
 </style></head><body><h1>Inca Fitness · Nico Carmona (dueño)</h1><div id="l"></div>
 <script>
-const D=[{"n": "Primero mandale este saludo", "m": "Hola Nico, ¿cómo andás?"}, {"n": "Después de que conteste, este", "m": "Soy Mati, de MatIAs Soluciones Inteligentes. Me pasó tu contacto Giani, de Inca. Hoy para consultar hay que elegir entre cinco WhatsApp, uno por sede. Les armo un solo asistente con IA que responde planes y horarios de cada sede al instante, agenda la clase de prueba y avisa las cuotas, justo para el pico de altas de enero. ¿Te mando un video de un minuto mostrando cómo funcionaría con Inca?"}];
+const D=[{"n": "NUEVO · Respuesta a Nico (18:39)", "m": "¡Buenas tardes, Nico! Gracias por responder. Te armo el video con Inca y te lo mando mañana. Y sí, charlamos la semana que viene: ¿te queda mejor una llamada o por audios acá?"}, {"n": "Ya enviado · saludo", "m": "Hola Nico, ¿cómo andás?"}, {"n": "Ya enviado · mensaje", "m": "Soy Mati, de MatIAs Soluciones Inteligentes. Me pasó tu contacto Giani, de Inca. Hoy para consultar hay que elegir entre cinco WhatsApp, uno por sede. Les armo un solo asistente con IA que responde planes y horarios de cada sede al instante, agenda la clase de prueba y avisa las cuotas, justo para el pico de altas de enero. ¿Te mando un video de un minuto mostrando cómo funcionaría con Inca?"}];
 const l=document.getElementById('l');
-const K='copiados-'+location.pathname;let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const K='copiados-v2-'+location.pathname;let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 function mark(b){b.textContent='COPIADO ✓';b.classList.add('ok')}
 function cp(t,b,id){const done=()=>{mark(b);S[id]=1;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy')}catch(e){}a.remove();done()};
