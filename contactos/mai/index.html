@@ -12,11 +12,7 @@ button{display:block;width:100%;margin-top:10px;background:#000;color:#fff;borde
 button.ok{background:#1e8e3e;border-color:#1e8e3e}
 </style></head><body><h1>Mai · consulta por el bot</h1><div id="l"></div>
 <script>
-const D=[{"n": "Respuesta para Mai (+54 9 11 2400-7037)", "m": "Soy Mati, de MatIAs Soluciones Inteligentes. ¡Gracias por escribir! Armamos asistentes de WhatsApp con IA que responden consultas las 24 hs, toman turnos o pedidos, cobran señas, mandan recordatorios y te pasan la charla cuando hace falta una persona. Cada asistente se arma a medida del negocio, así que para pasarte la info justa te pregunto:
-• ¿De qué es tu negocio y en qué zona está?
-• ¿Qué te gustaría que haga el bot? (turnos, pedidos, responder precios, otra cosa)
-• ¿Más o menos cuántos mensajes reciben por día?
-Con eso te mando un video de un minuto con un ejemplo de tu rubro y te paso los valores."}];
+const D=[{"n": "Respuesta para Mai (+54 9 11 2400-7037)", "m": "Soy Mati, de MatIAs Soluciones Inteligentes. ¡Gracias por escribir! Armamos asistentes de WhatsApp con IA que responden consultas las 24 hs, toman turnos o pedidos, cobran señas, mandan recordatorios y te pasan la charla cuando hace falta una persona. Cada asistente se arma a medida del negocio, así que para pasarte la info justa te pregunto:\n• ¿De qué es tu negocio y en qué zona está?\n• ¿Qué te gustaría que haga el bot? (turnos, pedidos, responder precios, otra cosa)\n• ¿Más o menos cuántos mensajes reciben por día?\nCon eso te mando un video de un minuto con un ejemplo de tu rubro y te paso los valores."}];
 const l=document.getElementById('l');
 const K='copiados-v2-'+location.pathname;let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 function mark(b){b.textContent='COPIADO ✓';b.classList.add('ok')}
