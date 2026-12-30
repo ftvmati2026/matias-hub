@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<title>Te llevo al curso… · MatIAs</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FBF6EC;color:#1B1712;font:500 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
+img{width:150px;height:auto}
+b.si{display:block;font-weight:800;letter-spacing:.28em;font-size:11px;text-transform:uppercase;margin:4px 0 22px}
+a{color:#C2410C;font-weight:700}
+small{display:block;margin-top:18px;color:#6b6255;font-size:12px;max-width:320px}
+</style>
+<script src="/ia-comercios/config.js"></script>
+</head>
+<body>
+<main>
+<img src="/ia-comercios/logo.webp" alt="MatIAs" width="150" height="99">
+<b class="si">Soluciones Inteligentes</b>
+<p>Te estoy llevando a la página del curso…</p>
+<p><a id="go" href="https://go.hotmart.com/W108531139H" rel="sponsored nofollow">Si no se abre solo, tocá acá</a></p>
+<small>Link de afiliado: si comprás, recibo una comisión sin costo extra para vos.</small>
+</main>
+<script>
+(function(){
+  var F = window.FUNNEL || {}, url = F.AFFILIATE_URL || document.getElementById('go').href;
+  try {
+    var q = new URLSearchParams(location.search), src = q.get('src') || 'directo';
+    if (F.COUPON && /pay\.hotmart\.com/.test(url)) url += (url.indexOf('?') < 0 ? '?' : '&') + 'offDiscount=' + encodeURIComponent(F.COUPON);
+    var body = JSON.stringify({ type: 'click', src: src });
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/lead', new Blob([body], { type: 'application/json' }));
+  } catch (e) {}
+  document.getElementById('go').href = url;
+  setTimeout(function(){ location.replace(url); }, 350);
+})();
+</script>
+</body>
+</html>
