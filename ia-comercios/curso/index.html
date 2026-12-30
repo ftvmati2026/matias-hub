@@ -26,6 +26,7 @@ small{display:block;margin-top:18px;color:#6b6255;font-size:12px;max-width:320px
 <script>
 (function(){
   var F = window.FUNNEL || {}, url = F.AFFILIATE_URL || document.getElementById('go').href;
+  if (F.PENDING) { url = 'https://wa.me/' + (F.WHATSAPP || '5492615592708') + '?text=' + encodeURIComponent(F.PENDING_MSG || 'Hola Mati, quiero el link del curso'); document.querySelector('main p').textContent = 'Te llevo a mi WhatsApp para pasarte el link del curso…'; }
   try {
     var q = new URLSearchParams(location.search), src = q.get('src') || 'directo';
     if (F.COUPON && /pay\.hotmart\.com/.test(url)) url += (url.indexOf('?') < 0 ? '?' : '&') + 'offDiscount=' + encodeURIComponent(F.COUPON);

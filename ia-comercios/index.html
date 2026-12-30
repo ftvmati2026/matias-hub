@@ -525,6 +525,7 @@ footer p{margin:0 0 8px}
     var n = document.getElementById('name'); if (n && n.offsetParent) setTimeout(function(){ n.focus({ preventScroll: true }); }, 500);
   });
   document.querySelectorAll('.js-course').forEach(function(a){ a.href = '/ia-comercios/curso/?src=' + encodeURIComponent('landing-' + src); });
+  if ((window.FUNNEL||{}).PENDING) document.querySelectorAll('.js-course').forEach(function(a){ if (a.firstChild && a.firstChild.nodeType === 3) a.firstChild.textContent = 'Pedime el link por WhatsApp '; });
 
   // formulario
   var form = document.getElementById('leadForm'), err = document.getElementById('err');

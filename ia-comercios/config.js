@@ -7,6 +7,10 @@
    COUPON_UNTIL:  fecha de vencimiento real del cupón, "AAAA-MM-DD". Vacío = sin cuenta regresiva.
    El PDF y los mails apuntan a /ia-comercios/curso/, que redirige acá: no hay que rehacerlos. */
 window.FUNNEL = {
+  /* PENDING: true mientras Hotmart no aprueba la afiliación. El botón del curso manda a WhatsApp
+     (así ninguna venta sale sin comisión). Al aprobar: poner el HotLink en AFFILIATE_URL y PENDING en false. */
+  PENDING: true,
+  PENDING_MSG: "Hola Mati, quiero el link del Curso de Claude 🙌",
   AFFILIATE_URL: "https://go.hotmart.com/W108531139H",
   COUPON: "",
   COUPON_TEXT: "",
