@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Javito · álbum en Spotify</title>
+<style>
+body{margin:0;background:#f3efe6;font-family:system-ui,-apple-system,Roboto,sans-serif;color:#111;padding:14px 12px 60px}
+h1{font-size:19px;margin:4px 0 14px}
+.c{background:#fff;border-radius:14px;padding:12px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.h{font-weight:700;font-size:16px;margin-bottom:10px}
+.box{background:#111;color:#fff;border-radius:10px;padding:10px;margin-bottom:10px}
+.lab{font-size:12px;opacity:.65;margin-bottom:4px}
+.txt{font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.num{font-size:19px;font-weight:700;letter-spacing:.5px}
+button{display:block;width:100%;margin-top:10px;background:#000;color:#fff;border:2px solid #fff;border-radius:9px;padding:13px;font-size:17px;font-weight:800;letter-spacing:1px}
+button.ok{background:#1e8e3e;border-color:#1e8e3e}
+</style></head><body><h1>Javito · álbum en vivo a Spotify</h1><div id="l"></div>
+<script>
+const D=[{"n": "Respuesta para Javito", "m": "Hola Javito! Sí, te lo hago yo, quedate tranquilo. Te cuento cómo es:\n• CD Baby cobra US$14,99 por álbum, una sola vez, y queda subido para siempre en Spotify, Apple Music, YouTube Music y las 150 plataformas. Se queda con el 9% de lo que genere.\n• Hay una opción gratis (RouteNote) que no cobra nada al subir, pero se queda con el 15% de lo que genere y tarda más en salir.\n• Lo importante: lo subimos al mismo perfil de Spotify donde está Viajar, así no te queda un artista duplicado.\nPara arrancar necesito:\n• Los temas del álbum en vivo en WAV, ya mezclados y masterizados.\n• La tapa en cuadrado, 3000 x 3000 píxeles (si no tenés, te la armo).\n• Nombre del álbum, orden de los temas y quién compuso cada uno.\n• Si hay algún tema que no sea de ustedes (un cover), avisame, porque eso se tramita distinto.\n• Qué fecha querés que salga: conviene ponerla 4 a 6 semanas para adelante.\nY decime si la cuenta de CD Baby de Viajar la tenés vos o la tiene la productora de España."}];
+const l=document.getElementById('l');
+const K='copiados-v2-'+location.pathname;let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function mark(b){b.textContent='COPIADO ✓';b.classList.add('ok')}
+function cp(t,b,id){const done=()=>{mark(b);S[id]=1;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+ const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy')}catch(e){}a.remove();done()};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else fb()}
+D.forEach((x,i)=>{const c=document.createElement('div');c.className='c';
+c.innerHTML='<div class="h">'+(i+1)+'. '+x.n+'</div>';
+[['Mensaje',x.m,'txt']].forEach(([lab,v,cl])=>{const b=document.createElement('div');b.className='box';
+b.innerHTML='<div class="lab">'+lab+'</div><div class="'+cl+'"></div><button>COPIAR</button>';
+b.querySelector('.'+cl).textContent=v;const bt=b.querySelector('button');const id=i+'-'+lab;if(S[id])mark(bt);bt.onclick=()=>cp(v,bt,id);c.appendChild(b)});
+l.appendChild(c)});
+</script></body></html>
