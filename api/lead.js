@@ -3,6 +3,8 @@
 // POST {name,email,src,website}            -> guarda el lead
 // POST {type:"click",src}                  -> cuenta un clic hacia el curso
 // GET  ?key=LEADS_KEY[&format=csv|json]    -> exporta los leads (CSV listo para Brevo)
+// GET  ?key=LEADS_KEY&del=<email>         -> borra un lead (pruebas o pedido de baja)
+// GET  ?key=LEADS_KEY&delclicks=<src>      -> resetea contadores de una fuente
 const P = 'icl:';
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
 
@@ -24,6 +26,8 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       const key = String((req.query && req.query.key) || '');
       if (!process.env.LEADS_KEY || key !== process.env.LEADS_KEY) { res.status(401).json({ error: 'key' }); return; }
+      if (req.query.del) { const e = String(req.query.del).toLowerCase(); await redis([['ZREM', P + 'leads', e], ['DEL', P + 'lead:' + e]]); res.status(200).json({ ok: true, borrado: e }); return; }
+      if (req.query.delclicks) { await redis([['DEL', P + 'clicks:' + String(req.query.delclicks)], ['DEL', P + 'count:' + String(req.query.delclicks)]]); res.status(200).json({ ok: true }); return; }
       const [emails] = await redis([['ZRANGE', P + 'leads', '0', '-1']]);
       const rows = emails && emails.length ? await redis(emails.map(e => ['HGETALL', P + 'lead:' + e])) : [];
       const leads = rows.map(a => { const o = {}; for (let i = 0; i < (a || []).length; i += 2) o[a[i]] = a[i + 1]; return o; });
