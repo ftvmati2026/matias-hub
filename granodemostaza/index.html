@@ -8,17 +8,17 @@
 <meta property="og:title" content="Grano de Mostaza · Pedí tus lomos online">
 <meta property="og:description" content="Carta web + pedidos por WhatsApp para Santa Ana, San José y Chacras. Lomos a la parrilla con leña, 10% off en efectivo.">
 <meta property="og:image" content="https://matias-hub-one.vercel.app/granodemostaza/og.jpg">
-<meta property="og:image:width" content="600">
-<meta property="og:image:height" content="315">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://matias-hub-one.vercel.app/granodemostaza/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17110c">
-<link rel="preload" as="image" href="mateo.jpg">
+<link rel="preload" as="image" href="hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#17110c;--bg2:#211810;--card:#2a1f15;--line:#3a2c1f;--txt:#f6ecdf;--mut:#c9b8a3;--mostaza:#e8b62c;--fuego:#e5622a;--verde:#7fbf4d;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--bg:#17110c;--bg2:#211810;--card:#2a1f15;--line:#3a2c1f;--txt:#f6ecdf;--mut:#c9b8a3;--mostaza:#e8b62c;--fuego:#c4471a;--verde:#7fbf4d;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
@@ -27,7 +27,7 @@ h1,h2,h3,.disp{font-family:Oswald,"Arial Narrow",sans-serif;letter-spacing:.01em
 a{color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 /* top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(23,17,12,.96);border-bottom:1px solid transparent;transition:border-color .2s}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.sc{border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;transition:height .25s var(--ease)}
 .top.sc .wrap{height:46px}
@@ -36,14 +36,14 @@ a{color:inherit}
 .top a.mini{font-size:14px;font-weight:600;background:var(--mostaza);color:#1b130b;text-decoration:none;padding:7px 12px;border-radius:8px}
 /* hero */
 .hero{position:relative;overflow:hidden}
-.hero .ph{position:relative;height:72vh;max-height:620px;min-height:440px}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center 72%}
-.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,12,.15) 0%,rgba(23,17,12,0) 35%,rgba(23,17,12,.85) 78%,var(--bg) 100%)}
-.hero .txt{position:absolute;left:0;right:0;bottom:22px;z-index:2}
+.hero .ph{position:relative;height:58vh;max-height:560px;min-height:360px}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center 78%}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,5,.45) 0%,rgba(12,8,5,0) 22%,rgba(23,17,12,0) 62%,rgba(23,17,12,.92) 90%,var(--bg) 100%)}
+.hero .txt{position:relative;z-index:2;margin-top:-52px;padding-bottom:6px;background:linear-gradient(180deg,rgba(23,17,12,0) 0,var(--bg) 52px)}
 .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1b130b;background:var(--mostaza);padding:4px 8px;border-radius:4px}
-.hero h1{font-size:46px;line-height:.98;margin:10px 0 4px}
+.hero h1{font-size:46px;line-height:.98;margin:10px 0 6px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .hero h1 em{font-style:normal;color:var(--mostaza);display:block;font-size:26px;margin-top:6px}
-.hero p{color:var(--mut);max-width:34ch}
+.hero p{color:#e9dccb;max-width:36ch}
 .mask{display:block;overflow:hidden}
 .mask>span{display:block;transform:translateY(105%);animation:up .7s var(--ease) forwards}
 .mask:nth-child(2)>span{animation-delay:.08s}
@@ -51,7 +51,7 @@ a{color:inherit}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:15px 18px;border:0;border-radius:10px;background:var(--fuego);color:#fff;font:700 18px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease)}
 .cta:active{transform:scale(.97)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chips span{font-size:13px;color:var(--txt);background:rgba(42,31,21,.9);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+.chips span{font-size:13px;color:var(--txt);background:var(--card);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
 .chips b{color:var(--mostaza)}
 /* sections */
 section{padding:28px 0;scroll-margin-top:50px}
@@ -75,19 +75,25 @@ h2 small{display:block;font:600 13px system-ui,sans-serif;text-transform:none;co
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:0 0 auto;font-size:14px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .tabs a.on{color:#1b130b;background:var(--mostaza);border-color:var(--mostaza)}
-.cat{padding-top:18px;scroll-margin-top:110px}
+.cat{padding-top:10px;display:none}
+.cat.on{display:block;animation:catin .3s var(--ease)}
+@keyframes catin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.item.more{display:none}.cat.all .item.more{display:block}
+.vermas{display:block;width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--mostaza);background:none;color:var(--mostaza);font:700 15px system-ui,sans-serif;cursor:pointer;margin-top:2px}
+.vermas:active{transform:scale(.98)}
 .cat h3{font-size:22px;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
 .cat h3 span{font:500 13px system-ui,sans-serif;text-transform:none;color:var(--mut)}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
-.item .img{aspect-ratio:16/9;background:#100b07;overflow:hidden}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px;padding:10px 12px 4px}
+.item .hd2{display:flex;gap:12px;align-items:flex-start}
+.item .img{flex:0 0 84px;width:84px;height:84px;border-radius:10px;background:#100b07;overflow:hidden}
 .item .img img{width:100%;height:100%;object-fit:cover}
-.item .bd{padding:12px 14px 14px}
-.item h4{font-size:18px;font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.item .bd{flex:1;min-width:0}
+.item h4{font-size:17px;line-height:1.15;font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .badge{font:700 11px system-ui,sans-serif;text-transform:uppercase;color:#1b130b;background:var(--mostaza);border-radius:4px;padding:3px 6px;white-space:nowrap}
 .badge.f{background:var(--fuego);color:#fff}
-.item p.d{font-size:14px;color:var(--mut);margin:4px 0 10px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
+.item p.d{font-size:13.5px;color:var(--mut);margin:4px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.item .hd2+.row{margin-top:8px}
 .size{display:flex;align-items:center;gap:8px}
 .cm{font:700 13px system-ui,sans-serif;color:#1b130b;background:var(--txt);border-radius:6px;padding:4px 7px;white-space:nowrap}
 .cm.big{background:var(--mostaza)}
@@ -114,7 +120,7 @@ h2 small{display:block;font:600 13px system-ui,sans-serif;text-transform:none;co
 .sum .l.t{color:var(--txt);font-weight:700;font-size:19px;padding-top:6px}
 .sum .l.ok{color:var(--verde)}
 .empty{color:var(--mut);font-size:14px}
-.wa{background:#1faa53}
+.wa{background:#12803c}
 .wa svg{width:22px;height:22px}
 /* cart bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(23,17,12,0),var(--bg) 30%);transform:translateY(110%);transition:transform .3s var(--ease)}
@@ -136,7 +142,7 @@ h2 small{display:block;font:600 13px system-ui,sans-serif;text-transform:none;co
 .m.c{align-self:flex-end;background:#005c4b;border-top-right-radius:2px}
 .m.b{align-self:flex-start;background:#202c33;border-top-left-radius:2px}
 .m .lk{display:block;color:#53bdeb;text-decoration:underline;margin-top:3px}
-.m .h{display:block;text-align:right;font-size:10.5px;color:#9db0b8;margin-top:2px}
+.m .h{display:block;text-align:right;font-size:10.5px;color:#c3d1d6;margin-top:2px}
 .typing{align-self:flex-start;background:#202c33;border-radius:9px;padding:9px 12px;display:none;gap:4px}
 .typing.on{display:flex}
 .typing i{width:6px;height:6px;border-radius:50%;background:#8fa3ad;animation:dot 1s infinite}
@@ -159,8 +165,9 @@ footer{padding:32px 0 20px;text-align:center;border-top:1px solid var(--line);ba
 footer img{width:150px;margin:0 auto}
 footer .si{font-weight:800;font-size:17px;margin-top:2px}
 footer p{font-size:14px;color:#5a4a3a;margin:12px auto 16px;max-width:32ch}
-footer .cta{max-width:340px;margin:0 auto}
-footer .fine{font-size:11.5px;color:#8a7a68;margin-top:16px}
+footer .cta{max-width:340px;margin:0 auto;font-size:16px;white-space:nowrap}
+footer .fine{font-size:12.5px;color:#6b5a48;margin-top:14px;line-height:1.7}
+footer .fine a{color:#1b130b;font-weight:600}
 /* reveal */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .rv.vis{opacity:1;transform:none}
@@ -168,10 +175,12 @@ footer .fine{font-size:11.5px;color:#8a7a68;margin-top:16px}
 </style>
 </head>
 <body>
+<div id="demo-banner" style="position:relative;z-index:25;background:#2b1a12;color:#fff6e9;font:600 13px/1.35 system-ui,sans-serif;text-align:center;padding:8px 12px;letter-spacing:.2px">VERSIÓN DE MUESTRA · Hecha por MatIAs Soluciones Inteligentes · Los pedidos NO llegan al local</div>
+<div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:26;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="transform:rotate(-28deg);font:800 15vw/1 system-ui,sans-serif;color:rgba(255,240,220,.07);white-space:nowrap">MUESTRA</span></div>
 <header class="top" id="top"><div class="wrap"><div class="brand">Grano <span>de Mostaza</span></div><a class="mini" href="#carta">Pedí ahora</a></div></header>
 
 <div class="hero">
-  <div class="ph"><img src="mateo.jpg" alt="Lomo Mateo de Grano de Mostaza: carne desmechada, rúcula, tomate y mayonesa casera" width="398" height="716" fetchpriority="high"></div>
+  <div class="ph"><img src="hero.jpg" alt="Lomo clásico de Grano de Mostaza cortado al medio sobre tabla de madera" width="720" height="960" fetchpriority="high"></div>
   <div class="txt"><div class="wrap">
     <span class="tag">🔥 A la parrilla con leña</span>
     <h1><span class="mask"><span>Grano de Mostaza</span></span><span class="mask"><span><em>Lomos a la parrilla</em></span></span></h1>
@@ -202,7 +211,7 @@ footer .fine{font-size:11.5px;color:#8a7a68;margin-top:16px}
 
 <section id="carta" style="padding-top:8px">
   <h2><small>Paso 2</small>La carta</h2>
-  <p class="sub">Tocá + para sumar. Cada lomo tiene su medida a la vista: nada de preguntar tamaños.</p>
+  <p class="sub">Elegí una sección arriba y tocá + para sumar. Cada lomo tiene su medida a la vista.</p>
   <div class="tip">💵<div><b>10% de descuento pagando en efectivo.</b> Se descuenta solo al final del pedido.</div></div>
   <nav class="tabs" id="tabs"></nav>
   <div id="menu"></div>
@@ -247,10 +256,12 @@ footer .fine{font-size:11.5px;color:#8a7a68;margin-top:16px}
 <section class="rv">
   <h2><small>Lo que nos hizo conocidos</small>Hecho a la leña</h2>
   <div class="strip">
-    <img loading="lazy" src="lomos.jpg" alt="Lomos clásicos sobre tabla" width="576" height="263">
-    <img loading="lazy" src="mayo.jpg" alt="Pan casero con mayonesa de perejil" width="576" height="471">
-    <img loading="lazy" src="papas.jpg" alt="Papas con cheddar y panceta" width="576" height="430">
-    <img loading="lazy" src="pizza.jpg" alt="Pizza casera de molde" width="576" height="399">
+    <img loading="lazy" src="f-clasico.jpg" alt="Lomo clásico sobre tabla" width="640" height="480">
+    <img loading="lazy" src="f-mateo.jpg" alt="Lomo Mateo con carne desmechada" width="640" height="480">
+    <img loading="lazy" src="f-mayo.jpg" alt="Pancitos caseros con mayonesa de perejil" width="640" height="480">
+    <img loading="lazy" src="f-papas.jpg" alt="Papas con cheddar y panceta" width="640" height="480">
+    <img loading="lazy" src="f-empanadas.jpg" alt="Empanadas de carne al horno" width="640" height="480">
+    <img loading="lazy" src="f-pizzaesp.jpg" alt="Pizza especial de molde" width="640" height="480">
     <img loading="lazy" src="local.jpg" alt="Local de Grano de Mostaza en Santa Ana" width="576" height="399">
   </div>
   <div class="locs">
@@ -265,9 +276,9 @@ footer .fine{font-size:11.5px;color:#8a7a68;margin-top:16px}
   <div class="wrap">
     <img src="logo-matias.png" alt="MatIAs" width="150" loading="lazy">
     <div class="si">Soluciones Inteligentes</div>
-    <p>Demo hecha por MatIAs Soluciones Inteligentes para Grano de Mostaza.</p>
-    <a class="cta wa" href="https://wa.me/5492615592708?text=Hola%20Mati!%20Vi%20la%20demo%20de%20Grano%20de%20Mostaza%20y%20quiero%20esto%20para%20mi%20local" target="_blank" rel="noopener">Quiero esto para mi local</a>
-    <div class="fine">WhatsApp +54 9 261 559-2708 · matias.ia.contacto@gmail.com</div>
+    <p>Demo hecha para Grano de Mostaza. ¿Querés tu carta online con pedidos por WhatsApp y bot?</p>
+    <a class="cta wa" href="https://wa.me/5492615592708?text=Hola%20Mati!%20Vi%20la%20demo%20de%20Grano%20de%20Mostaza%20y%20quiero%20esto%20para%20mi%20local" target="_blank" rel="noopener">WhatsApp +54 9 261 559-2708</a>
+    <div class="fine"><a href="mailto:matias.ia.contacto@gmail.com">matias.ia.contacto@gmail.com</a><br><a href="https://matias-hub-one.vercel.app/" target="_blank" rel="noopener">matias-hub-one.vercel.app</a><br>© 2026 MatIAs Soluciones Inteligentes · Mendoza</div>
   </div>
 </footer>
 
@@ -279,51 +290,53 @@ var SUC={santa:{n:"Santa Ana",d:"Av. Bandera de los Andes 6407, Guaymallén",t:"
 // Carta (precios de su carta online, 30/12/2026)
 var M=[
 {id:"lomos",t:"Lomos",s:"pan casero a la leña",items:[
- {n:"Lomo Clásico",img:"lomocorte.jpg",b:"Más pedido",d:"Pan francés, 2 mayonesas caseras (limón y perejil), pebre (tomate con cebollita de verdeo), salsa, jamón, queso y lomo veteado.",v:[{k:"lc-ch",z:"Chico",cm:"+20 cm",p:23500,x:"1 persona"},{k:"lc-gr",z:"Grande",cm:"+30 cm",p:30000,x:"comen 2",big:1}]},
- {n:"Lomo Mateo",img:"mateo.jpg",b:"Más pedido",d:"Pan francés, mayo casera de limón, carne desmechada cocida al vino blanco, queso barra, rúcula y tomate.",v:[{k:"lm-ch",z:"Chico",cm:"≈20 cm",p:23000,x:"1 persona"},{k:"lm-gr",z:"Grande",cm:"≈30 cm",p:29500,x:"comen 2",big:1}]},
- {n:"Lomo GM",img:"lomos.jpg",d:"Pan casero, cheddar, salteado de cebolla con panceta, mayonesa casera, jamón, queso y lomo veteado.",v:[{k:"lg-ch",z:"Chico",cm:"+20 cm",p:24500,x:"1 persona"},{k:"lg-gr",z:"Grande",cm:"30 cm",p:31000,x:"comen 2",big:1}]}
+ {n:"Lomo Clásico",img:"t-clasico.jpg",b:"Más pedido",d:"Pan francés, 2 mayonesas caseras (limón y perejil), pebre (tomate con cebollita de verdeo), salsa, jamón, queso y lomo veteado.",v:[{k:"lc-ch",z:"Chico",cm:"+20 cm",p:23500,x:"1 persona"},{k:"lc-gr",z:"Grande",cm:"+30 cm",p:30000,x:"comen 2",big:1}]},
+ {n:"Lomo Mateo",img:"t-mateo.jpg",b:"Más pedido",d:"Pan francés, mayo casera de limón, carne desmechada cocida al vino blanco, queso barra, rúcula y tomate.",v:[{k:"lm-ch",z:"Chico",cm:"≈20 cm",p:23000,x:"1 persona"},{k:"lm-gr",z:"Grande",cm:"≈30 cm",p:29500,x:"comen 2",big:1}]},
+ {n:"Lomo GM",img:"t-gm.jpg",d:"Pan casero, cheddar, salteado de cebolla con panceta, mayonesa casera, jamón, queso y lomo veteado.",v:[{k:"lg-ch",z:"Chico",cm:"+20 cm",p:24500,x:"1 persona"},{k:"lg-gr",z:"Grande",cm:"30 cm",p:31000,x:"comen 2",big:1}]}
 ]},
 {id:"promos",t:"Promos",s:"para compartir",items:[
- {n:"2 Lomos Clásicos grandes + papas",img:"papas.jpg",b:"12% off",bf:1,d:"Dos lomos clásicos grandes (+30 cm) más papas grandes. Comen 4 personas.",v:[{k:"p2lc",z:"Promo",cm:"x4",p:55000,o:62500,x:"comen 4",big:1}]},
- {n:"2 Lomos Mateo grandes + papas",d:"Dos lomos Mateo grandes más papas grandes.",v:[{k:"p2lm",z:"Promo",cm:"x4",p:62500,x:"comen 4",big:1}]},
- {n:"Docena de empanadas de carne",img:"empanadas.jpg",b:"10% off",bf:1,d:"Caseras, de carne molida y cebolla.",v:[{k:"emp12",z:"12 unidades",cm:"x12",p:18000,o:20000,x:"docena"}]},
- {n:"2 pizzas especiales",d:"Dos pizzas especiales de 8 porciones.",v:[{k:"p2esp",z:"2 pizzas",cm:"8 porc.",p:45500,x:"16 porciones",big:1}]},
- {n:"2 muzzarellas",d:"Dos pizzas muzzarella de 8 porciones.",v:[{k:"p2muz",z:"2 pizzas",cm:"8 porc.",p:36500,x:"16 porciones"}]},
- {n:"Muzzarella + papas grandes",d:"Pizza muzzarella de 8 porciones más porción de papas fritas.",v:[{k:"pmuzpap",z:"Combo",cm:"8 porc.",p:27500,x:"pizza + papas"}]},
- {n:"2 muzzarellas + papas grandes",d:"Dos pizzas muzzarella de 8 porciones más papas fritas grandes.",v:[{k:"p2muzpap",z:"Combo",cm:"8 porc.",p:45500,x:"2 pizzas + papas",big:1}]}
+ {n:"2 Lomos Clásicos grandes + papas",img:"t-clasico.jpg",b:"12% off",bf:1,d:"Dos lomos clásicos grandes (+30 cm) más papas grandes. Comen 4 personas.",v:[{k:"p2lc",z:"Promo",cm:"x4",p:55000,o:62500,x:"comen 4",big:1}]},
+ {n:"2 Lomos Mateo grandes + papas",img:"t-mateo.jpg",d:"Dos lomos Mateo grandes más papas grandes.",v:[{k:"p2lm",z:"Promo",cm:"x4",p:62500,x:"comen 4",big:1}]},
+ {n:"Docena de empanadas de carne",img:"t-empanadas.jpg",b:"10% off",bf:1,d:"Caseras, de carne molida y cebolla.",v:[{k:"emp12",z:"12 unidades",cm:"x12",p:18000,o:20000,x:"docena"}]},
+ {n:"2 pizzas especiales",img:"t-pizzaesp.jpg",d:"Dos pizzas especiales de 8 porciones.",v:[{k:"p2esp",z:"2 pizzas",cm:"8 porc.",p:45500,x:"16 porciones",big:1}]},
+ {n:"2 muzzarellas",img:"t-pizzamuz.jpg",d:"Dos pizzas muzzarella de 8 porciones.",v:[{k:"p2muz",z:"2 pizzas",cm:"8 porc.",p:36500,x:"16 porciones"}]},
+ {n:"Muzzarella + papas grandes",img:"t-pizzamuz.jpg",d:"Pizza muzzarella de 8 porciones más porción de papas fritas.",v:[{k:"pmuzpap",z:"Combo",cm:"8 porc.",p:27500,x:"pizza + papas"}]},
+ {n:"2 muzzarellas + papas grandes",img:"t-pizzamuz.jpg",d:"Dos pizzas muzzarella de 8 porciones más papas fritas grandes.",v:[{k:"p2muzpap",z:"Combo",cm:"8 porc.",p:45500,x:"2 pizzas + papas",big:1}]}
 ]},
 {id:"pizzas",t:"Pizzas",s:"caseras de molde",items:[
- {n:"Pizza especial",img:"pizza2.jpg",d:"Masa casera, salsa de tomate, muzzarella, jamón, morrón, aceitunas y chimi.",v:[{k:"pesp",z:"Entera",cm:"8 porc.",p:25500,x:"comen 2-3"}]},
- {n:"Pizza muzzarella",img:"pizza.jpg",d:"Masa casera, salsa de tomate, muzzarella, aceitunas y chimi.",v:[{k:"pmuz",z:"Entera",cm:"8 porc.",p:20000,x:"comen 2-3"}]}
+ {n:"Pizza especial",img:"t-pizzaesp.jpg",d:"Masa casera, salsa de tomate, muzzarella, jamón, morrón, aceitunas y chimi.",v:[{k:"pesp",z:"Entera",cm:"8 porc.",p:25500,x:"comen 2-3"}]},
+ {n:"Pizza muzzarella",img:"t-pizzamuz.jpg",d:"Masa casera, salsa de tomate, muzzarella, aceitunas y chimi.",v:[{k:"pmuz",z:"Entera",cm:"8 porc.",p:20000,x:"comen 2-3"}]}
 ]},
 {id:"hamburguesas",t:"Hamburguesas",s:"con papas",items:[
- {n:"Hamburguesa argentina + papas",b:"Más pedido",d:"Pan de papa, medallón de 150 g, provolone, salsa criolla y mayo especial.",v:[{k:"ha",z:"Con papas",cm:"150 g",p:20000,x:"1 persona"}]},
- {n:"Hamburguesa americana + papas",d:"Pan de papa, medallón de 150 g, cheddar, panceta, cebolla caramelizada y mayo especial.",v:[{k:"hu",z:"Con papas",cm:"150 g",p:20000,x:"1 persona"}]},
- {n:"Hamburguesa clásica + papas",d:"Pan de papa, medallón de 150 g, tybo, jamón, huevo, lechuga, tomate y mayo especial.",v:[{k:"hc",z:"Con papas",cm:"150 g",p:20000,x:"1 persona"}]}
+ {n:"Hamburguesa argentina + papas",img:"t-hamb-arg.jpg",b:"Más pedido",d:"Pan de papa, medallón de 150 g, provolone, salsa criolla y mayo especial.",v:[{k:"ha",z:"Con papas",cm:"150 g",p:20000,x:"1 persona"}]},
+ {n:"Hamburguesa americana + papas",img:"t-hamb-ame.jpg",d:"Pan de papa, medallón de 150 g, cheddar, panceta, cebolla caramelizada y mayo especial.",v:[{k:"hu",z:"Con papas",cm:"150 g",p:20000,x:"1 persona"}]},
+ {n:"Hamburguesa clásica + papas",img:"t-hamb-cla.jpg",d:"Pan de papa, medallón de 150 g, tybo, jamón, huevo, lechuga, tomate y mayo especial.",v:[{k:"hc",z:"Con papas",cm:"150 g",p:20000,x:"1 persona"}]}
 ]},
 {id:"empanadas",t:"Empanadas",s:"caseras",items:[
- {n:"Empanadas de carne",d:"Carne molida y cebolla, masa casera.",v:[{k:"emp6",z:"Media docena",cm:"x6",p:10000,x:"6 unidades"}]}
+ {n:"Empanadas de carne",img:"t-empanadas.jpg",d:"Carne molida y cebolla, masa casera.",v:[{k:"emp6",z:"Media docena",cm:"x6",p:10000,x:"6 unidades"}]}
 ]},
 {id:"infantil",t:"Menú infantil",s:"con sorpresa",items:[
- {n:"Menú infantil 1",d:"Lomito (bife de lomo, jamón, queso, tomate, pan de viena), agua saborizada, papas y huevo Kinder.",v:[{k:"mi1",z:"Menú",cm:"kids",p:15500,x:"1 peque"}]},
- {n:"Menú infantil 2",d:"3 empanadas de jamón y queso, agua saborizada, papas y huevo Kinder.",v:[{k:"mi2",z:"Menú",cm:"kids",p:15500,x:"1 peque"}]}
+ {n:"Menú infantil 1",img:"t-inf1.jpg",d:"Lomito (bife de lomo, jamón, queso, tomate, pan de viena), agua saborizada, papas y huevo Kinder.",v:[{k:"mi1",z:"Menú",cm:"kids",p:15500,x:"1 peque"}]},
+ {n:"Menú infantil 2",img:"t-inf2.jpg",d:"3 empanadas de jamón y queso, agua saborizada, papas y huevo Kinder.",v:[{k:"mi2",z:"Menú",cm:"kids",p:15500,x:"1 peque"}]}
 ]},
 {id:"bebidas",t:"Bebidas",s:"",items:[
- {n:"Coca-Cola 500 ml",v:[{k:"coca",z:"Botella",cm:"500 ml",p:4000}]},
- {n:"Coca-Cola sin azúcar 500 ml",v:[{k:"cocaz",z:"Botella",cm:"500 ml",p:4000}]},
- {n:"Agua saborizada naranja",v:[{k:"agua",z:"Botella",cm:"500 ml",p:3500}]},
- {n:"Cerveza Quilmes lata",v:[{k:"quil",z:"Lata",cm:"473 ml",p:5000}]}
+ {n:"Coca-Cola 500 ml",img:"t-bebidas.jpg",d:"Bien fría.",v:[{k:"coca",z:"Botella",cm:"500 ml",p:4000}]},
+ {n:"Coca-Cola sin azúcar 500 ml",img:"t-bebidas.jpg",d:"Bien fría.",v:[{k:"cocaz",z:"Botella",cm:"500 ml",p:4000}]},
+ {n:"Agua saborizada naranja",img:"t-bebidas.jpg",d:"Bien fría.",v:[{k:"agua",z:"Botella",cm:"500 ml",p:3500}]},
+ {n:"Cerveza Quilmes lata",img:"t-bebidas.jpg",d:"Bien fría.",v:[{k:"quil",z:"Lata",cm:"473 ml",p:5000}]}
 ]}];
 var IDX={},cart={},st={suc:"santa",mod:"delivery",pago:"efectivo"};
 function $(i){return document.getElementById(i)}
 function f(n){return "$"+n.toLocaleString("es-AR")}
 var h="",tb="";
-M.forEach(function(c,ci){tb+='<a href="#c-'+c.id+'"'+(ci?'':' class="on"')+'>'+c.t+'</a>';
- h+='<div class="cat" id="c-'+c.id+'"><h3>'+c.t+(c.s?' <span>'+c.s+'</span>':'')+'</h3>';
- c.items.forEach(function(it){h+='<article class="item rv">'+(it.img?'<div class="img"><img loading="lazy" src="'+it.img+'" alt="'+it.n+'"></div>':'')+'<div class="bd"><h4>'+it.n+(it.b?'<span class="badge'+(it.bf?' f':'')+'">'+it.b+'</span>':'')+'</h4>'+(it.d?'<p class="d">'+it.d+'</p>':'');
+var MAX=4;
+M.forEach(function(c,ci){tb+='<a href="#c-'+c.id+'" data-c="'+c.id+'"'+(ci?'':' class="on"')+'>'+c.t+'</a>';
+ h+='<div class="cat'+(ci?'':' on')+'" id="c-'+c.id+'"><h3>'+c.t+(c.s?' <span>'+c.s+'</span>':'')+'</h3>';
+ c.items.forEach(function(it,ii){h+='<article class="item'+(ii>=MAX?' more':'')+'"><div class="hd2">'+(it.img?'<div class="img"><img loading="lazy" src="'+it.img+'" alt="'+it.n+'" width="84" height="84"></div>':'')+'<div class="bd"><h4>'+it.n+(it.b?'<span class="badge'+(it.bf?' f':'')+'">'+it.b+'</span>':'')+'</h4>'+(it.d?'<p class="d">'+it.d+'</p>':'')+'</div></div>';
   it.v.forEach(function(v){IDX[v.k]={n:it.n,z:v.z,cm:v.cm,p:v.p};
    h+='<div class="row"><div class="size"><span class="cm'+(v.big?' big':'')+'">'+v.cm+'</span><div class="n">'+v.z+(v.x?'<small>'+v.x+'</small>':'')+'</div></div><div class="right"><div class="price">'+(v.o?'<s>'+f(v.o)+'</s>':'')+f(v.p)+'</div><div class="qty" id="q-'+v.k+'"><button aria-label="Quitar" data-k="'+v.k+'" data-d="-1">−</button><span class="q">0</span><button aria-label="Sumar" data-k="'+v.k+'" data-d="1">+</button></div></div></div>';});
-  h+='</div></article>';});
+  h+='</article>';});
+ if(c.items.length>MAX)h+='<button class="vermas" data-vm="'+c.id+'">Ver más ('+(c.items.length-MAX)+')</button>';
  h+='</div>';});
 $("menu").innerHTML=h;$("tabs").innerHTML=tb;
 document.addEventListener("click",function(e){var b=e.target.closest(".qty button");if(!b)return;var k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+ +b.dataset.d);if(!cart[k])delete cart[k];var q=$("q-"+k);q.querySelector(".q").textContent=cart[k]||0;q.classList.toggle("has",!!cart[k]);render(+b.dataset.d>0);});
@@ -354,7 +367,12 @@ var hdr=$("top");addEventListener("scroll",function(){hdr.classList.toggle("sc",
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
 [].forEach.call(document.querySelectorAll(".rv"),function(el){io?io.observe(el):el.classList.add("vis")});
 var tabs=[].slice.call(document.querySelectorAll("#tabs a"));
-if(io){var to=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(a){var on=a.getAttribute("href")=="#"+e.target.id;a.classList.toggle("on",on);if(on&&a.scrollIntoView)a.parentNode.scrollTo({left:a.offsetLeft-16,behavior:"smooth"})})}})},{rootMargin:"-120px 0px -65% 0px"});[].forEach.call(document.querySelectorAll(".cat"),function(c){to.observe(c)})}
+$("tabs").addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var id=a.dataset.c;
+ tabs.forEach(function(x){x.classList.toggle("on",x===a)});
+ [].forEach.call(document.querySelectorAll(".cat"),function(c){c.classList.toggle("on",c.id=="c-"+id)});
+ a.parentNode.scrollTo({left:a.offsetLeft-16,behavior:"smooth"});
+ var t=$("tabs").getBoundingClientRect().top;if(t<60){var y=scrollY+$("menu").getBoundingClientRect().top-110;scrollTo({top:y,behavior:"smooth"})}});
+$("menu").addEventListener("click",function(e){var b=e.target.closest(".vermas");if(!b)return;var c=$("c-"+b.dataset.vm),open=c.classList.toggle("all");var n=c.querySelectorAll(".item.more").length;b.textContent=open?"Ver menos":"Ver más ("+n+")";});
 // chat sim
 var CH=[["c","Hola, me pasás la carta?","21:14"],["b",'¡Hola! 👋 Acá tenés la carta con fotos y medidas de cada lomo:<a class="lk">matias-hub-one.vercel.app/granodemostaza</a>',"21:14"],["c","Quiero 2 Lomos Mateo grandes para delivery a Rodeo de la Cruz","21:15"],["b","¡Buenísimo! 🙌 Tu pedido lo prepara la sucursal <b>San José</b> (te queda más cerca).<br>2× Lomo Mateo grande: <b>$59.000</b> + envío.<br>💵 Pagando en efectivo tenés 10% off: <b>$53.100</b>.<br>⏱ Demora estimada: <b>40 min</b>. ¿Confirmo?","21:15"],["c","Dale, pago en efectivo 👌","21:16"],["b","¡Listo! Pedido confirmado ✅ Te aviso cuando salga.","21:16"],["b","Tu pedido salió 🛵 Llega en unos 15 min.","21:41"]];
 var chat=$("chat"),typ=$("typ"),started=false;
