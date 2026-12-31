@@ -185,7 +185,7 @@ footer .fine a{color:#1b130b;font-weight:600}
     <span class="tag">🔥 A la parrilla con leña</span>
     <h1><span class="mask"><span>Grano de Mostaza</span></span><span class="mask"><span><em>Lomos a la parrilla</em></span></span></h1>
     <p>Pan casero calentito, mayonesas caseras de limón y perejil y pebre. Armá tu pedido y mandalo en un toque.</p>
-    <div class="chips"><span>⭐ <b>4,4</b> en Google · 1.208 reseñas</span><span>🕗 Todos los días 20:00 a 00:30</span><span>💵 <b>10% off</b> en efectivo</span></div>
+    <div class="chips"><span>⭐ <b>4,4</b> en Google · 1.208 reseñas</span><span>🕗 Todos los días 20:00 a 00:45 · delivery propio hasta 00:00</span><span>💵 <b>10% off</b> en efectivo</span></div>
     <a class="cta" href="#carta">Pedí ahora →</a>
   </div></div>
 </div>
@@ -342,7 +342,7 @@ $("menu").innerHTML=h;$("tabs").innerHTML=tb;
 document.addEventListener("click",function(e){var b=e.target.closest(".qty button");if(!b)return;var k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+ +b.dataset.d);if(!cart[k])delete cart[k];var q=$("q-"+k);q.querySelector(".q").textContent=cart[k]||0;q.classList.toggle("has",!!cart[k]);render(+b.dataset.d>0);});
 function seg(id,key,cb){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");st[key]=b.dataset.v;cb&&cb();render();});}
 seg("segSuc","suc",info);seg("segMod","mod",info);seg("segPago","pago");
-function info(){var s=SUC[st.suc];$("sucInfo").innerHTML="📍 <b>"+s.n+"</b> · "+s.d+(s.t?" · "+s.t:"")+"<br>"+(st.mod=="delivery"?"🛵 Delivery · demora estimada 35-45 min":"🏃 Retiro · listo en 20-25 min")+" · Abierto 20:00 a 00:30";$("dirBox").style.display=st.mod=="delivery"?"":"none";}
+function info(){var s=SUC[st.suc];$("sucInfo").innerHTML="📍 <b>"+s.n+"</b> · "+s.d+(s.t?" · "+s.t:"")+"<br>"+(st.mod=="delivery"?"🛵 Delivery · demora estimada 35-45 min":"🏃 Retiro · listo en 20-25 min")+" · Abierto 20:00 a 00:45 (delivery hasta 00:00)";$("dirBox").style.display=st.mod=="delivery"?"":"none";}
 function tot(){var c=0,t=0;for(var k in cart){c+=cart[k];t+=cart[k]*IDX[k].p}return{c:c,t:t}}
 function render(add){var r=tot(),L="";for(var k in cart){var i=IDX[k];L+='<div class="ln"><span>'+cart[k]+'× '+i.n+(i.z.match(/Chico|Grande/)?' '+i.z.toLowerCase()+' ('+i.cm+')':'')+'</span><span>'+f(cart[k]*i.p)+'</span></div>'}
  $("lines").innerHTML=L||'<p class="empty">Todavía no sumaste nada. Arrancá por un Lomo Clásico 😉</p>';
