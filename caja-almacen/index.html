@@ -146,8 +146,8 @@ h2{margin:2px 0 12px;font-size:23px;font-weight:900;letter-spacing:-.2px}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eef0f6}
 .list li:first-child{border-top:0}
-.list input{width:96px;min-height:40px;border:2px solid #e1e6f5;border-radius:10px;padding:4px 8px;text-align:right;font-weight:700}
-.list input.n{flex:1;width:auto;text-align:left;font-weight:600}
+.list input{flex:none;width:92px;min-height:40px;border:2px solid #e1e6f5;border-radius:10px;padding:4px 8px;text-align:right;font-weight:700}
+.list input.n{flex:1;width:auto;min-width:0;text-align:left;font-weight:600}
 .sm{font-size:13px;color:var(--gr)}
 .kv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
 .kv b{display:block;font-size:19px}
@@ -2001,7 +2001,7 @@ function addSuelto(){const n=prompt('Producto suelto (ej: Garbanzos)');if(!n)ret
 function renderCat(){const q=($('catQ').value||'').toLowerCase(),ul=$('lstCat');ul.innerHTML='';const ks=Object.keys(D.prods);$('catN').textContent=ks.length;
  ks.filter(k=>!q||k.includes(q)||D.prods[k].n.toLowerCase().includes(q)).slice(0,80).forEach(k=>{const p=D.prods[k],li=document.createElement('li');
  li.innerHTML=`<span style="font-size:20px">${p.e||'📦'}</span><div style="flex:1;min-width:0"><b style="display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.n)}</b><span class="sm">${k}</span></div><input inputmode="numeric" value="${p.p}" onchange="D.prods['${k}'].p=parseInt(this.value.replace(/\\D/g,''))||0;save()"><button class="x" onclick="if(confirm('¿Borrar ${esc(p.n).replace(/'/g,'')}?')){delete D.prods['${k}'];save();renderCat()}">×</button>`;ul.appendChild(li)})}
-function renderHoy(){const d=new Date().toDateString(),v=D.ventas.filter(x=>new Date(x.f).toDateString()===d),t=v.reduce((a,x)=>a+x.total,0),ef=v.filter(x=>x.medio==='Efectivo').reduce((a,x)=>a+x.total,0);
+function renderHoy(){const d=new Date(Date.now()).toDateString(),v=D.ventas.filter(x=>new Date(x.f).toDateString()===d),t=v.reduce((a,x)=>a+x.total,0),ef=v.filter(x=>x.medio==='Efectivo').reduce((a,x)=>a+x.total,0);
  $('hoy').innerHTML=`<div><b>${v.length}</b><span class="sm">ventas</span></div><div><b>${fmt(t)}</b><span class="sm">total</span></div><div><b>${fmt(ef)}</b><span class="sm">efectivo</span></div>`}
 function exportar(){const b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);
  a.download='caja-'+D.cfg.nombre.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('Copia descargada ✓')}
