@@ -37,7 +37,7 @@ a{color:inherit}
 /* hero */
 .hero{position:relative;overflow:hidden}
 .hero .ph{position:relative;height:72vh;max-height:620px;min-height:440px}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:center 72%}
 .hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,12,.15) 0%,rgba(23,17,12,0) 35%,rgba(23,17,12,.85) 78%,var(--bg) 100%)}
 .hero .txt{position:absolute;left:0;right:0;bottom:22px;z-index:2}
 .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1b130b;background:var(--mostaza);padding:4px 8px;border-radius:4px}
@@ -54,7 +54,8 @@ a{color:inherit}
 .chips span{font-size:13px;color:var(--txt);background:rgba(42,31,21,.9);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
 .chips b{color:var(--mostaza)}
 /* sections */
-section{padding:28px 0}
+section{padding:28px 0;scroll-margin-top:50px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:15px}.ln span:last-child{white-space:nowrap;font-weight:600}
 h2{font-size:28px;line-height:1.05;margin-bottom:6px}
 h2 small{display:block;font:600 13px system-ui,sans-serif;text-transform:none;color:var(--mostaza);letter-spacing:0;margin-bottom:4px}
 .sub{color:var(--mut);font-size:15px;margin-bottom:14px}
@@ -330,7 +331,7 @@ function seg(id,key,cb){$(id).addEventListener("click",function(e){var b=e.targe
 seg("segSuc","suc",info);seg("segMod","mod",info);seg("segPago","pago");
 function info(){var s=SUC[st.suc];$("sucInfo").innerHTML="📍 <b>"+s.n+"</b> · "+s.d+(s.t?" · "+s.t:"")+"<br>"+(st.mod=="delivery"?"🛵 Delivery · demora estimada 35-45 min":"🏃 Retiro · listo en 20-25 min")+" · Abierto 20:00 a 00:30";$("dirBox").style.display=st.mod=="delivery"?"":"none";}
 function tot(){var c=0,t=0;for(var k in cart){c+=cart[k];t+=cart[k]*IDX[k].p}return{c:c,t:t}}
-function render(add){var r=tot(),L="";for(var k in cart){var i=IDX[k];L+='<div class="sum l" style="border:0;margin:0;padding:3px 0;color:var(--txt)"><span>'+cart[k]+'× '+i.n+(i.z.match(/Chico|Grande/)?' '+i.z.toLowerCase()+' ('+i.cm+')':'')+'</span><span>'+f(cart[k]*i.p)+'</span></div>'}
+function render(add){var r=tot(),L="";for(var k in cart){var i=IDX[k];L+='<div class="ln"><span>'+cart[k]+'× '+i.n+(i.z.match(/Chico|Grande/)?' '+i.z.toLowerCase()+' ('+i.cm+')':'')+'</span><span>'+f(cart[k]*i.p)+'</span></div>'}
  $("lines").innerHTML=L||'<p class="empty">Todavía no sumaste nada. Arrancá por un Lomo Clásico 😉</p>';
  var d=st.pago=="efectivo"?Math.round(r.t*.1):0;
  $("sum").innerHTML=r.c?'<div class="l"><span>Subtotal</span><span>'+f(r.t)+'</span></div>'+(d?'<div class="l ok"><span>10% off efectivo</span><span>−'+f(d)+'</span></div>':'')+'<div class="l t"><span>Total'+(st.mod=="delivery"?' <small style="font-weight:400;color:var(--mut);font-size:13px">+ envío</small>':'')+'</span><span>'+f(r.t-d)+'</span></div>':'';
@@ -348,7 +349,7 @@ $("send").addEventListener("click",function(){var r=tot();if(!r.c){location.hash
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank");});
 info();render();
 // header + tabs
-var top=$("top");addEventListener("scroll",function(){top.classList.toggle("sc",scrollY>40)},{passive:true});
+var hdr=$("top");addEventListener("scroll",function(){hdr.classList.toggle("sc",scrollY>40)},{passive:true});
 // reveal
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
 [].forEach.call(document.querySelectorAll(".rv"),function(el){io?io.observe(el):el.classList.add("vis")});
